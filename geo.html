@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo-Character Studio</title>
+<meta name="claude:search" content="เว็บบทเรียนคณิตศาสตร์ ม.1 เรื่องการสร้างพื้นฐานทางเรขาคณิตด้วยวงเวียนและสันตรง นักเรียนกดดูขั้นตอนการสร้างทีละขั้นแบบเคลื่อนไหว หมุนดูวงเวียนสามมิติขณะวาดส่วนโค้ง ทำภารกิจสร้างตัวละคร กรอกใบงาน และทำแบบทดสอบท้ายคาบ หน้าตาเหมือนกระดาษกราฟบนโต๊ะเขียนแบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ครูใจดีที่จับมือสอน ชัด สั้น ทีละขั้น
+   IDEA: โต๊ะเขียนแบบ กระดาษกราฟ วงเวียนดินสอแดง
+   PICTURE: กระดานสร้างรูปที่วาดตัวเองทีละเส้น
+   COLOUR+TYPE: กระดาษกราฟฟ้าอ่อน หมึกเขียวเข้ม ส่วนโค้งส้มแดง ไฮไลต์เหลืองทานตะวัน / Mali + Sarabun
+   LAYOUT: แถบเมนูแท็บ, แล็บ = กระดานใหญ่ + ขั้นตอนข้าง ๆ */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fc,#0d2328);--paper:light-dark(#ffffff,#12303a);--ink:light-dark(#0e3b43,#e6f3f2);--soft:light-dark(#4d6b70,#a9c6c6);--grid:light-dark(#dcebf5,#1b3e48);--arc:#ff5a3c;--sun:#ffd23f;--axis:light-dark(#2f7fc1,#7cc3ff);--line:light-dark(#c9dce6,#28505b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mali,Sarabun,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--arc);outline-offset:2px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,12px)}
+nav a{flex:none;color:var(--bg);text-decoration:none;font-family:Mali,sans-serif;padding:10px 14px;border-radius:10px;min-height:44px}
+nav a[aria-current=page]{background:var(--sun);color:#0e3b43}
+section[data-view]{display:none}section[data-view].on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:2px solid var(--line);border-radius:18px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.go a{background:var(--arc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-family:Mali,sans-serif}.go a.alt{background:var(--sun);color:#0e3b43}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.code{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}.code b{font-family:Mali,sans-serif;color:var(--arc);font-size:20px;margin-right:6px}
+</style>
+<nav aria-label="เมนู">
+<a href="https://mathdevth.github.io/" style="background:#ffffff22">← Math Lab</a><a href="#home">เริ่มต้น</a><a href="#lab">แล็บการสร้าง</a><a href="#compass">วงเวียน 3 มิติ</a><a href="#mission">ภารกิจตัวละคร</a><a href="#sheet">ใบงาน</a><a href="#check">Exit Ticket</a><a href="#teacher">สำหรับครู</a>
+</nav>
+
+<section data-view="home"><div class="band hero">
+<div>
+<p class="soft">คณิตศาสตร์ ม.1 · หน่วยที่ 2 การสร้างทางเรขาคณิต</p>
+<h1>Geo-Character Studio</h1>
+<p>วันนี้เราเป็นนักออกแบบตัวละคร ใช้ได้แค่วงเวียนกับสันตรง แล้วต้องบอกให้ได้ว่าทุกจุดมาจากไหน</p>
+<div class="go"><a href="#lab">ดูขั้นตอนการสร้าง</a><a class="alt" href="#mission">เลือกตัวละคร</a></div>
+<div class="codes" id="codes"></div>
+</div>
+<div class="paper"><svg id="heroSvg" viewBox="0 0 600 600" role="img" aria-label="บอทวงเวียนที่วาดเองทีละเส้น"></svg></div>
+</div></section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.board svg{display:block;width:100%;height:auto}
+.steps{display:flex;gap:8px;margin:14px 0}.steps button{flex:1;font-family:Mali,sans-serif;font-size:20px}.steps button.on{background:var(--arc);border-color:var(--arc);color:#fff}
+.cap{background:var(--paper);border-left:6px solid var(--sun);border-radius:12px;padding:14px 16px;min-height:110px}
+.why{margin-top:12px;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px 16px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.drw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{animation:pop .4s ease both}@keyframes pop{from{opacity:0;transform-box:fill-box;transform:scale(.3)}}
+.predict{margin-top:12px;color:var(--arc);font-family:Mali,sans-serif}
+</style>
+<section data-view="lab"><div class="band">
+<h2>แล็บการสร้าง: ดูทีละขั้น</h2>
+<p class="soft">เลือกการสร้าง แล้วกดเลข 1 2 3 4 หรือปุ่มเล่นอัตโนมัติ ก่อนกดขั้นต่อไป ลองทายก่อนว่าส่วนโค้งจะตัดกันตรงไหน</p>
+<div class="tabs" id="labTabs"></div>
+<div class="lab">
+<div class="paper board"><svg id="labSvg" viewBox="0 0 600 600" role="img" aria-label="กระดานแสดงขั้นตอนการสร้าง"></svg></div>
+<div>
+<h3 id="labTitle"></h3>
+<div class="steps" id="labSteps"></div>
+<div class="ctl"><button id="prev">ย้อนกลับ</button><button id="next">ขั้นถัดไป</button><button id="play">เล่นอัตโนมัติ</button><button id="redo">วาดขั้นนี้ใหม่</button></div>
+<div class="cap" style="margin-top:14px"><p id="labCap" style="margin:0"></p><p class="predict" id="labGuess"></p></div>
+<div class="why"><b>ที่มาของจุด:</b> <span id="labWhy"></span></div>
+</div></div></div></section>
+
+<style>
+.c3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}@media(max-width:860px){.c3{grid-template-columns:1fr}}
+.fig3{position:relative;height:min(70vh,520px);border-radius:18px;overflow:hidden;background:linear-gradient(#cfe5f2,#f3f8fc);touch-action:none}
+.fig3 canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig3 .msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+label.rng{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accent-color:var(--arc)}
+</style>
+<section data-view="compass"><div class="band">
+<h2>วงเวียน 3 มิติ: ดูวงเวียนสร้างให้ดูทีละขั้น</h2>
+<p class="soft">เลือกการสร้าง แล้วกดเลขขั้น หรือ "เล่นทั้งหมด" ลากบนภาพเพื่อหมุนดูรอบ ๆ</p>
+<div class="tabs" id="t3Tabs"></div>
+<div class="c3">
+<div class="fig3" id="fig3"><div class="msg" id="msg3">กำลังโหลดโมเดลวงเวียน…</div></div>
+<div>
+<h3 id="t3Title"></h3>
+<div class="steps" id="t3Steps"></div>
+<div class="ctl"><button id="t3All">เล่นทั้งหมด</button><button id="t3Clr">ล้างกระดาษ</button></div>
+<div class="cap" style="margin-top:14px"><p id="t3Cap" style="margin:0">เลือกการสร้างด้านบน</p><p class="predict" id="t3Guess"></p></div>
+<div class="why"><b>ที่มาของจุด:</b> <span id="t3Why">ดูให้ครบทุกขั้นแล้วจะเห็นเหตุผล</span></div>
+<div class="why"><b>เคล็ดลับการจับ:</b> จับที่ด้ามจับบนหัววงเวียนด้วยนิ้วโป้งกับนิ้วชี้ ปักเข็มให้นิ่ง แล้วหมุนข้อมือ ไม่หมุนกระดาษ</div>
+</div></div></div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px}
+.card svg{width:100%;height:auto;background:var(--paper);border:2px dashed var(--line);border-radius:12px}
+.card ul{padding-left:1.2em;margin:.4em 0}.card li b{color:var(--arc)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.rule{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px}
+</style>
+<section data-view="mission"><div class="band">
+<h2>ภารกิจ: สร้างตัวละครจากพิมพ์เขียว</h2>
+<div class="rules"><div class="rule"><b>สถาปนิก</b> อ่านพิมพ์เขียว วางลำดับ</div><div class="rule"><b>ช่างสร้าง 2 คน</b> ใช้วงเวียนสลับกัน</div><div class="rule"><b>ผู้ตรวจ–นักเล่าเรื่อง</b> ตรวจรอยวงเวียน และนำเสนอ</div><div class="rule" style="background:var(--arc)"><b>กติกา</b> ห้ามลบรอยวงเวียน ห้ามวัด ห้ามใช้โปรแทรกเตอร์</div></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;background:var(--paper)}th,td{border:1.5px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--bg);font-family:Mali,sans-serif;font-weight:500}
+td input,textarea{width:100%;font:16px Sarabun,sans-serif;border:0;background:transparent;color:var(--ink);padding:6px}textarea{border:2px solid var(--line);border-radius:10px;min-height:110px;background:var(--paper)}
+.frame{background:var(--sun);color:#0e3b43;border-radius:12px;padding:12px 16px;font-family:Mali,sans-serif;margin:12px 0}
+.chk label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.chk input{width:24px;height:24px;accent-color:var(--arc)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em}}
+</style>
+<section data-view="sheet"><div class="band">
+<h2>ใบงานออนไลน์</h2>
+<p class="soft">สิ่งที่พิมพ์จะจำไว้ในเครื่องนี้เท่านั้น ส่งงานจริงให้เขียนลงใบงานกระดาษ</p>
+<h3>ใบงานที่ 2 ที่มาของจุด</h3>
+<div class="frame">ประโยคช่วยพูด: “จุด ___ ได้มาจากการ ___ เพราะ ___”</div>
+<table class="stack" id="ptTable"><thead><tr><th>จุด</th><th>อยู่ส่วนไหน</th><th>สร้างด้วย</th><th>เหตุผล</th></tr></thead><tbody></tbody></table>
+<h3 style="margin-top:24px">สตอรี่ของตัวละคร (2–3 ประโยค ใช้การสร้างอย่างน้อย 1 แบบ)</h3>
+<p class="soft">ตัวอย่าง: บอทวงเวียนหลงทาง มันจึงแบ่งครึ่งถนนเพื่อเดินตรงกลางพอดี แล้วยืนขาตั้งฉากกับพื้นจนมองเห็นทางกลับบ้าน</p>
+<textarea id="story" aria-label="สตอรี่ของตัวละคร"></textarea>
+<h3 style="margin-top:24px">ใบงานที่ 3 เช็กลิสต์ก่อนติด ✅ ให้เพื่อน</h3>
+<div class="chk" id="chk"></div>
+<p class="frame">ก่อนติด ✅ ถามผู้นำเสนอกลับ 1 คำถาม เช่น “จุดนี้มาจากไหน?”</p>
+</div></section>
+
+<style>
+.q{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}.opt.ok{background:#2e9e6a;color:#fff;border-color:#2e9e6a}.opt.no{background:var(--arc);color:#fff;border-color:var(--arc)}
+.fb{font-family:Mali,sans-serif;margin:6px 0 0}
+</style>
+<section data-view="check"><div class="band">
+<h2>Exit Ticket: เช็กตัวเอง 3 นาที</h2>
+<div id="quiz"></div>
+<div class="q"><h3>ความมั่นใจของฉันวันนี้</h3><div class="ctl" id="conf"></div><p class="fb" id="confMsg"></p></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:10px}.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px}
+.tl b{font-family:Mali,sans-serif;color:var(--arc)}
+</style>
+<section data-view="teacher"><div class="band">
+<h2>สำหรับครู: แผน 5E ใน 50 นาที</h2>
+<p>เป้าหมาย: นักเรียนสร้างส่วนของเส้นตรง แบ่งครึ่งส่วนของเส้นตรง สร้างเส้นตั้งฉาก และสร้างสามเหลี่ยมจากความยาวด้าน แล้วอธิบายที่มาของจุดด้วยคำพูดของตนเอง (ตัวชี้วัด ค 2.2 ม.1/1)</p>
+<div class="tl" id="tl"></div>
+<div class="why" style="margin-top:16px"><b>แผนสำรอง:</b> สร้างเกิน 22 นาที ลดสตอรี่เหลือ 1–2 ประโยค · Gallery Walk เหลือกลุ่มละ 30 วินาที · หลายกลุ่มติดขั้นเดียวกัน หยุดสาธิตซ้ำ 1 นาที · กลุ่มที่ติด แจกการ์ดคำใบ้</div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+// ---------- geometry helpers ----------
+const rad=d=>d*Math.PI/180, ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0])*180/Math.PI;
+const arcAt=(c,r,toward,spread=14)=>{const a=ang(c,toward);return{t:'arc',c,r,a1:a-spread,a2:a+spread}};
+const P=(p,l,dx=12,dy=-12)=>({t:'pt',p,l,dx,dy});
+const L=(a,b,k='ink')=>({t:'seg',a,b,k});
+const C=(c,r)=>({t:'circ',c,r});
+function arcPath(e){const p=a=>[e.c[0]+e.r*Math.cos(rad(a)),e.c[1]+e.r*Math.sin(rad(a))];const[a,b]=[p(e.a1),p(e.a2)];return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}A${e.r} ${e.r} 0 ${e.a2-e.a1>180?1:0} 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
+function el(e,anim){
+ const st={ink:'var(--ink)',axis:'var(--axis)'};let n;
+ if(e.t==='seg'){n=document.createElementNS(NS,'line');[['x1',e.a[0]],['y1',e.a[1]],['x2',e.b[0]],['y2',e.b[1]]].forEach(([k,v])=>n.setAttribute(k,v));n.setAttribute('stroke',st[e.k]);n.setAttribute('stroke-width',e.k==='axis'?3:5);if(e.k==='axis')n.setAttribute('stroke-dasharray','8 8');n.setAttribute('stroke-linecap','round')}
+ else if(e.t==='arc'){n=document.createElementNS(NS,'path');n.setAttribute('d',arcPath(e));n.setAttribute('stroke','var(--arc)');n.setAttribute('stroke-width',3.5);n.setAttribute('fill','none')}
+ else if(e.t==='circ'){n=document.createElementNS(NS,'circle');n.setAttribute('cx',e.c[0]);n.setAttribute('cy',e.c[1]);n.setAttribute('r',e.r);n.setAttribute('stroke','var(--ink)');n.setAttribute('stroke-width',5);n.setAttribute('fill','none')}
+ else if(e.t==='pt'){n=document.createElementNS(NS,'g');n.innerHTML=`<circle cx="${e.p[0]}" cy="${e.p[1]}" r="7" fill="var(--arc)"/>`+(e.l?`<text x="${e.p[0]+e.dx}" y="${e.p[1]+e.dy}" font-family="Mali,sans-serif" font-size="28" font-weight="700" fill="var(--ink)">${e.l}</text>`:'');if(anim)n.setAttribute('class','pop');return n}
+ if(anim&&n.getTotalLength===undefined){}return n}
+function draw(svg,steps,upto,animLast){
+ svg.innerHTML='';
+ steps.slice(0,upto+1).forEach((s,i)=>s.els.forEach((e,j)=>{const anim=animLast&&i===upto;const n=el(e,anim);svg.appendChild(n);
+  if(anim&&e.t!=='pt'){const len=(n.getTotalLength?n.getTotalLength():600)+2;n.style.setProperty('--len',len);n.style.animationDelay=(j*0.35)+'s';n.classList.add('drw')}}));
+}
+// ---------- constructions ----------
+const h2=(R,half)=>Math.sqrt(R*R-half*half);
+const bis=(y,ax,bx,R)=>{const m=(ax+bx)/2,h=h2(R,(bx-ax)/2);return{m,h,up:[m,y-h],dn:[m,y+h],arcsA:[arcAt([ax,y],R,[m,y-h]),arcAt([ax,y],R,[m,y+h])],arcsB:[arcAt([bx,y],R,[m,y-h]),arcAt([bx,y],R,[m,y+h])]}};
+const B1=bis(300,150,450,200);
+const perpQ=[300,380-h2(180,110)];
+const T=[300,450-h2(220,100)];
+const sb=bis(250,200,400,140),bb=bis(470,180,420,160), cb=bis(400,180,420,160), ob=bis(330,130,470,230);
+const perpAt=(x,y,len)=>{const hh=h2(120,60);return[arcAt([x,y],60,[x-60,y],18),arcAt([x,y],60,[x+60,y],18),arcAt([x-60,y],120,[x,y-hh]),arcAt([x+60,y],120,[x,y-hh]),L([x,y],[x,y-len])]};
+const CON={
+ c1:{name:'C1 สร้างส่วนของเส้นตรงให้ยาวเท่าที่กำหนด',why:'AB ยาวเท่า PQ เพราะใช้รัศมีวงเวียนที่กางเท่า PQ',steps:[
+  {cap:'มีส่วนของเส้นตรง PQ ที่กำหนด และลากรังสีเริ่มที่จุด A',guess:'',els:[L([150,140],[350,140]),P([150,140],'P'),P([350,140],'Q'),L([100,360],[540,360]),P([100,360],'A',-30,-14)]},
+  {cap:'กางวงเวียนให้ปลายหนึ่งอยู่ที่ P อีกปลายอยู่ที่ Q (วัดความยาว PQ)',guess:'',els:[arcAt([150,140],200,[350,140],10)]},
+  {cap:'ปักวงเวียนที่ A ใช้รัศมีเดิม เขียนส่วนโค้งตัดรังสี',guess:'ทาย: ส่วนโค้งจะตัดรังสีตรงไหน?',els:[arcAt([100,360],200,[300,360],12)]},
+  {cap:'จุดตัดคือ B ได้ AB ยาวเท่ากับ PQ',guess:'',els:[P([300,360],'B',-8,-18),L([100,360],[300,360])]}]},
+ c2:{name:'C2 แบ่งครึ่งส่วนของเส้นตรง',why:'M เป็นจุดกึ่งกลาง เพราะจุดตัด C และ D อยู่ห่างจาก A และ B เท่ากัน',steps:[
+  {cap:'มีส่วนของเส้นตรง AB',guess:'',els:[L([150,300],[450,300]),P([150,300],'A',-34,-10),P([450,300],'B',12,-10)]},
+  {cap:'กางวงเวียนเกินครึ่งของ AB ปักที่ A เขียนส่วนโค้งด้านบนและด้านล่าง',guess:'ทาย: ถ้าปักที่ B ด้วยรัศมีเดิม ส่วนโค้งจะตัดกันตรงไหน?',els:B1.arcsA},
+  {cap:'ใช้รัศมีเดิม ปักที่ B เขียนส่วนโค้งตัดกันที่ C และ D',guess:'',els:[...B1.arcsB,P(B1.up,'C'),P(B1.dn,'D')]},
+  {cap:'ลาก CD ตัด AB ที่ M ได้จุดกึ่งกลาง',guess:'',els:[L(B1.up,B1.dn,'axis'),P([300,300],'M',12,32)]}]},
+ c3:{name:'C3 สร้างเส้นตั้งฉากที่จุดบนเส้นตรง',why:'PQ ตั้งฉากกับเส้นตรง เพราะ Q อยู่ห่างจาก X และ Y เท่ากัน แบบเดียวกับการแบ่งครึ่ง XY',steps:[
+  {cap:'มีเส้นตรง และจุด P อยู่บนเส้นตรง',guess:'',els:[L([60,380],[540,380]),P([300,380],'P',10,34)]},
+  {cap:'ปักที่ P เขียนส่วนโค้งตัดเส้นตรงสองข้าง ได้ X และ Y',guess:'ทาย: X กับ Y อยู่ห่างจาก P เท่ากันไหม?',els:[arcAt([300,380],110,[190,380],16),arcAt([300,380],110,[410,380],16),P([190,380],'X',-10,34),P([410,380],'Y',-10,34)]},
+  {cap:'กางวงเวียนกว้างขึ้น ปักที่ X และ Y เขียนส่วนโค้งตัดกันที่ Q',guess:'',els:[arcAt([190,380],180,perpQ),arcAt([410,380],180,perpQ),P(perpQ,'Q')]},
+  {cap:'ลาก PQ ได้เส้นตั้งฉาก (มุม 90°)',guess:'',els:[L([300,380],[300,150]),{t:'seg',a:[300,352],b:[328,352],k:'ink'},{t:'seg',a:[328,352],b:[328,380],k:'ink'}]}]},
+ t:{name:'T สร้างสามเหลี่ยมหน้าจั่วจากความยาวด้าน',why:'AT = BT เพราะใช้รัศมี b เท่ากันจากทั้ง A และ B',steps:[
+  {cap:'สร้างฐาน AB',guess:'',els:[L([200,450],[400,450]),P([200,450],'A',-34,0),P([400,450],'B',12,0)]},
+  {cap:'กางวงเวียนยาว b ปักที่ A เขียนส่วนโค้งด้านบน',guess:'ทาย: ปักที่ B แล้วจะตัดกันตรงไหน?',els:[arcAt([200,450],220,T)]},
+  {cap:'ใช้รัศมีเดิม ปักที่ B เขียนส่วนโค้งตัดกันที่ T',guess:'',els:[arcAt([400,450],220,T),P(T,'T',12,-6)]},
+  {cap:'ลาก AT และ BT ได้สามเหลี่ยมหน้าจั่ว',guess:'',els:[L([200,450],T),L([400,450],T)]}]},
+ sample:{name:'ตัวอย่าง: ไอติมโคน',why:'M มาจากการแบ่งครึ่ง AB · T มาจากส่วนโค้งรัศมีเท่ากันจาก A และ B · ลูกไอติมคือวงกลมรัศมี MA',steps:[
+  {cap:'สร้างส่วนของเส้นตรง AB',guess:'',els:[L([200,250],[400,250]),P([200,250],'A',-34,0),P([400,250],'B',12,0)]},
+  {cap:'แบ่งครึ่ง AB ได้ M และเส้นแกน',guess:'ทาย: ส่วนโค้งจาก A และ B จะตัดกันตรงไหน?',els:[...sb.arcsA,...sb.arcsB,L([300,110],[300,500],'axis'),P([300,250],'M',10,32)]},
+  {cap:'ปักที่ A และ B รัศมีเท่ากัน ได้ T ด้านล่าง ลาก AT และ BT เป็นโคน',guess:'',els:[arcAt([200,250],230,[300,457]),arcAt([400,250],230,[300,457]),L([200,250],[300,457]),L([400,250],[300,457]),P([300,457],'T',12,10)]},
+  {cap:'ปักที่ M กางถึง A วาดวงกลมเป็นลูกไอติม',guess:'',els:[C([300,250],100)]}]},
+ bot:{name:'ตัวละคร: บอทวงเวียน',why:'M มาจากการแบ่งครึ่ง AB · T มาจากส่วนโค้งรัศมี b · ขาตั้งฉากที่ A และ B',steps:[
+  {cap:'สร้างฐาน AB และแบ่งครึ่ง ได้ M กับเส้นแกน',guess:'',els:[L([180,470],[420,470]),...bb.arcsA,...bb.arcsB,L([300,280],[300,590],'axis'),P([180,470],'A',-34,0),P([420,470],'B',12,0),P([300,470],'M',10,32)]},
+  {cap:'ปักที่ A และ B รัศมี b ได้ T บนเส้นแกน ลากลำตัว ABT',guess:'',els:[arcAt([180,470],208,[300,300]),arcAt([420,470],208,[300,300]),L([180,470],[300,300]),L([420,470],[300,300]),P([300,300],'T',12,-6)]},
+  {cap:'สร้างขาตั้งฉากกับ AB ที่ A และ B',guess:'',els:[L([180,470],[180,560]),L([420,470],[420,560])]},
+  {cap:'วาดหัววงกลมศูนย์กลาง O บนเส้นแกน แล้วเติมตา',guess:'',els:[C([300,220],70),C([275,210],12),C([325,210],12),P([300,220],'O',12,32)]}]},
+ cat:{name:'ตัวละคร: เหมียวสามเหลี่ยม',why:'M มาจากการแบ่งครึ่ง AB · E และ F มาจากการแบ่งครึ่ง AM และ MB',steps:[
+  {cap:'สร้าง AB แบ่งครึ่งได้ M และเส้นแกน',guess:'',els:[L([180,400],[420,400]),...cb.arcsA,...cb.arcsB,L([300,220],[300,560],'axis'),P([180,400],'A',-34,0),P([420,400],'B',12,0),P([300,400],'M',10,32)]},
+  {cap:'ปักที่ M กางถึง A วาดวงกลมเป็นหน้า',guess:'',els:[C([300,400],120)]},
+  {cap:'แบ่งครึ่ง AM ได้ E และแบ่งครึ่ง MB ได้ F',guess:'',els:[P([240,400],'E',-10,32),P([360,400],'F',-10,32)]},
+  {cap:'สร้างหูสามเหลี่ยมหน้าจั่วบน AE และ FB แล้วเติมตา จมูก',guess:'',els:[L([180,400],[210,233]),L([240,400],[210,233]),L([360,400],[390,233]),L([420,400],[390,233]),C([260,350],12),C([340,350],12)]}]},
+ rocket:{name:'ตัวละคร: จรวดเรขา',why:'ลำตัวมาจากเส้นตั้งฉากที่ A และ B · T มาจากสามเหลี่ยมหน้าจั่วบน DC',steps:[
+  {cap:'สร้างฐาน AB',guess:'',els:[L([150,470],[450,470]),P([240,470],'A',-30,34),P([360,470],'B',6,34)]},
+  {cap:'สร้างเส้นตั้งฉากที่ A',guess:'',els:perpAt(240,470,260)},
+  {cap:'สร้างเส้นตั้งฉากที่ B แล้วลาก DC',guess:'',els:[...perpAt(360,470,260),L([240,210],[360,210]),P([240,210],'D',-34,0),P([360,210],'C',12,0)]},
+  {cap:'สร้างหัวจรวด DCT และหน้าต่างบนเส้นแบ่งครึ่ง',guess:'',els:[L([240,210],[300,90]),L([360,210],[300,90]),L([300,60],[300,560],'axis'),C([300,330],30),P([300,90],'T',12,-6)]}]},
+ owl:{name:'ตัวละคร: ฮูกนักวัด',why:'M มาจากการแบ่งครึ่ง AB · ตา E, F มาจากการแบ่งครึ่ง AM และ MB',steps:[
+  {cap:'สร้าง AB แบ่งครึ่งได้ M และเส้นแกน',guess:'',els:[L([130,330],[470,330]),...ob.arcsA,...ob.arcsB,L([300,120],[300,560],'axis'),P([130,330],'A',-34,0),P([470,330],'B',12,0),P([300,330],'M',10,-14)]},
+  {cap:'วาดวงกลมรัศมี MA เป็นลำตัว',guess:'',els:[C([300,330],170)]},
+  {cap:'แบ่งครึ่ง AM ได้ E และ MB ได้ F วาดตาวงกลม',guess:'',els:[C([215,330],45),C([385,330],45),P([215,330],'E',-10,70),P([385,330],'F',-10,70)]},
+  {cap:'วาดปากบนเส้นแกน และขาตั้งฉาก',guess:'',els:[L([285,390],[300,425]),L([315,390],[300,425]),L([255,500],[255,560]),L([345,500],[345,560])]}]}
+};
+// ---------- lab ----------
+let cur='c2',st=0,timer=null;const short=n=>n.includes(': ')?n.split(': ')[1]:n.split(' ')[0];
+const tabs=$('#labTabs');tabs.innerHTML=Object.entries(CON).map(([k,v])=>`<button data-k="${k}">${short(v.name)}</button>`).join('');
+function show(anim=true){const c=CON[cur];$('#labTitle').textContent=c.name;draw($('#labSvg'),c.steps,st,anim);
+ $('#labSteps').innerHTML=c.steps.map((_,i)=>`<button class="${i===st?'on':''}" data-i="${i}" aria-label="ขั้นที่ ${i+1}">${i+1}</button>`).join('');
+ $('#labCap').textContent='ขั้นที่ '+(st+1)+': '+c.steps[st].cap;const g=c.steps[Math.min(st+1,c.steps.length-1)];$('#labGuess').textContent=st<c.steps.length-1&&g.guess?g.guess:'';
+ $('#labWhy').textContent=st===c.steps.length-1?c.why:'กดให้ครบทุกขั้นแล้วจะเห็นเหตุผล';
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));try{localStorage.setItem('gcs-lab',cur)}catch(e){}}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='เล่นอัตโนมัติ'}
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();cur=b.dataset.k;st=0;show()};
+$('#labSteps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();st=+b.dataset.i;show()};
+$('#next').onclick=()=>{stop();if(st<CON[cur].steps.length-1){st++;show()}};
+$('#prev').onclick=()=>{stop();if(st>0){st--;show()}};
+$('#redo').onclick=()=>show();
+$('#play').onclick=()=>{if(timer){stop();return}st=0;show();$('#play').textContent='หยุด';timer=setInterval(()=>{if(st<CON[cur].steps.length-1){st++;show()}else stop()},2600)};
+try{const s=localStorage.getItem('gcs-lab');if(s&&CON[s])cur=s}catch(e){}
+show(false);
+// hero: bot drawing itself
+{const hs=$('#heroSvg');let i=0;const run=()=>{draw(hs,CON.bot.steps,i,true);i=(i+1)%CON.bot.steps.length};run();setInterval(run,2200)}
+// codes
+const CODES=[['C1','สร้างส่วนของเส้นตรงยาวเท่าที่กำหนด'],['C2','แบ่งครึ่งส่วนของเส้นตรง'],['C3','สร้างเส้นตั้งฉากที่จุดบนเส้นตรง'],['T','สร้างสามเหลี่ยมจากความยาวด้าน']];
+$('#codes').innerHTML=CODES.map(([a,b])=>`<div class="code"><b>${a}</b>${b}</div>`).join('');
+// ---------- mission ----------
+const CH=[['bot','บอทวงเวียน','กลุ่ม 1–2',['<b>C1</b> ฐาน AB ยาว a','<b>C2</b> แบ่งครึ่ง AB ได้ M และเส้นแกน','<b>T</b> ลำตัว ABT หน้าจั่ว','<b>C3</b> ขาตั้งฉากที่ A และ B','หัววงกลม O บนเส้นแกน']],
+['cat','เหมียวสามเหลี่ยม','กลุ่ม 3–4',['<b>C1</b> AB ยาว a','<b>C2</b> M แล้ววาดวงกลมรัศมี MA','<b>C2</b> E กลาง AM, F กลาง MB','<b>T</b> หูบน AE และ FB','⭐ ท้าทาย: หนวดแบ่งครึ่งมุม']],
+['rocket','จรวดเรขา','กลุ่ม 5–6',['<b>C1</b> ฐาน AB ยาว a','<b>C3</b> ตั้งฉากที่ A และ B ได้ D, C','<b>T</b> หัวจรวด DCT','<b>C2</b> หน้าต่างบนเส้นแบ่งครึ่ง','⭐ ท้าทาย: ครีบลอกมุม']],
+['owl','ฮูกนักวัด','กลุ่ม 7–8',['<b>C1</b> AB ยาว a','<b>C2</b> M แล้ววาดวงกลมรัศมี MA','<b>C2</b> ตา E, F กลาง AM และ MB','<b>C3</b> แกนตั้งฉากที่ M ปากบนแกน','⭐ ท้าทาย: ปีกแบ่งครึ่งมุม']]];
+$('#cards').innerHTML=CH.map(([k,n,g,r])=>`<div class="card"><p class="soft" style="margin:0">${g}</p><h3>${n}</h3><svg viewBox="0 0 600 600" data-k="${k}" role="img" aria-label="ภาพ${n}"></svg><ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul><button data-go="${k}">ดูขั้นตอนทีละขั้น</button></div>`).join('');
+document.querySelectorAll('#cards svg').forEach(s=>draw(s,CON[s.dataset.k].steps,3,false));
+$('#cards').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;st=0;location.hash='lab';show()};
+// ---------- worksheet ----------
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const rows=[['M','กลางฐาน AB','C2','ส่วนโค้งจาก A และ B รัศมีเท่ากันตัดกัน ลากเชื่อม ตัด AB ที่ M'],['','','',''],['','','',''],['','','','']];
+$('#ptTable tbody').innerHTML=rows.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input aria-label="แถว ${i+1} ช่อง ${j+1}" data-k="pt${i}-${j}" placeholder="${i===0?v:''}"></td>`).join('')}</tr>`).join('');
+document.querySelectorAll('#ptTable input,#story').forEach(n=>{const k=n.dataset.k||'story';n.value=store('gcs-'+k)||'';n.oninput=()=>store('gcs-'+k,n.value)});
+const CK=['เห็นรอยวงเวียนครบทุกส่วน','ไม่ใช้โปรแทรกเตอร์ และไม่วัดความยาว','จุดกึ่งกลาง / เส้นตั้งฉาก อยู่ถูกตำแหน่ง','อธิบายที่มาของจุดได้ถูกอย่างน้อย 3 จุด','สตอรี่ใช้การสร้างอย่างน้อย 1 แบบ'];
+$('#chk').innerHTML=CK.map((t,i)=>`<label><input type="checkbox" data-i="${i}">${t}</label>`).join('')+'<p class="fb" id="ckMsg"></p>';
+const ckUpd=()=>{const n=[...document.querySelectorAll('#chk input')].filter(x=>x.checked).length;$('#ckMsg').textContent=n===5?'ผ่านครบ 5 ข้อ ติด ✅ ได้':'ผ่าน '+n+' จาก 5 ข้อ ยังติด ✅ ไม่ได้'};
+$('#chk').onchange=ckUpd;ckUpd();
+// ---------- quiz ----------
+const QZ=[{q:'ขาของบอทตั้งฉากกับ AB ที่จุด A ต้องเริ่มสร้างอย่างไร?',o:['ปักที่ A เขียนส่วนโค้งตัด AB สองข้างให้ห่างจาก A เท่ากัน','ใช้ไม้โปรแทรกเตอร์วัดมุม 90°','ปักที่ B แล้วกางถึง A'],a:0,w:'ทำจุดสองข้างให้ห่างจาก A เท่ากันก่อน แล้วค่อยเขียนส่วนโค้งตัดกันด้านบน'},
+{q:'ศูนย์กลางหัวของตัวละครอยู่บนเส้นแกน เส้นแกนนี้มาจากอะไร?',o:['การลอกมุม','การแบ่งครึ่งส่วนของเส้นตรง AB','การวาดวงกลมรัศมีใดก็ได้'],a:1,w:'จุดบนเส้นแกนอยู่ห่างจาก A และ B เท่ากัน'},
+{q:'ถ้ากางวงเวียนน้อยกว่าครึ่งของ AB แล้วเขียนส่วนโค้งจาก A และ B จะเกิดอะไร?',o:['ส่วนโค้งตัดกันพอดีที่ M','ส่วนโค้งไม่ตัดกัน','ได้เส้นตั้งฉากเลย'],a:1,w:'ต้องกางเกินครึ่งของ AB ส่วนโค้งจึงจะตัดกัน'}];
+$('#quiz').innerHTML=QZ.map((x,i)=>`<div class="q" data-q="${i}"><h3>${i+1}. ${x.q}</h3>${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<p class="fb"></p></div>`).join('');
+$('#quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q'),x=QZ[q.dataset.q],ok=+b.dataset.j===x.a;q.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');q.querySelector('.fb').textContent=(ok?'ถูกต้อง: ':'ยังไม่ใช่: ')+x.w};
+const CF=['สร้างเองได้คนเดียว','สร้างได้ถ้ามีเพื่อนช่วย','ยังต้องฝึกอีก'];
+$('#conf').innerHTML=CF.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
+$('#conf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#conf').querySelectorAll('button').forEach(x=>x.style.background='');b.style.background='var(--sun)';$('#confMsg').textContent=['เยี่ยมมาก ลองงานท้าทาย ⭐ ต่อได้','ดีแล้ว ลองดูแล็บการสร้างอีกรอบแล้วทำเอง','ไม่เป็นไร เปิดแล็บการสร้าง กดทีละขั้นช้า ๆ แล้วลองตาม'][b.dataset.i]};
+// ---------- teacher ----------
+const TL=[['0–7','Engage','ภาพแมวใช้นิ้ววาดบนอากาศ ทบทวน C1–C3, T สาธิต C2, C3 แบบทายก่อนวาด'],['7–32','Explore','แบ่ง 8 กลุ่มตามบทบาท สร้างตัวละคร 22 นาที ครูใช้คำถามกระตุ้น แจกการ์ดคำใบ้กลุ่มที่ติด'],['32–44','Explain','แต่งสตอรี่ 4 นาที Gallery Walk อธิบายที่มาของจุด ผู้ฟังถามกลับก่อนติด ✅'],['44–47','Elaborate','ประกาศรางวัล ข้อมูลย้อนกลับจุดที่พลาดบ่อย นักเรียนสรุปเอง และตัวอย่างในชีวิตจริง'],['47–50','Evaluate','Exit Ticket 3 ข้อ และประเมินความมั่นใจ']];
+$('#tl').innerHTML=TL.map(([t,s,d])=>`<div><b>${t} นาที<br>${s}</b><span>${d}</span></div>`).join('');
+// ---------- router ----------
+const views=[...document.querySelectorAll('section[data-view]')];
+function route(){const h=location.hash.slice(1)||'home';const v=views.find(x=>x.dataset.view===h)?h:'home';views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='lab')show();if(v==='compass')init3d();window.scrollTo(0,0)}
+document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
+window.addEventListener('hashchange',route);route();
+// ---------- 3D compass ----------
+let three=null;
+const t3=(()=>{const k3=['c1','c2','c3','t','sample','bot','cat','rocket','owl'];let k='c2';return{keys:k3,get:()=>k,set:v=>k=v}})();
+$('#t3Tabs').innerHTML=t3.keys.map(k=>`<button data-k="${k}">${short(CON[k].name)}</button>`).join('');
+function init3d(){
+ if(three){three.resize();return}
+ const box=$('#fig3'),msg=$('#msg3');
+ if(!window.THREE){msg.textContent='โหลดโมเดล 3 มิติไม่ได้ในเครื่องนี้ ลองเปิดใหม่อีกครั้ง หรือดูแล็บการสร้างแทน';return}
+ let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){msg.textContent='อุปกรณ์นี้แสดงภาพ 3 มิติไม่ได้ ดูแล็บการสร้างแทนได้เลย';return}
+ msg.remove();box.appendChild(R.domElement);R.setPixelRatio(Math.min(2,devicePixelRatio));
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,100);
+ S.add(new THREE.HemisphereLight(0xffffff,0x88aabb,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(4,10,6);S.add(dl);
+ const paper=new THREE.Mesh(new THREE.BoxGeometry(13,0.1,13),new THREE.MeshLambertMaterial({color:0xffffff}));paper.position.y=-0.05;S.add(paper);
+ const grid=new THREE.GridHelper(13,26,0xc9dce6,0xdcebf5);grid.position.y=0.005;S.add(grid);
+ const D=new THREE.Group();S.add(D);
+ const W=p=>[(p[0]-300)/48,(p[1]-300)/48];
+ const V=(p,y=0.02)=>new THREE.Vector3(p[0],y,p[1]);
+ // compass
+ const comp=new THREE.Group();S.add(comp);
+ const metal=new THREE.MeshPhongMaterial({color:0x9fb3bd,shininess:80}),red=new THREE.MeshPhongMaterial({color:0xff5a3c}),yel=new THREE.MeshPhongMaterial({color:0xffd23f});
+ const hinge=new THREE.Group();comp.add(hinge);
+ const head=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.3,24),metal);head.rotation.x=Math.PI/2;hinge.add(head);
+ const grip=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.7,16),red);grip.position.y=0.45;hinge.add(grip);
+ const legN=new THREE.Group(),legP=new THREE.Group();hinge.add(legN);hinge.add(legP);
+ const LEG=4.2;
+ const mkLeg=(g,tip)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,LEG,12),metal);m.position.y=-LEG/2;g.add(m);const t=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.3,12),tip);t.rotation.x=Math.PI;t.position.y=-LEG;g.add(t)};
+ mkLeg(legN,metal);mkLeg(legP,yel);
+ function pose(r){const half=Math.asin(Math.min(0.97,r/2/LEG));legN.rotation.z=-half;legP.rotation.z=half;hinge.position.set(r/2,LEG*Math.cos(half),0)}
+ function place(c,r,a){comp.visible=true;comp.position.set(c[0],0,c[1]);comp.rotation.y=a;pose(r)}
+ // ruler
+ const ruler=new THREE.Mesh(new THREE.BoxGeometry(1,0.06,0.5),new THREE.MeshPhongMaterial({color:0x7cc3ff,transparent:true,opacity:0.75}));ruler.visible=false;S.add(ruler);
+ // drawing primitives
+ const lineMat=c=>new THREE.LineBasicMaterial({color:c});
+ function mkLine(pts,c,dashed){const g=new THREE.BufferGeometry().setFromPoints(pts);const m=dashed?new THREE.LineDashedMaterial({color:c,dashSize:0.18,gapSize:0.14}):lineMat(c);const l=new THREE.Line(g,m);if(dashed)l.computeLineDistances();D.add(l);return l}
+ function setPts(l,pts){l.geometry.dispose();l.geometry=new THREE.BufferGeometry().setFromPoints(pts);if(l.material.isLineDashedMaterial)l.computeLineDistances()}
+ function dot(p,lbl){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.03,20),new THREE.MeshLambertMaterial({color:0xff5a3c}));m.position.copy(V(p,0.03));D.add(m);
+  if(lbl){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='bold 88px Mali, sans-serif';x.fillStyle='#0e3b43';x.textAlign='center';x.textBaseline='middle';x.fillText(lbl,64,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(0.7,0.7,0.7);s.position.set(p[0]+0.3,0.45,p[1]-0.3);D.add(s)}}
+ // action queue
+ let Q=[],act=null;
+ const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+ function actionsFor(e){
+  if(e.t==='pt')return[{d:8,f:()=>{},end:()=>dot(W(e.p),e.l)}];
+  if(e.t==='seg'){const a=W(e.a),b=W(e.b),ax=e.k==='axis';let l;const len=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   return[{d:50,start:()=>{comp.visible=false;ruler.visible=true;ruler.scale.x=len+0.8;ruler.position.set((a[0]+b[0])/2,0.06,(a[1]+b[1])/2);ruler.rotation.y=-ang;ruler.translateZ(0.3);l=mkLine([V(a),V(a)],ax?0x2f7fc1:0x0e3b43,ax)},f:t=>setPts(l,[V(a),V([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])]),end:()=>{ruler.visible=false}}]}
+  const c=W(e.c),r=e.r/48;let a1,a2;if(e.t==='circ'){a1=0;a2=-2*Math.PI}else{a1=-e.a1*Math.PI/180;a2=-e.a2*Math.PI/180}
+  let l,pts=[];
+  return[{d:25,start:()=>{ruler.visible=false;place(c,r,a1)}},{d:e.t==='circ'?110:55,start:()=>{pts=[];l=mkLine([],0xff5a3c)},f:t=>{const a=a1+(a2-a1)*t;place(c,r,a);pts.push(V([c[0]+r*Math.cos(a),c[1]-r*Math.sin(a)],0.025));setPts(l,pts)}}];
+ }
+ function queueStep(i){CON[t3.get()].steps[i].els.forEach(e=>Q.push(...actionsFor(e)));Q.push({d:1,end:()=>{}})}
+ function clearDraw(){Q=[];act=null;[...D.children].forEach(o=>{D.remove(o);o.geometry&&o.geometry.dispose()});ruler.visible=false;comp.visible=false}
+ let done=-1;
+ function ui(){const c=CON[t3.get()];$('#t3Title').textContent=c.name;$('#t3Steps').innerHTML=c.steps.map((_,i)=>`<button class="${i<=done?'on':''}" data-i="${i}" aria-label="ขั้นที่ ${i+1}">${i+1}</button>`).join('');
+  $('#t3Tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===t3.get()));
+  $('#t3Why').textContent=done===c.steps.length-1?c.why:'ดูให้ครบทุกขั้นแล้วจะเห็นเหตุผล'}
+ function playTo(i){const c=CON[t3.get()];if(i<=done){clearDraw();done=-1}for(let s=done+1;s<=i;s++){queueStep(s);const n=s;Q.push({d:1,end:()=>{$('#t3Cap').textContent='ขั้นที่ '+(n+1)+': '+c.steps[n].cap;const g=c.steps[n+1];$('#t3Guess').textContent=g&&g.guess?g.guess:''}})}
+  done=i;$('#t3Cap').textContent='ขั้นที่ '+(done+1)+': '+c.steps[done].cap;ui()}
+ // instant (no anim) catch-up for earlier steps when jumping
+ $('#t3Steps').onclick=e=>{const b=e.target.closest('button');if(b)playTo(+b.dataset.i)};
+ $('#t3All').onclick=()=>{clearDraw();done=-1;playTo(CON[t3.get()].steps.length-1);$('#t3Cap').textContent='กำลังสร้างทั้งหมด…'};
+ $('#t3Clr').onclick=()=>{clearDraw();done=-1;$('#t3Cap').textContent='กดเลขขั้นเพื่อเริ่มสร้าง';$('#t3Guess').textContent='';ui()};
+ $('#t3Tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;t3.set(b.dataset.k);clearDraw();done=-1;$('#t3Cap').textContent='กดเลข 1 เพื่อเริ่ม หรือ "เล่นทั้งหมด"';$('#t3Guess').textContent='';ui()};
+ // orbit
+ let th=0.5,ph=0.85,dist=17,drag=null;
+ box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*0.008;ph=Math.max(0.2,Math.min(1.45,ph-(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY]});
+ box.addEventListener('pointerup',()=>drag=null);
+ box.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(9,Math.min(26,dist+e.deltaY*0.01))},{passive:false});
+ function resize(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const ro3=new ResizeObserver(resize);ro3.observe(box);resize();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const loop=()=>{
+  if(!act&&Q.length){act=Q.shift();act.t=0;act.start&&act.start()}
+  if(act){act.t+=reduce?act.d:1;const k=Math.min(1,act.t/act.d);act.f&&act.f(ease(k));if(k>=1){act.end&&act.end();act=null}}
+  cam.position.set(dist*Math.sin(ph)*Math.sin(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0.5,0);R.render(S,cam);requestAnimationFrame(loop)};loop();
+ three={resize};ui();
+}
+}
+</script>
+</body>
+</html>
