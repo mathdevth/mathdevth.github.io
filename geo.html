@@ -6,7 +6,7 @@
 <title>Geo-Character Studio</title>
 <meta name="claude:search" content="เว็บบทเรียนคณิตศาสตร์ ม.1 เรื่องการสร้างพื้นฐานทางเรขาคณิตด้วยวงเวียนและสันตรง นักเรียนกดดูขั้นตอนการสร้างทีละขั้นแบบเคลื่อนไหว หมุนดูวงเวียนสามมิติขณะวาดส่วนโค้ง ทำภารกิจสร้างตัวละคร กรอกใบงาน และทำแบบทดสอบท้ายคาบ หน้าตาเหมือนกระดาษกราฟบนโต๊ะเขียนแบบ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ครูใจดีที่จับมือสอน ชัด สั้น ทีละขั้น
    IDEA: โต๊ะเขียนแบบ กระดาษกราฟ วงเวียนดินสอแดง
@@ -29,18 +29,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 <body>
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,12px)}
-nav a{flex:none;color:var(--bg);text-decoration:none;font-family:Mali,sans-serif;padding:10px 14px;border-radius:10px;min-height:44px}
+nav a{flex:none;color:var(--bg);text-decoration:none;font-family:Prompt,sans-serif;padding:10px 14px;border-radius:10px;min-height:44px}
 nav a[aria-current=page]{background:var(--sun);color:#0e3b43}
 section[data-view]{display:none}section[data-view].on{display:block}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 .paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:2px solid var(--line);border-radius:18px}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.go a{background:var(--arc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-family:Mali,sans-serif}.go a.alt{background:var(--sun);color:#0e3b43}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.go a{background:var(--arc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-family:Prompt,sans-serif}.go a.alt{background:var(--sun);color:#0e3b43}
 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
-.code{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}.code b{font-family:Mali,sans-serif;color:var(--arc);font-size:20px;margin-right:6px}
+.code{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}.code b{font-family:Prompt,sans-serif;color:var(--arc);font-size:20px;margin-right:6px}
 </style>
 <nav aria-label="เมนู">
-<a href="https://mathdevth.github.io/" style="background:#ffffff22">← Math Lab</a><a href="#home">เริ่มต้น</a><a href="#lab">แล็บการสร้าง</a><a href="#compass">วงเวียน 3 มิติ</a><a href="#mission">ภารกิจตัวละคร</a><a href="#sheet">ใบงาน</a><a href="#check">Exit Ticket</a><a href="#teacher">สำหรับครู</a>
+<a href="https://mathdevth.github.io/">← Math Lab</a><a href="#home">เริ่มต้น</a><a href="#lab">แล็บการสร้าง</a><a href="#compass">วงเวียน 3 มิติ</a><a href="#mission">ภารกิจตัวละคร</a><a href="#sheet">ใบงาน</a><a href="#check">Exit Ticket</a><a href="#teacher">สำหรับครู</a>
 </nav>
 
 <section data-view="home"><div class="band hero">
@@ -52,6 +52,17 @@ section[data-view]{display:none}section[data-view].on{display:block}
 <div class="codes" id="codes"></div>
 </div>
 <div class="paper"><svg id="heroSvg" viewBox="0 0 600 600" role="img" aria-label="บอทวงเวียนที่วาดเองทีละเส้น"></svg></div>
+</div>
+<div class="band" style="padding-top:0">
+<h2>เมื่อจบคาบ นักเรียนจะ…</h2>
+<div class="goals">
+<div class="goal" style="--c:#8b5cf6"><span class="pill">รู้</span><h3>แยกตัวละคร</h3><p>บอกได้ว่าส่วนไหนของตัวละครใช้การสร้างแบบใด</p></div>
+<div class="goal" style="--c:#3b82f6"><span class="pill">ทำ</span><h3>สร้างได้จริง</h3><p>ใช้วงเวียนกับสันตรงสร้างเส้น มุม และเส้นตั้งฉาก</p></div>
+<div class="goal" style="--c:#ec4899"><span class="pill">อธิบาย</span><h3>บอกที่มาของจุด</h3><p>อธิบายได้ว่าจุดแต่ละจุดได้มาจากขั้นไหน เพราะอะไร</p></div>
+<div class="goal" style="--c:#10b981"><span class="pill">ร่วมมือ</span><h3>ทำงานเป็นทีม</h3><p>ทำตามบทบาท และประเมินผลงานเพื่อนตามเกณฑ์</p></div>
+</div>
+<h2 style="margin-top:36px">เส้นทางวันนี้ กดตามลำดับได้เลย</h2>
+<div class="path"><a href="#lab" style="--c:#3b82f6"><b>1</b>ดูขั้นตอนในแล็บ</a><a href="#compass" style="--c:#8b5cf6"><b>2</b>ดูวงเวียน 3 มิติ</a><a href="#mission" style="--c:#ec4899"><b>3</b>รับภารกิจตัวละคร</a><a href="#sheet" style="--c:#f59e0b"><b>4</b>กรอกใบงาน</a><a href="#check" style="--c:#10b981"><b>5</b>ทำ Exit Ticket</a></div>
 </div></section>
 
 <style>
@@ -59,14 +70,14 @@ section[data-view]{display:none}section[data-view].on{display:block}
 @media(max-width:860px){.lab{grid-template-columns:1fr}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .board svg{display:block;width:100%;height:auto}
-.steps{display:flex;gap:8px;margin:14px 0}.steps button{flex:1;font-family:Mali,sans-serif;font-size:20px}.steps button.on{background:var(--arc);border-color:var(--arc);color:#fff}
+.steps{display:flex;gap:8px;margin:14px 0}.steps button{flex:1;font-family:Prompt,sans-serif;font-size:20px}.steps button.on{background:var(--arc);border-color:var(--arc);color:#fff}
 .cap{background:var(--paper);border-left:6px solid var(--sun);border-radius:12px;padding:14px 16px;min-height:110px}
 .why{margin-top:12px;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px 16px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap}
 .drw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .pop{animation:pop .4s ease both}@keyframes pop{from{opacity:0;transform-box:fill-box;transform:scale(.3)}}
-.predict{margin-top:12px;color:var(--arc);font-family:Mali,sans-serif}
+.predict{margin-top:12px;color:var(--arc);font-family:Prompt,sans-serif}
 </style>
 <section data-view="lab"><div class="band">
 <h2>แล็บการสร้าง: ดูทีละขั้น</h2>
@@ -119,9 +130,9 @@ label.rng{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;a
 </div></section>
 
 <style>
-table{border-collapse:collapse;width:100%;background:var(--paper)}th,td{border:1.5px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--bg);font-family:Mali,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--paper)}th,td{border:1.5px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--bg);font-family:Prompt,sans-serif;font-weight:500}
 td input,textarea{width:100%;font:16px Sarabun,sans-serif;border:0;background:transparent;color:var(--ink);padding:6px}textarea{border:2px solid var(--line);border-radius:10px;min-height:110px;background:var(--paper)}
-.frame{background:var(--sun);color:#0e3b43;border-radius:12px;padding:12px 16px;font-family:Mali,sans-serif;margin:12px 0}
+.frame{background:var(--sun);color:#0e3b43;border-radius:12px;padding:12px 16px;font-family:Prompt,sans-serif;margin:12px 0}
 .chk label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.chk input{width:24px;height:24px;accent-color:var(--arc)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em}}
 </style>
@@ -142,7 +153,7 @@ td input,textarea{width:100%;font:16px Sarabun,sans-serif;border:0;background:tr
 <style>
 .q{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
 .opt{display:block;width:100%;text-align:left;margin:8px 0}.opt.ok{background:#2e9e6a;color:#fff;border-color:#2e9e6a}.opt.no{background:var(--arc);color:#fff;border-color:var(--arc)}
-.fb{font-family:Mali,sans-serif;margin:6px 0 0}
+.fb{font-family:Prompt,sans-serif;margin:6px 0 0}
 </style>
 <section data-view="check"><div class="band">
 <h2>Exit Ticket: เช็กตัวเอง 3 นาที</h2>
@@ -152,7 +163,7 @@ td input,textarea{width:100%;font:16px Sarabun,sans-serif;border:0;background:tr
 
 <style>
 .tl{display:grid;gap:10px}.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px}
-.tl b{font-family:Mali,sans-serif;color:var(--arc)}
+.tl b{font-family:Prompt,sans-serif;color:var(--arc)}
 </style>
 <section data-view="teacher"><div class="band">
 <h2>สำหรับครู: แผน 5E ใน 50 นาที</h2>
@@ -161,6 +172,47 @@ td input,textarea{width:100%;font:16px Sarabun,sans-serif;border:0;background:tr
 <div class="why" style="margin-top:16px"><b>แผนสำรอง:</b> สร้างเกิน 22 นาที ลดสตอรี่เหลือ 1–2 ประโยค · Gallery Walk เหลือกลุ่มละ 30 วินาที · หลายกลุ่มติดขั้นเดียวกัน หยุดสาธิตซ้ำ 1 นาที · กลุ่มที่ติด แจกการ์ดคำใบ้</div>
 </div></section>
 
+<style>
+/* GEN Z THEME: กระดาษจุดสีครีม ขอบดำหนา เงาแข็งสีสด ป้ายแคปซูล ประกายดาว */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fffaf0;--paper:#ffffff;--ink:#1b1b3a;--soft:#55557a;--grid:#efe7d6;--line:#1b1b3a;--arc:#ec4899;--sun:#fde047;--axis:#3b82f6;--pur:#8b5cf6;--grn:#10b981}
+body{background:var(--bg) radial-gradient(#e9dfcb 1.2px,transparent 1.3px) 0 0/22px 22px;font-size:18px}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(26px,3.6vw,38px)}
+h1::after{content:"";display:block;width:120px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--pur),var(--arc),var(--sun));margin-top:12px}
+nav{background:var(--bg);border-bottom:3px solid var(--ink);gap:8px;padding:10px max(4vw,10px)}
+nav a{color:var(--ink);font-family:Prompt,sans-serif;font-weight:700;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:8px 16px}
+nav a[aria-current=page]{background:var(--pur);color:#fff}
+button{font-family:Prompt,sans-serif;font-weight:700;border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);background:#fff;color:var(--ink);transition:transform .1s,box-shadow .1s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.paper,.card,.q,.cap,.why,.code,.goal,.rule,.tl div,table,textarea,.fig3{border:2.5px solid var(--ink)!important;border-radius:20px;box-shadow:6px 6px 0 var(--c,var(--pur))}
+.paper{background-color:#fff}
+.card:nth-child(4n+1),.q:nth-child(4n+1){--c:var(--pur)}.card:nth-child(4n+2),.q:nth-child(4n+2){--c:var(--axis)}.card:nth-child(4n+3),.q:nth-child(4n+3){--c:var(--arc)}.card:nth-child(4n),.q:nth-child(4n){--c:var(--grn)}
+.cap{border-left:2.5px solid var(--ink)!important;background:#fff;--c:var(--sun)}
+.why{border-style:solid!important;background:#fff;--c:var(--grn)}
+.code{--c:var(--axis)}.code b{color:var(--pur);font-family:Prompt,sans-serif}
+.rule{background:#fff!important;color:var(--ink)!important;--c:var(--arc)}.rule b{color:var(--pur)}
+.rule:last-child{background:var(--sun)!important}
+.go a{border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:Prompt,sans-serif;font-weight:700;background:var(--arc)}
+.go a.alt{background:var(--sun)}
+.steps button.on{background:var(--arc);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--pur);color:#fff}
+.frame{background:var(--sun);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:Prompt,sans-serif;font-weight:700}
+th{background:var(--pur)!important;font-family:Prompt,sans-serif}
+.opt.ok{background:var(--grn)}.opt.no{background:var(--arc)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.goal{background:#fff;padding:18px 20px}.goal h3{margin-top:10px;border-bottom:4px solid var(--c);display:inline-block;padding-bottom:4px}.goal p{margin:.4em 0 0;color:var(--soft)}
+.pill{display:inline-block;background:var(--c);color:#fff;font-family:Prompt,sans-serif;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:15px}
+.path{display:flex;flex-wrap:wrap;gap:14px}
+.path a{flex:1 1 180px;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--c);padding:14px 16px;font-family:Prompt,sans-serif;font-weight:700}
+.path b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;border:2px solid var(--ink);flex:none}
+.hero{position:relative}
+.hero::before,.hero::after{content:"✦";position:absolute;font-size:34px;color:var(--arc);top:8px;left:44%}
+.hero::after{color:var(--grn);top:auto;bottom:6px;left:2%;font-size:28px}
+.fig3{background:linear-gradient(#e0e7ff,#fffaf0)}
+section[data-view].on .band>*{animation:pop2 .35s ease both}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){nav a{padding:6px 12px;font-size:15px}body{font-size:17px}}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -177,7 +229,7 @@ function el(e,anim){
  if(e.t==='seg'){n=document.createElementNS(NS,'line');[['x1',e.a[0]],['y1',e.a[1]],['x2',e.b[0]],['y2',e.b[1]]].forEach(([k,v])=>n.setAttribute(k,v));n.setAttribute('stroke',st[e.k]);n.setAttribute('stroke-width',e.k==='axis'?3:5);if(e.k==='axis')n.setAttribute('stroke-dasharray','8 8');n.setAttribute('stroke-linecap','round')}
  else if(e.t==='arc'){n=document.createElementNS(NS,'path');n.setAttribute('d',arcPath(e));n.setAttribute('stroke','var(--arc)');n.setAttribute('stroke-width',3.5);n.setAttribute('fill','none')}
  else if(e.t==='circ'){n=document.createElementNS(NS,'circle');n.setAttribute('cx',e.c[0]);n.setAttribute('cy',e.c[1]);n.setAttribute('r',e.r);n.setAttribute('stroke','var(--ink)');n.setAttribute('stroke-width',5);n.setAttribute('fill','none')}
- else if(e.t==='pt'){n=document.createElementNS(NS,'g');n.innerHTML=`<circle cx="${e.p[0]}" cy="${e.p[1]}" r="7" fill="var(--arc)"/>`+(e.l?`<text x="${e.p[0]+e.dx}" y="${e.p[1]+e.dy}" font-family="Mali,sans-serif" font-size="28" font-weight="700" fill="var(--ink)">${e.l}</text>`:'');if(anim)n.setAttribute('class','pop');return n}
+ else if(e.t==='pt'){n=document.createElementNS(NS,'g');n.innerHTML=`<circle cx="${e.p[0]}" cy="${e.p[1]}" r="7" fill="var(--arc)"/>`+(e.l?`<text x="${e.p[0]+e.dx}" y="${e.p[1]+e.dy}" font-family="Prompt,sans-serif" font-size="28" font-weight="700" fill="var(--ink)">${e.l}</text>`:'');if(anim)n.setAttribute('class','pop');return n}
  if(anim&&n.getTotalLength===undefined){}return n}
 function draw(svg,steps,upto,animLast){
  svg.innerHTML='';
@@ -331,7 +383,7 @@ function init3d(){
  function mkLine(pts,c,dashed){const g=new THREE.BufferGeometry().setFromPoints(pts);const m=dashed?new THREE.LineDashedMaterial({color:c,dashSize:0.18,gapSize:0.14}):lineMat(c);const l=new THREE.Line(g,m);if(dashed)l.computeLineDistances();D.add(l);return l}
  function setPts(l,pts){l.geometry.dispose();l.geometry=new THREE.BufferGeometry().setFromPoints(pts);if(l.material.isLineDashedMaterial)l.computeLineDistances()}
  function dot(p,lbl){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.03,20),new THREE.MeshLambertMaterial({color:0xff5a3c}));m.position.copy(V(p,0.03));D.add(m);
-  if(lbl){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='bold 88px Mali, sans-serif';x.fillStyle='#0e3b43';x.textAlign='center';x.textBaseline='middle';x.fillText(lbl,64,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(0.7,0.7,0.7);s.position.set(p[0]+0.3,0.45,p[1]-0.3);D.add(s)}}
+  if(lbl){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='bold 88px Prompt, sans-serif';x.fillStyle='#0e3b43';x.textAlign='center';x.textBaseline='middle';x.fillText(lbl,64,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(0.7,0.7,0.7);s.position.set(p[0]+0.3,0.45,p[1]-0.3);D.add(s)}}
  // action queue
  let Q=[],act=null;
  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
