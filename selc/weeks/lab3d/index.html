@@ -1,0 +1,35 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องสาธิต 3 มิติ · SELC ครูคุ้ม</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@700&display=swap">
+<style>
+:root{--night:#0E2418;--gold:#E8A317;--goldL:#F8E3B0;--paper:#F7F6F0;--line:#E2DFD3;--ink:#14261C;--mute:#566159;--rust:#B5482B}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Anuphan,system-ui,sans-serif}
+h1,h2{font-family:"Noto Serif Thai",serif;font-weight:700;line-height:1.3;margin:0}
+.w{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
+.head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.head h1{font-size:26px}
+.head a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:500 15px Anuphan,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}button:hover{background:var(--goldL)}
+button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#view{position:relative;height:min(74vh,720px);min-height:420px;background:#DCE8E0;touch-action:none}#view canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}#labels span{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:15px;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 9px}#labels .hot{background:var(--rust);color:#fff}
+.vb{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}.vb button{padding:6px 12px;font-size:14px}
+#panel{padding:20px 22px;overflow:auto;max-height:min(74vh,720px)}#cls{margin:0;color:var(--rust);font-weight:600;font-size:14px}#panel h2{font-size:23px;margin-bottom:6px}#panel p{margin:0 0 12px}
+#ctl label{display:grid;grid-template-columns:1fr auto;margin-bottom:8px}#ctl output{font-weight:600}#ctl input{grid-column:1/-1;width:100%;height:28px;accent-color:var(--gold)}
+#pre,.acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}#pre button{padding:6px 12px;font-size:14px}.acts button{background:var(--gold);border-color:var(--gold);font-weight:600}
+dl{margin:0 0 14px;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
+#panel h3{font:600 15px Anuphan,sans-serif;margin:0 0 4px}#ask{margin:0 0 12px;padding-left:20px}#note{font-size:14px;color:var(--mute);background:var(--paper);border-radius:10px;padding:10px 12px}
+#nogl{padding:20px;background:var(--goldL);border-radius:12px}
+#stage:fullscreen{border:0;border-radius:0;height:100vh}#stage:fullscreen #view,#stage:fullscreen #panel{height:100vh;max-height:100vh}
+footer{margin-top:22px;font-size:13px;color:var(--mute)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){#stage{grid-template-columns:1fr}#view{height:52vh;min-height:320px}#panel{max-height:none}.w{padding:12px 14px 30px}.head h1{font-size:22px}#tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-14px;padding-bottom:4px}#tabs button{white-space:nowrap}#labels span{font-size:13px}}
+</style></head><body><div class="w">
+<div class="head"><a href="../../../selc.html">← หน้า SELC</a><h1>ห้องสาธิต 3 มิติ</h1></div>
+<p id="nogl" hidden>เครื่องนี้เปิดภาพ 3 มิติไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นใหม่ หรือเปิดจากเครื่องอื่น</p>
+<div id="tabs" role="group" aria-label="เลือกการสาธิต"></div>
+<div id="stage"><div id="view"><div id="labels" aria-hidden="true"></div><div class="vb"><button id="rot" aria-pressed="false">หมุนเอง</button><button id="home">มุมเริ่มต้น</button><button id="full">เต็มจอ</button></div></div>
+<div id="panel"><p id="cls"></p><h2 id="ttl"></h2><p id="say"></p><div id="ctl"></div><div id="pre"></div><div class="acts"><button id="play"></button><button id="pour"></button></div><dl id="info"></dl><h3>ถามนักเรียน</h3><ul id="ask"></ul><p id="note"></p></div></div>
+<!--src--><details style="max-width:900px;margin:18px auto;padding:12px 16px;border:1px solid #E2DFD3;border-radius:14px;background:#fff;color:#14261C;text-align:left;font-size:15px;line-height:1.65"><summary style="cursor:pointer;font-weight:600">ที่มาของสื่อนี้</summary><p style="margin:8px 0 0"><b>มุมแสงแดด</b><br>โมดูล Climate Change in SEA (SEAMEO STEM-ED ฉบับไทย มช.) หน่วย 1 บทเรียน 1.1 ใบงาน 1.1B · เล่มหลักสูตรมะม่วง GI (SELC ม.นเรศวร) ใบงาน 3.3<br>ปรับจากต้นฉบับ: เปลี่ยนจากไฟฉายเป็นการสร้างมุมด้วยวงเวียน<br>ข้อมูล: คำนวณจากตรีโกณมิติ · มุมแดดประมาณจากละติจูด</p><p style="margin:8px 0 0"><b>ขวด CO₂</b><br>โมดูล Climate Change in SEA (SEAMEO STEM-ED ฉบับไทย มช.) หน่วย 3 บทเรียน 3.1 ใบงาน 3.1A · เล่มหลักสูตรมะม่วง GI (SELC ม.นเรศวร) ใบงาน 4.2<br>ปรับจากต้นฉบับ: ทำเป็นแบบจำลอง 3D ใช้ก่อนหรือหลังทดลองจริง<br>ข้อมูล: ไม่มีข้อมูลทดลอง เป็นการจำลองกลไก</p><p style="margin:8px 0 0"><b>อัลบีโด</b><br>โมดูล Climate Change in SEA (SEAMEO STEM-ED ฉบับไทย มช.) หน่วย 2 บทเรียน 2.2 ใบงาน 2.2A<br>ปรับจากต้นฉบับ: เปลี่ยนน้ำแข็งเป็นพื้นผิวที่พบในสวน<br>ข้อมูล: ค่าสะท้อนแสงโดยประมาณ</p><p style="margin:8px 0 0"><b>พับกล่องพีระมิด</b><br>หนังสือเรียน สสวท. ม.3 เล่ม 2 หน้า 120–125 และไก่ทวง 3.1 ก<br>ปรับจากต้นฉบับ: ครูคุ้มออกแบบบริบทเอง ไม่ได้มาจากใบงานในโมดูล เชื่อมกับหน่วย 6 การออกแบบวิธีแก้ปัญหา<br>ข้อมูล: ขนาดกล่องเป็นค่าสมมติ</p><p style="margin:8px 0 0"><b>คลี่งอบกรวย</b><br>หนังสือเรียน สสวท. ม.3 เล่ม 2 หน้า 136–142 และไก่ทวง 3.2 ก<br>ปรับจากต้นฉบับ: ครูคุ้มออกแบบบริบทเอง ไม่ได้มาจากใบงานในโมดูล เชื่อมกับบทเรียน 1.1 มุมของแสงอาทิตย์<br>ข้อมูล: ขนาดงอบเป็นค่าสมมติ · D3 ค่าปกติพิษณุโลก</p><p style="margin:8px 0 0"><b>เทน้ำวัดปริมาตร</b><br>หนังสือเรียน สสวท. ม.3 เล่ม 2 เรื่องปริมาตรกรวยและทรงกลม<br>ปรับจากต้นฉบับ: ครูคุ้มออกแบบเอง ไม่ได้มาจากโมดูล<br>ข้อมูล: คำนวณจากสูตรปริมาตร</p></details><!--/src--><footer>ลากเพื่อหมุนดูรอบ ๆ · เลื่อนล้อเมาส์หรือถ่างนิ้วเพื่อซูม<br>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC</footer></div>
+<script src="lab3d.js"></script></body></html>

@@ -1,21 +1,21 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>มุมของแสงแดด · ม.1 · ครูคุ้ม</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Anuphan:wght@400;600&display=swap">
 <style>
 :root{--paper:#EEF4F8;--grid:#D6E3EC;--ink:#13304A;--graph:#5B6573;--sun:#FFC531;--sunD:#E8A400;--red:#E0442E;--soil:#B98A55;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-h1,h2,.hand{font-family:"Mali",cursive;font-weight:700;letter-spacing:0}
+body{margin:0;color:var(--ink);font:17px/1.65 "Anuphan",system-ui,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,.hand{font-family:"Noto Serif Thai",cursive;font-weight:700;letter-spacing:0}
 .w{max-width:960px;margin:0 auto;padding:0 16px 80px}
 .hero{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center;padding:36px 0 20px}
 .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 12px}
 .hero p{margin:0 0 10px;max-width:34ch;color:var(--graph)}
-.hero .ask{font-family:"Mali";font-size:20px;color:var(--ink);border-left:4px solid var(--red);padding-left:12px;max-width:30ch}
+.hero .ask{font-family:"Noto Serif Thai";font-size:20px;color:var(--ink);border-left:4px solid var(--red);padding-left:12px;max-width:30ch}
 .stage{background:var(--white);border:2px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--ink);padding:10px}
 .stage svg{touch-action:none;cursor:grab}
 .hint{font-size:14px;color:var(--graph);margin:6px 2px 0}
 nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:10px 0;background:var(--paper);border-bottom:2px solid var(--ink);scrollbar-width:none}
-nav a{flex:none;font:600 15px "Mali";text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:4px}nav a:hover,nav a:focus-visible{background:var(--sun)}
+nav a{flex:none;font:600 15px "Noto Serif Thai";text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:4px}nav a:hover,nav a:focus-visible{background:var(--sun)}
 .card{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:clamp(16px,3vw,26px);margin:28px 0;position:relative}
 .card::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid #F2B6AC}
 .card>*{position:relative;padding-left:44px}
@@ -24,27 +24,27 @@ h2{font-size:clamp(23px,3.4vw,30px);margin:0 0 10px;line-height:1.2}
 h2 .n{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.15em;background:var(--sun)}
 .q{background:#FFF6D6;border:2px dashed var(--sunD);border-radius:4px;padding:10px 14px}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.tab{font:600 15px "Mali";border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px;cursor:pointer}.tab.on{background:var(--ink);color:var(--sun)}
+.tab{font:600 15px "Noto Serif Thai";border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px;cursor:pointer}.tab.on{background:var(--ink);color:var(--sun)}
 svg{width:100%;height:auto;display:block}.cv{background:#FBFDFF;border:1px solid var(--grid);border-radius:4px}
 .nav2{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.btn{font:600 16px "Mali";border:2px solid var(--ink);border-radius:4px;padding:7px 18px;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn{font:600 16px "Noto Serif Thai";border:2px solid var(--ink);border-radius:4px;padding:7px 18px;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.alt{background:#fff}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #stxt{min-height:52px;margin:10px 0 0}
 .sl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}.sl input{flex:1;min-width:180px;accent-color:var(--red)}
-.big{font:700 34px "Mali";color:var(--red);min-width:3ch}
+.big{font:700 34px "Noto Serif Thai";color:var(--red);min-width:3ch}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:4px;margin-top:10px}
-.kpi div{padding:8px 10px;font-size:14px;color:var(--graph)}.kpi div+div{border-left:2px solid var(--ink)}.kpi b{display:block;font:700 24px "Mali";color:var(--ink)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:600 14px "Mali";border:2px solid var(--ink);background:#fff;border-radius:999px;padding:2px 12px;cursor:pointer;color:var(--ink)}.chips button:hover{background:var(--sun)}
-table{width:100%;border-collapse:collapse;font-size:16px}th,td{border:1.5px solid var(--ink);padding:7px;text-align:center}th{background:var(--ink);color:#fff;font:600 15px "Mali"}
+.kpi div{padding:8px 10px;font-size:14px;color:var(--graph)}.kpi div+div{border-left:2px solid var(--ink)}.kpi b{display:block;font:700 24px "Noto Serif Thai";color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:600 14px "Noto Serif Thai";border:2px solid var(--ink);background:#fff;border-radius:999px;padding:2px 12px;cursor:pointer;color:var(--ink)}.chips button:hover{background:var(--sun)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border:1.5px solid var(--ink);padding:7px;text-align:center}th{background:var(--ink);color:#fff;font:600 15px "Noto Serif Thai"}
 td input{width:84px;font:inherit;padding:4px;border:1.5px solid var(--graph);border-radius:4px;text-align:center}
 textarea{width:100%;min-height:60px;font:inherit;border:1.5px solid var(--graph);border-radius:4px;padding:8px;background:#FBFDFF}
-label{font:700 17px "Mali";display:block;margin-top:12px}
+label{font:700 17px "Noto Serif Thai";display:block;margin-top:12px}
 .ok{color:#1F7A4D;font-weight:600}.warn{color:var(--red)}.sm{font-size:14px;color:var(--graph)}
 footer{text-align:center;color:var(--graph);font-size:13px;margin-top:24px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:22px}.kpi b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#cs{max-width:620px}.card>svg{padding-left:0;margin-left:44px;width:calc(100% - 44px)}@media(max-width:640px){.card>svg{margin-left:22px;width:calc(100% - 22px)}}.back{display:inline-block;font:600 15px "Mali";color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:4px;padding:2px 12px;margin-bottom:14px;background:#fff}.back:hover{background:var(--sun)}.ans{margin-top:14px;border:2px dashed var(--ink);border-radius:6px;padding:10px 14px;background:#fff}.ans summary{cursor:pointer;font:600 17px "Mali";color:var(--ink)}.ans summary:focus-visible{outline:3px solid var(--sun)}.ans img{display:block;width:100%;height:auto;margin:12px 0 6px;border-radius:4px}</style></head><body><div class="w">
+#cs{max-width:620px}.card>svg{padding-left:0;margin-left:44px;width:calc(100% - 44px)}@media(max-width:640px){.card>svg{margin-left:22px;width:calc(100% - 22px)}}.back{display:inline-block;font:600 15px "Noto Serif Thai";color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:4px;padding:2px 12px;margin-bottom:14px;background:#fff}.back:hover{background:var(--sun)}.ans{margin-top:14px;border:2px dashed var(--ink);border-radius:6px;padding:10px 14px;background:#fff}.ans summary{cursor:pointer;font:600 17px "Noto Serif Thai";color:var(--ink)}.ans summary:focus-visible{outline:3px solid var(--sun)}.ans img{display:block;width:100%;height:auto;margin:12px 0 6px;border-radius:4px}</style></head><body><div class="w">
 <header class="hero" id="sim"><div><a class="back" href="https://mathdevth.github.io/selc.html" target="_top">← กลับหน้า SELC ไล่คาบ</a><h1>มุมของแสงแดด</h1>
 <p class="ask">ดวงอาทิตย์ดวงเดียวกัน ทำไมเที่ยงวันร้อนกว่าตอนเช้า?</p>
 <p>คณิต ม.1 การสร้างทางเรขาคณิต × วิทยาศาสตร์ภูมิอากาศ · ลากดวงอาทิตย์แล้วดูแสงบนพื้น</p></div>
@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--graph);font-size:13px;margin-top:24px}
 <tr><td>ปลาย มี.ค.</td><td>≈ 73°</td><td><button class="tab" data-go="73">ลอง</button></td></tr>
 <tr><td>ปลาย เม.ย. (ร้อนสุด)</td><td>≈ 90° (ตั้งฉาก)</td><td><button class="tab" data-go="90">ลอง</button></td></tr></table></div>
 <p class="sm">คิดต่อ: ช่วงที่มะม่วงออกดอก แดดเอียงแค่ไหน? ถ้าช่วง ก.พ.–เม.ย. ร้อนจัดและแล้ง จะส่งผลต่อดอกและผลอย่างไร → ไปต่อคาบ F1 ศุกร์ 25 ธ.ค.</p></div>
-<footer><a href="ใบงาน-มุมของแสงแดด-ม1.pdf" download>ดาวน์โหลดใบงาน "มุมของแสงแดด"</a> · โมดูล 1 บทเรียน 1.3 (ละติจูดกับอุณหภูมิ) · ค 2.2 ม.1/1 · ว 3.2 ม.1/2<br>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม</footer></div>
+<!--src--><details style="max-width:900px;margin:18px auto;padding:12px 16px;border:1px solid #E2DFD3;border-radius:14px;background:#fff;color:#14261C;text-align:left;font-size:15px;line-height:1.65"><summary style="cursor:pointer;font-weight:600">ที่มาของสื่อนี้</summary><p style="margin:8px 0 0">โมดูล Climate Change in SEA (SEAMEO STEM-ED ฉบับไทย มช.) หน่วย 1 บทเรียน 1.1 ใบงาน 1.1B · เล่มหลักสูตรมะม่วง GI (SELC ม.นเรศวร) ใบงาน 3.3<br>ปรับจากต้นฉบับ: เปลี่ยนจากไฟฉายเป็นการสร้างมุมด้วยวงเวียน<br>ข้อมูล: คำนวณจากตรีโกณมิติ · มุมแดดประมาณจากละติจูด</p></details><!--/src--><footer><a href="ใบงาน-มุมของแสงแดด-ม1.pdf" download>ดาวน์โหลดใบงาน "มุมของแสงแดด"</a> · โมดูลหน่วย 1 บทเรียน 1.1 ใบงาน 1.1B · ค 2.2 ม.1/1 · ว 3.2 ม.1/2<br>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม</footer></div>
 <script>
 var S={};try{S=JSON.parse(localStorage.getItem('sun-m1')||'{}')}catch(e){}function sv(){try{localStorage.setItem('sun-m1',JSON.stringify(S))}catch(e){}}
 var NS='http://www.w3.org/2000/svg';function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
