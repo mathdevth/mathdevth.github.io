@@ -1,0 +1,44 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ห้องครู SELC 🔒</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<style>:root{--ink:#1F3A2B;--mango:#F6B21B;--paper:#F4F7EE;--grid:#E2E9DA;--red:#D9452F;--mute:#5E6B60}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",sans-serif;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.w{max-width:760px;margin:0 auto;padding:16px}h1,h2,.btn,b.m{font-family:Mali,cursive;font-weight:700}
+.back{font:600 14px Mali;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:3px 12px;background:#fff}
+.box{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;margin-top:18px;box-shadow:4px 4px 0 rgba(31,58,43,.15)}
+input{font:inherit;font-size:18px;border:2px solid #9AA79A;border-radius:10px;padding:8px 12px;width:100%;margin:8px 0}
+.btn{font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:8px 18px;cursor:pointer;background:var(--mango);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.alt{background:#fff;box-shadow:none}
+.grp{margin-top:14px}.grp h2{font-size:17px;margin:0 0 6px}.it{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid #C9D3C3;border-radius:12px;padding:8px 12px;margin:6px 0;background:#FBFDF8}
+.err{color:var(--red);font-weight:600}.note{font-size:13px;color:var(--mute)}label{font-size:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}</style></head><body><div class="w">
+<a class="back" href="../../selc.html">← หน้าแรก SELC</a>
+<div class="box" id="lock"><h1>🔒 ห้องครู</h1><p>เฉลยใบงาน แผนฉบับเต็ม และเอกสารสำหรับครู/อาจารย์ที่ปรึกษา ไฟล์ถูกเข้ารหัสไว้ ต้องใส่รหัสก่อนจึงเปิดได้</p>
+<form id="f"><input type="password" id="pw" autocomplete="current-password" placeholder="รหัสเข้าห้องครู" aria-label="รหัสเข้าห้องครู">
+<label><input type="checkbox" id="rem" style="width:auto;margin:0 6px 0 0" checked>จำไว้ในเครื่องนี้</label><br><br>
+<button class="btn" id="go">เปิดห้องครู</button> <span id="msg" class="err" role="alert"></span></form>
+<p class="note">ถ้าเป็นเครื่องสาธารณะ เอาติ๊ก "จำไว้" ออก</p></div>
+<div class="box" id="room" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h1>📂 ห้องครู</h1><button class="btn alt" id="out">ออกจากห้องครู</button></div><p id="who" class="note"></p><div id="list"></div></div>
+<p class="note" style="text-align:center;margin-top:24px">© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม</p></div>
+<script>
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),SK='selc-vault-k';let V,KEY,ITEMS;
+const msg=t=>document.getElementById('msg').textContent=t;
+async function load(){if(!V){const r=await fetch('vault.json',{cache:'no-store'});V=await r.json()}return V}
+async function openWithKey(raw,who){KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const m=b64(V.man);
+ITEMS=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},KEY,m.slice(12))));show(who)}
+async function tryPw(pw){await load();const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+for(const w of V.wraps){const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(w.salt),iterations:V.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+try{const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.iv)},k,b64(w.ct)));return [raw,w.who]}catch(e){}}return null}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('pw').value.trim();if(!pw){msg('ใส่รหัสก่อนนะ');return}
+const bt=document.getElementById('go');bt.disabled=true;msg('');bt.textContent='กำลังตรวจรหัส…';
+try{if(!crypto.subtle)throw new Error('ns');const r=await tryPw(pw);if(!r){msg('รหัสไม่ถูกต้อง ลองใหม่');return}
+if(document.getElementById('rem').checked){try{localStorage.setItem(SK,JSON.stringify([btoa(String.fromCharCode(...r[0])),r[1]]))}catch(_){}}
+await openWithKey(r[0],r[1])}catch(err){msg(err.message==='ns'?'เบราว์เซอร์นี้เปิดไม่ได้ ลอง Chrome/Safari รุ่นใหม่':'โหลดไฟล์ไม่ได้ ลองรีเฟรช')}finally{bt.disabled=false;bt.textContent='เปิดห้องครู'}};
+function show(who){document.getElementById('lock').hidden=true;document.getElementById('room').hidden=false;document.getElementById('who').textContent='เข้าด้วยรหัส: '+who+' · แตะ "เปิด" เพื่อดูไฟล์';
+const G={};ITEMS.forEach((it,i)=>{(G[it.g]=G[it.g]||[]).push([it,i])});const T={plan:'📘 แผนฉบับเต็ม','ม.1':'📗 เฉลย ม.1','F1':'🥭 เฉลย F1 บูรณาการ','ม.3':'📙 เฉลย ม.3'};
+document.getElementById('list').innerHTML=Object.keys(G).map(g=>`<div class="grp"><h2>${T[g]||g}</h2>${G[g].map(([it,i])=>`<div class="it"><span>${it.n}</span><button class="btn" data-i="${i}">เปิด</button></div>`).join('')}</div>`).join('');
+document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>op(+b.dataset.i,b))}
+async function op(i,b){const it=ITEMS[i],w=window.open('about:blank','_blank');b.textContent='กำลังเปิด…';
+try{const r=await fetch('f/'+it.f,{cache:'no-store'});const buf=new Uint8Array(await r.arrayBuffer());const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));
+const url=URL.createObjectURL(new Blob([pt],{type:it.m}));if(w)w.location.href=url;else location.href=url}catch(e){if(w)w.close();alert('เปิดไฟล์ไม่ได้ ลองรีเฟรชหน้านี้')}finally{b.textContent='เปิด'}}
+document.getElementById('out').onclick=()=>{try{localStorage.removeItem(SK)}catch(_){}KEY=null;ITEMS=null;document.getElementById('room').hidden=true;document.getElementById('lock').hidden=false;document.getElementById('pw').value=''};
+(async()=>{try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s){await load();await openWithKey(b64(s[0]),s[1])}}catch(e){try{localStorage.removeItem(SK)}catch(_){}}})();
+</script></body></html>

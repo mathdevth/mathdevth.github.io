@@ -1,0 +1,358 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผน SELC ฉบับปรับ ม.1–ม.3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FFF8EC;--card:#fff;--ink:#1D2433;--mut:#5C6577;--line:#EEDFC2;--sci:#1E8A5A;--soc:#B25E12;--mat:#2F6FD6;--tec:#7A4BE0;--int:#C0392B;--key:#FFF1C7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:18px 16px 60px}h1,h2,h3{font-family:Mitr,sans-serif;font-weight:500;margin:0 0 6px;line-height:1.3}
+h1{font-size:clamp(24px,4vw,36px)}h2{font-size:22px;margin-top:4px}h3{font-size:17px}.mut{color:var(--mut)}.sm{font-size:14px}
+.hero{background:linear-gradient(135deg,#FFE3A8,#FFF3DA);color:#2A1600;border-radius:20px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}nav.toc a{font:500 14px Mitr;background:#ffffffcc;color:#2A1600;border-radius:999px;padding:3px 12px;text-decoration:none}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.chg div{border-left:4px solid var(--mat);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px}.chg b{font-family:Mitr;font-weight:500}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{font:500 14px Mitr;background:var(--key)}
+td.w{font:500 14px Mitr;white-space:nowrap}.sci{color:var(--sci)}.soc{color:var(--soc)}.mat{color:var(--mat)}.tec{color:var(--tec)}.int{color:var(--int)}
+.tag{display:inline-block;font:500 12px Mitr;border-radius:999px;padding:0 8px;border:1px solid currentColor;margin:1px 2px 1px 0}
+.ref{font-size:12.5px;color:var(--mut)}.ok{color:var(--sci);font-weight:600}.todo{color:var(--int);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}
+.fri{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.fri div{border:2px solid var(--int);border-radius:12px;padding:10px;font-size:14px}.fri div.no{border-style:dashed;border-color:var(--line);color:var(--mut)}.fri b{font-family:Mitr;font-weight:500;display:block}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
+@media print{nav.toc{display:none}.card{break-inside:avoid}body{background:#fff}}
+.wks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.wk{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}.wk-h{font:500 14px Mitr;margin-bottom:6px}.wk svg,.flowbox svg{width:100%;height:auto;display:block}.flowbox{overflow-x:auto}.flowbox svg{min-width:640px}
+@keyframes bob{50%{transform:translateY(-4px)}}.bob{animation:bob 2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 12s linear infinite}
+@keyframes rise{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}.rise{transform-origin:165px 94px;animation:rise 3s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(40px);opacity:0}}.drop{animation:drop 1.4s linear infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-44px);opacity:0}}.bub{animation:bub 2.4s ease-out infinite}
+@keyframes draw{0%{stroke-dashoffset:300}60%,100%{stroke-dashoffset:0}}.draw{stroke-dasharray:300;animation:draw 4s ease infinite}
+@keyframes grow{0%{transform:scaleY(0)}40%,100%{transform:scaleY(1)}}.grow{animation:grow 3.5s ease infinite}
+@keyframes heat{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}.heat{animation:heat 1.8s ease-in-out infinite}
+@keyframes unroll{0%{transform:scaleY(0)}40%,100%{transform:scaleY(1)}}.unroll{transform-origin:100px 24px;animation:unroll 4s ease infinite}
+@keyframes fadein{0%,35%{opacity:0}55%,100%{opacity:1}}.fadein{animation:fadein 4s ease infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:8 4;animation:flow 1s linear infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.pop{animation:pop .6s ease both}
+@media (prefers-reduced-motion:reduce){.wk *,.flowbox *{animation:none!important}}
+.fcell{background:#FDECEA;font-size:13px}.fcell.no{background:transparent;color:var(--mut);text-align:center}
+.trail{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;counter-reset:q}.qn{position:relative;border:2px solid var(--int);border-radius:14px;padding:10px;font-size:14px;animation:pop .6s ease both}.qn b{font-family:Mitr;color:var(--int)}.qleft{margin-top:6px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:4px;animation:heat 2.4s ease-in-out infinite}
+.mbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mbtn button{font:500 13px Mitr;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}.mbtn button.on{background:var(--int);color:#fff;border-color:var(--int)}
+#mdl g[data-v]{transition:opacity .6s,transform .6s}#mdl g.off{opacity:0;transform:translateY(8px)}#mdl{background:#FFFBF2;border-radius:12px}
+.cer>div{border-left:5px solid var(--line);padding:6px 10px;margin:6px 0;background:var(--bg);border-radius:6px;font-size:14px}.cer .c{color:var(--mat)}.cer .e{color:var(--sci)}.cer .r{color:var(--soc)}
+.vinyl{border:3px solid #F2A007;border-radius:10px;padding:12px;background:#FFF8E1;color:#2A1600}.vt{font:500 17px Mitr;text-align:center}.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.vg div{background:#fff;border:1px dashed #E0B860;border-radius:8px;padding:14px 4px;text-align:center;font-size:13px}.vc{background:#F2A007;border-radius:8px;padding:6px;text-align:center;font-size:14px}.vf{font-size:11px;margin-top:6px;text-align:center}.flyer{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:10px}
+td.dot{text-align:center;color:var(--sci);font-size:16px}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.rcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}#pbar{height:100%;width:0;background:linear-gradient(90deg,#1E8A5A,#F2A007);transition:width .6s}.ck{display:block;font-size:14px;padding:2px 0;cursor:pointer}
+@media print{.rcard{break-inside:avoid}}
+
+/* ===== mango theme ===== */
+:root{--bg:#FBF8EF;--card:#FFFFFF;--ink:#1C2B1E;--mut:#5F6B5E;--line:#E9E2CC;--soft:#FBF7EA;
+--leaf:#1F5F3A;--leaf2:#2E7D4F;--gold:#F4A300;--gold2:#FFD25A;--sky:#2B7BB9;--sci:#2E7D4F;--soc:#D9640B;--mat:#2B6CB0;--tec:#7B4FC9;--int:#C2410C;--acc:#F4A300}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-size:16px}
+.w{padding-top:12px}
+h1,h2,h3,.wk-h,nav.toc a,th,td.w,.chg b,.fri b,.qn b,.mbtn button,.vt{font-family:Kanit,Sarabun,sans-serif!important}
+h2{font-size:clamp(18px,2.4vw,22px);display:flex;align-items:center;gap:10px;font-weight:600;color:var(--leaf)}
+h2::before{content:"";width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--gold);transform:rotate(-45deg);flex:none;box-shadow:0 0 0 4px #F4A30026}
+h3{color:var(--leaf2)}
+.hero{background:radial-gradient(600px 260px at 85% 20%,#FFD25A55,transparent 70%),linear-gradient(135deg,#123D25 0%,#1F5F3A 55%,#3E8E4F 100%);color:#fff;border-radius:22px;padding:clamp(18px,4vw,32px);position:relative;overflow:hidden;box-shadow:0 18px 40px -22px #123D25}
+.hero::after{content:"🥭";position:absolute;right:-6px;bottom:-26px;font-size:clamp(90px,16vw,170px);opacity:.22;transform:rotate(-14deg);animation:bob 5s ease-in-out infinite}
+.hero h1{font-weight:600;font-size:clamp(22px,4.2vw,38px);line-height:1.25}.hero h1+p,.hero p{color:#E7F3E5}
+.hero p:first-child{display:inline-block;background:#FFD25A;color:#3A2A00!important;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+nav.toc{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:12px -16px 0;padding:10px 16px;background:#123D25ee;backdrop-filter:blur(8px);scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+@media(min-width:701px){nav.toc{margin:12px 0 0;border-radius:16px;flex-wrap:wrap;justify-content:center}}@media(max-width:700px){nav.toc{margin:10px -12px 0;padding:8px 12px}}
+nav.toc a{flex:none;background:transparent;color:#E7F3E5;border:1px solid #ffffff33;font-weight:400;font-size:13.5px;padding:5px 13px}
+nav.toc a:hover,nav.toc a:focus{background:var(--gold);color:#3A2A00;border-color:var(--gold)}
+.card{border:1px solid #EFE8D3;border-radius:20px;padding:clamp(16px,3vw,24px);box-shadow:0 10px 28px -20px #3A2A0040;margin:16px 0}
+.tag{border:none;color:#fff!important;padding:1px 9px;font-weight:500;font-family:Kanit,sans-serif}
+.tag.soc{background:var(--soc)}.tag.mat{background:var(--mat)}.tag.sci{background:var(--sci)}.tag.tec{background:var(--tec)}
+.soc{color:var(--soc)}.mat{color:var(--mat)}.sci{color:var(--sci)}.tec{color:var(--tec)}.int{color:var(--int)}
+table{border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{border:none;border-bottom:1px solid var(--line)}th{background:var(--leaf);color:#fff;font-weight:500}
+tr:nth-child(even) td{background:var(--soft)}
+td.w{color:var(--leaf);font-weight:600}td.w .mut{color:var(--mut);font-weight:400}
+td.int,.fcell{background:#FFF4D6!important;color:#7A3E00}
+.fcell.no,td.mut{color:#9AA39A}.fcell.no{background:repeating-linear-gradient(135deg,#F3F1EA 0 8px,#fff 8px 16px)!important}
+.chg div{background:var(--soft);border-left:none;border-top:4px solid var(--leaf2);border-radius:12px}
+.chg div:nth-child(3n+2){border-top-color:var(--gold)}.chg div:nth-child(3n){border-top-color:var(--sky)}
+.fri div{border:none;background:linear-gradient(135deg,#F4A300,#FFC93C);color:#3A2A00;border-radius:14px;box-shadow:0 8px 18px -12px #B87700}
+.fri div .int{color:#8A1F00!important;font-weight:600}.fri div.no{background:repeating-linear-gradient(135deg,#F3F1EA 0 8px,#fff 8px 16px);color:#9AA39A;box-shadow:none;border:1px dashed #D8D2BE}
+.wk{background:#fff;border:1px solid var(--line);border-radius:16px;transition:transform .2s,box-shadow .2s}.wk:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px #3A2A0055}
+.wk-h b{background:var(--leaf);color:#FFD25A;border-radius:8px;padding:0 7px;margin-right:4px}
+.qn{border:none;background:#fff;box-shadow:inset 0 0 0 2px #CFE3C8;border-radius:16px}.qn b{color:var(--leaf)}
+.qn::after{content:"→";position:absolute;right:-9px;top:40%;color:var(--gold);font-weight:700}
+.rcard{background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px -12px #3A2A0040;border-radius:16px}
+.mbtn button{background:#fff}.mbtn button.on{background:var(--leaf);border-color:var(--leaf);color:#FFD25A}
+.bar{height:16px;background:#ECE6D2}#pbar{background:linear-gradient(90deg,#2E7D4F,#8BC34A,#F4A300)}
+.ck{padding:6px 8px;border-radius:8px}.ck:hover{background:var(--soft)}.ck input{accent-color:var(--leaf);width:18px;height:18px;vertical-align:-3px}
+td.dot{color:var(--leaf2);font-size:18px}
+.cer>div{background:#fff;box-shadow:0 0 0 1px var(--line);border-left-width:5px}
+.cer>div:nth-child(1){border-left-color:var(--mat)}.cer>div:nth-child(2){border-left-color:var(--sci)}.cer>div:nth-child(3){border-left-color:var(--soc)}
+.vinyl{border-color:var(--gold)}
+footer{color:var(--mut)}
+#totop{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:none;background:var(--leaf);color:#FFD25A;font-size:20px;box-shadow:0 8px 20px -8px #123D25;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}#totop.show{opacity:1;pointer-events:auto}
+/* ---- mobile: tables become stacked cards ---- */
+@media (max-width:700px){
+ body{font-size:15px}.w{padding:10px 12px 70px}
+ .tw{overflow:visible}.tw table{min-width:0!important;border:none;background:transparent}
+ .tw tr:first-child{display:none}
+ .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%!important}
+ .tw tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;box-shadow:0 4px 12px -10px #3A2A0060}
+ .tw tr:nth-child(even) td{background:transparent}
+ .tw td{border-bottom:1px dashed var(--line);padding:8px 12px}
+ .tw td:last-child{border-bottom:none}
+ .tw td[data-l]::before{content:attr(data-l);display:block;font:500 12px Kanit,sans-serif;color:var(--mut);margin-bottom:2px}
+ .tw td.w{background:var(--leaf)!important;color:#fff}.tw td.w .mut{color:#D7EBD3}.tw td.w br{display:none}.tw td.w span{margin-left:6px}
+ .tw td.dot{display:inline-block;width:auto!important;border:none;padding:4px 8px}
+ .tw td.dot::before{display:inline!important;margin-right:4px}
+ .grid2{grid-template-columns:1fr}
+ .flowbox{margin:0 -6px}
+ .fri,.chg,.wks,.trail,.rcards{grid-template-columns:1fr 1fr}
+ .chg{grid-template-columns:1fr}
+}
+@media (max-width:420px){.fri,.wks,.trail,.rcards{grid-template-columns:1fr}}
+@media print{body{background:#fff}nav.toc,#totop{display:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.ghead{text-align:center;background:#FAEEDA;border:1px solid #E7C98F;border-radius:14px;padding:10px;margin-bottom:6px;animation:pop .6s ease both}.ghead b{display:block;font-family:Kanit,sans-serif;color:#633806;font-size:17px}.ghead span{color:#854F0B;font-size:14px}
+.gwrap{max-width:760px;margin:0 auto}
+.gc{display:flex;gap:14px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:16px;padding:14px 16px;animation:gin .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer}
+.gc.on{transform:scale(1.025);border-color:var(--c);box-shadow:0 14px 30px -16px var(--c)}
+.gl{flex:none;width:54px;height:54px;border-radius:14px;background:var(--c);color:#fff;font:600 28px Kanit,sans-serif;display:grid;place-items:center}
+.gc.on .gl{animation:gpulse 1.2s ease-in-out infinite}
+.gb h3{margin:0 0 4px;color:var(--c);font-size:17px}.gli{color:var(--c);filter:brightness(.75);font-size:15px;animation:gfade .5s ease both}
+.gs{margin-top:6px;font-size:13px;color:var(--c);opacity:.85;border-top:1px dashed color-mix(in srgb,var(--c) 35%,transparent);padding-top:5px}
+.gd{display:inline-block;background:var(--c);color:#fff;border-radius:6px;padding:0 6px;font:500 12.5px Kanit,sans-serif;margin-right:4px}
+.gpick{background:#1F5F3A;color:#FFD25A;border-radius:999px;padding:0 8px;font-size:12px;animation:gpulse 1.6s ease-in-out infinite;display:inline-block}
+.garr{height:26px;display:flex;justify-content:center}.garr span{width:3px;height:100%;background:repeating-linear-gradient(180deg,#B8B2A0 0 6px,transparent 6px 10px);background-size:3px 20px;animation:gflow .8s linear infinite;position:relative}.garr span::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:7px solid #B8B2A0}
+.gctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}.gctl button{font:500 13px Kanit,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+@keyframes gin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gfade{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes gpulse{50%{transform:scale(1.08)}}
+@keyframes gflow{to{background-position:0 20px}}
+@media(max-width:520px){.gl{width:42px;height:42px;font-size:22px}.gc{gap:10px;padding:12px}}
+@media (prefers-reduced-motion:reduce){#grow *{animation:none!important;transition:none!important}}
+</style></head><body><div style="position:sticky;top:0;z-index:50;background:#1F3A2B;padding:8px 14px;font:600 15px sans-serif"><a href="../../selc.html" style="color:#FFE29A;text-decoration:none">← กลับหน้า SELC</a></div><div class="w">
+
+<div class="hero"><p style="margin:0;font-family:Mitr">SELC Thailand × ม.นเรศวร · โรงเรียนวังโพรงพิทยาคม</p>
+<h1>🥭 มะม่วงน้ำดอกไม้สีทองเนินมะปราง ในโลกที่ร้อนขึ้น · แผนฉบับปรับ (ม.1 + ม.3)</h1>
+<p style="margin:0">ปีดีปีไม่ดี อากาศเกี่ยวไหม และเรารู้ได้อย่างไร · 8 สัปดาห์ · 21 ธ.ค. 2569 – 12 ก.พ. 2570 · ฉบับร่าง 11 ธ.ค. 2569 (ให้ทีมตรวจใน PLC 0)</p>
+</div>
+<nav class="toc"><a href="#now">📍 ตอนนี้</a><a href="#grow">GROW</a><a href="#jap">แผนปฏิบัติการร่วม</a><a href="#cerg">เกม CER</a><a href="#is2">IS ม.2</a><a href="#prog">ความคืบหน้า</a><a href="#cal">ปฏิทิน</a><a href="#trail">เส้นทางคำถาม</a><a href="#ind">ตัวชี้วัด</a><a href="#chg">สิ่งที่ปรับ</a><a href="#fri">ศุกร์คาบ 8</a><a href="#map">แผนผัง</a><a href="#pic">ภาพรายสัปดาห์</a><a href="#wk">แผนรายสัปดาห์</a><a href="#plc">PLC</a><a href="#ev">ร่องรอยหลักฐาน</a><a href="#out">ผลลัพธ์สุดท้าย</a><a href="#eq">อุปกรณ์</a><a href="#q">ต้องยืนยัน</a></nav>
+
+<section class="card" id="now" style="border:3px solid #3F8F4E"><h2>📍 ตอนนี้: ไล่คาบ W1 (อัปเดต 22 ธ.ค. 2569 · พุธงดแทรก)</h2>
+<p class="sm">สื่อ เครื่องมือ และสิ่งที่ครูต้องทำ เรียงเป็นคาบ อยู่ที่เดียวที่ <a href="https://mathdevth.github.io/selc.html" target="_blank" rel="noopener"><b>mathdevth.github.io/selc.html</b></a> · ทุกคาบคณิตใช้คู่กับใบงานไก่ทวง</p>
+<div class="tw"><table class="sm"><tr><th>วัน/คาบ</th><th>ชั้น</th><th>กิจกรรม</th><th>ไก่ทวง</th></tr>
+<tr><td data-l="วัน/คาบ">จ. 21 · 2</td><td data-l="ชั้น">ม.3</td><td data-l="กิจกรรม">พื้นที่ผิวพีระมิด ✓</td><td data-l="ไก่ทวง">3.1 ก</td></tr>
+<tr><td data-l="วัน/คาบ">จ. 21 · 3</td><td data-l="ชั้น">ม.1</td><td data-l="กิจกรรม">ปีไหนสวนมะม่วงดีกว่ากัน (อัตราส่วน ร้อยละ) ✓</td><td data-l="ไก่ทวง">1.1–1.3</td></tr>
+<tr><td data-l="วัน/คาบ">อ. 22 · 2</td><td data-l="ชั้น">ม.1</td><td data-l="กิจกรรม">มุมของแสงแดด สร้างมุม 90°/60°/30° ✓</td><td data-l="ไก่ทวง">2.2 ก</td></tr>
+<tr><td data-l="วัน/คาบ">อ. 22 · 9</td><td data-l="ชั้น">ครู</td><td data-l="กิจกรรม">PLC 0+1 (รวม)</td><td data-l="ไก่ทวง">–</td></tr>
+<tr><td data-l="วัน/คาบ">พ. 23 · 3–4</td><td data-l="ชั้น">ม.3 / ม.1</td><td data-l="กิจกรรม">เรียนตามปกติ ไม่แทรก SELC (คาดว่ามีประชุม)</td><td data-l="ไก่ทวง">–</td></tr>
+<tr><td data-l="วัน/คาบ">ศ. 25 · 2</td><td data-l="ชั้น">ม.3</td><td data-l="กิจกรรม">กล่องมะม่วง GI ทรงพีระมิด: ใช้กระดาษน้อยสุด</td><td data-l="ไก่ทวง">3.1 ก</td></tr>
+<tr><td data-l="วัน/คาบ">ศ. 25 · 8</td><td data-l="ชั้น">ม.1 (อ. สังเกต)</td><td data-l="กิจกรรม">F1 นักสืบมะม่วง + Model v0: ใช้ภาษาเด็ก "เราคิดว่า–เพราะเห็นว่า–ซึ่งแปลว่า" ก่อน แล้วเฉลยว่าคือ C–E–R</td><td data-l="ไก่ทวง">–</td></tr>
+<tr><td data-l="วัน/คาบ">จ. 28 · 2 (W2)</td><td data-l="ชั้น">ม.3</td><td data-l="กิจกรรม">งอบชาวสวน: พื้นที่ผิวกรวย ร่มเงาต่อวัสดุ</td><td data-l="ไก่ทวง">3.2 ก</td></tr>
+<tr><td data-l="วัน/คาบ">จ. 28 · 3 (W2)</td><td data-l="ชั้น">ม.1</td><td data-l="กิจกรรม">สร้างมุม 45°/75°/135° + มุมแดด ธ.ค. ≈ 45° vs มี.ค. ≈ 75° → ต่อยอด Model</td><td data-l="ไก่ทวง">2.2 ก</td></tr></table></div>
+<p class="sm mut">ต่างจากแผนเดิม: ม.3 ใช้กล่องมะม่วง/งอบ แทนหลังคาโรงเรือน (ตามลำดับไก่ทวง พีระมิด → กรวย) เรื่องสีหลังคา/อัลบีโดไปเกริ่นใน W6 ค่าย · พุธ 23 ธ.ค. ไม่แทรก SELC (ประชุม) ย้ายกล่องมะม่วงไปศุกร์ และย้ายกรวย/สร้างมุมไป จ. 28</p></section>
+<div class="card" id="re17" style="border:2px solid #F4A300"><h2>ปรับแผน 17 ธ.ค. 2569: สัปดาห์ 14–18 ธ.ค. ไม่ว่าง</h2>
+<ul class="sm"><li><b>นัด อ. และ ศน. คงเดิมทั้งหมด</b>: PLC 3 + ศน. พฤ. 21 ม.ค. · สังเกตคาบ F2 ศ. 22 ม.ค. · ค่ายกับ อ. ศ. 29 ม.ค. · ส่งมอบ ศ. 12 ก.พ. · PLC 6 อ. 16 ก.พ.</li>
+<li><b>PLC 0 (เดิม 15 ธ.ค.) + PLC 1 (เดิม 24 ธ.ค.) → รวมเป็นครั้งเดียว อ. 22 ธ.ค. คาบ 9</b> ตกลงแผน แบ่งงาน และเตรียม F1 พร้อมกัน</li>
+<li><b>W1 เริ่ม 21 ธ.ค. ตามเดิม</b> · ใช้งานที่มีอยู่แล้ว: จ. 21 สังคมทำแผนที่ GI (ใช้แผนที่ที่หาได้ทันที) · คาบคณิตใช้คาบมะม่วงที่สอนแล้วต่อยอด · F1 ศ. 25 ธ.ค. CER #1 + Model v0 คงเดิม</li>
+<li><b>งานเตรียมที่ตั้งใจทำสัปดาห์นี้ เลื่อนไป 21–24 ธ.ค.</b>: ขออนุมัติงบไวนิล/รถค่าย · ทดสอบ Wi-Fi + CODAP · หนังสือขออนุญาตผู้ปกครอง (ต้องได้คืนก่อน 21 ม.ค.) · เตรียมดิน น้ำ เทอร์โมมิเตอร์ สำหรับ F1</li>
+<li>ถ้า อ. 22 ธ.ค. ครูมาไม่ครบ: ส่งการ์ดบทบาท + ใบกิจกรรมที่ 2 ทาง LINE ให้อ่านก่อน แล้วยืนยันสั้น ๆ ใน PLC 2 (พฤ. 14 ม.ค.)</li></ul></div>
+<div class="card" id="grow"><h2>GROW Canvas (กิจกรรมกลุ่ม)</h2>
+<div class="ghead"><b>กลุ่ม: โรงเรียนวังโพรงพิทยาคม · ทีม SELC</b><span>มะม่วงน้ำดอกไม้สีทองเนินมะปราง ในโลกที่ร้อนขึ้น (ม.1–ม.3)</span></div>
+<div class="gwrap"><div class="gc" data-i="0" style="--c:#0F6E56;--bg:#E1F5EE;animation-delay:0.2s"><div class="gl">G</div><div class="gb"><h3>เป้าหมาย (Goal)</h3><div class="gli" style="animation-delay:0.5s">ม.1–ม.3 ใช้ข้อมูลจริงเขียน CER + สร้างโมเดลวิทยาศาสตร์</div><div class="gli" style="animation-delay:0.65s">อธิบาย climate กับมะม่วง GI โดยไม่สรุปเกินหลักฐาน</div><div class="gs">สำเร็จเมื่อ: CER ระดับดี ≥ 70% · โมเดล v0 → Final · ไวนิลส่งชุมชน 12 ก.พ.</div></div></div><div class="garr"><span></span></div><div class="gc" data-i="1" style="--c:#993C1D;--bg:#FAECE7;animation-delay:0.55s"><div class="gl">R</div><div class="gb"><h3>สภาพจริงและช่องว่าง (Reality)</h3><div class="gli" style="animation-delay:0.85s">สอนแล้ว 1 คาบ · นักเรียนแยก weather / climate ยังไม่ได้</div><div class="gli" style="animation-delay:1.0s">ยังไม่เคยเขียน CER · ศุกร์ว่างเหลือ 5 ครั้ง · เทคโนแทรกยาก</div><div class="gs">หลักฐาน: ใบงานคาบมะม่วง · ประมวลรายวิชาสังคม · ข้อมูล D1–D19</div></div></div><div class="garr"><span></span></div><div class="gc" data-i="2" style="--c:#993C1D;--bg:#FAECE7;animation-delay:0.8999999999999999s"><div class="gl">O</div><div class="gb"><h3>ทางเลือก (Options)</h3><div class="gli" style="animation-delay:1.2s"><b>1) จ.–พฤ. สอนในคาบปกติ → ศุกร์คาบ 8 รวม CER/โมเดล</b> <span class="gpick">✓ เลือก</span></div><div class="gli" style="animation-delay:1.3499999999999999s">2) จัดเป็นโครงงาน / ค่ายเข้ม 2–3 วัน</div><div class="gs">เหตุผล: ไม่กินเวลาหลักสูตร · มีหลักฐานทุกสัปดาห์ · มีค่ายภาคสนามเสริม</div></div></div><div class="garr"><span></span></div><div class="gc" data-i="3" style="--c:#0F6E56;--bg:#E1F5EE;animation-delay:1.2499999999999998s"><div class="gl">W</div><div class="gb"><h3>สิ่งที่จะทำ (Will)</h3><div class="gli" style="animation-delay:1.5499999999999998s"><span class="gd">22 ธ.ค.</span> PLC 0+1 แบ่งงาน + เตรียม F1 (ครูคุ้ม)</div><div class="gli" style="animation-delay:1.6999999999999997s"><span class="gd">25 ธ.ค.</span> CER #1 + โมเดล v0 (ครูวิทย์)</div><div class="gli" style="animation-delay:1.8499999999999999s"><span class="gd">22 ม.ค.</span> ทดลองขวด CO₂ + อัดคลิป (ศน. สังเกต)</div><div class="gli" style="animation-delay:1.9999999999999998s"><span class="gd">29 ม.ค.</span> ค่ายภาคสนาม + อัลบีโด</div><div class="gli" style="animation-delay:2.15s"><span class="gd">12 ก.พ.</span> ส่งมอบไวนิล + ใบปลิว</div><div class="gs">ติดตาม: บันทึก PLC · แผ่น CER · คลิป · ภาพโมเดลทุกเวอร์ชัน · ผลงานจริง</div></div></div></div>
+<div class="gctl"><button id="gplay">⏸ หยุดไฮไลต์</button><span class="sm mut">แตะการ์ดเพื่อเน้นทีละขั้น</span></div></div>
+<div class="card" id="jap"><h2>แผนปฏิบัติการร่วม (Joint Action Plan)</h2>
+<div class="chg"><div style="border-top-color:#1F7A7A"><b>เป้าหมาย</b><br>• ครู 5 กลุ่มสาระทดลองใช้แผน STEM โมดูล 1–6 ใน 8 สัปดาห์<br>• CER ระดับดี ≥ 70% ของทีม<br>• Model v0 → Final มีเส้นที่หลักฐานรองรับเพิ่มขึ้น<br>• ส่งมอบไวนิล + ใบปลิว 12 ก.พ. 2570</div>
+<div style="border-top-color:#7A5F99"><b>การสนับสนุน</b><br>• ผอ. จัดเวลา PLC 7 ครั้ง ล็อกศุกร์คาบ 8<br>• ครูร่วมวิเคราะห์งาน (ตารางวิเคราะห์หน่วย ใบกิจกรรมที่ 1–2)<br>• ศน. พี่เลี้ยง: PLC 3, PLC 6, สังเกตคาบ F2<br>• อ. ม.นเรศวร: ข้อมูล D1–D19 ค่ายภาคสนาม</div>
+<div style="border-top-color:#3F6B9A"><b>หลักฐาน</b><br>• แผนและภาระงาน ตารางสอน/ตารางเรียนบูรณาการ<br>• ชิ้นงานผู้เรียน: CER ทุกฉบับ ภาพโมเดล กราฟ CODAP ไวนิล<br>• บันทึก PLC แบบสังเกต ศน. คลิป<br>• ผลการปรับปรุงการสอน (PLC 4, PLC 6)</div></div>
+<h3 style="margin-top:14px">ตัวอย่างวิเคราะห์โมดูล 1 · ระบบและแบบแผนภูมิอากาศ (W1 · 21–25 ธ.ค.)</h3>
+<div class="tw"><table><tr><th>กลุ่มสาระ</th><th>ตัวชี้วัด</th><th>บทเรียน/ใบงาน</th><th>สิ่งที่ปรับเพิ่ม</th><th>หลักฐาน/เกณฑ์</th></tr>
+<tr><td><span class="tag sci">วิทย์</span></td><td>ว 3.2 ม.1/2</td><td>1.1A weather/climate (หน้า 1) · 1.2A–B ทดลองดิน–น้ำ · 1.1E CER (หน้า 6)</td><td>อธิบายว่าพื้นผิวต่างกันส่งผลต่ออุณหภูมิ · CER #1 ด้วยการ์ด E · Model v0</td><td>CER #1 · Model v0 · ตารางผลทดลอง</td></tr>
+<tr><td><span class="tag mat">คณิต</span></td><td>ค 3.1 ม.1/1 · ค 1.1 ม.1/3</td><td>1.3A CODAP (หน้า 17) · คาบมะม่วง (สอนแล้ว)</td><td>72 สถานีไทย (D4) ความสูง vs ละติจูด · ร้อยละผลผลิต 910/820/895 · กราฟฝนรายเดือน</td><td>กราฟ CODAP + แปลความ · ใบงานร้อยละ</td></tr>
+<tr><td><span class="tag soc">สังคม</span></td><td>ส 5.1 ม.1/1 · ส 5.2 ม.1/3</td><td>แผนที่ภูมิอากาศ (ปรับจากโมดูล)</td><td>แผนที่พื้นที่ GI เนินมะปราง + มรสุม · ใครพึ่งมะม่วง</td><td>แผนที่ + ใบสรุปใครได้ใครเสีย</td></tr></table></div>
+<div class="tw" style="margin-top:10px"><table><tr><th>วัน/คาบ</th><th>วิชา/ครู</th><th>นักเรียนทำ</th><th>ส่งต่อ</th></tr>
+<tr><td>จ. 21 ธ.ค.</td><td>สังคม · ครูสังคม</td><td>แผนที่พื้นที่ GI สถานีอุตุฯ มรสุม</td><td>ประเด็นใครพึ่งมะม่วง → ศุกร์</td></tr>
+<tr><td>อ. 22 ธ.ค.</td><td>คณิต · ครูคุ้ม</td><td>ร้อยละผลผลิต + กราฟฝนรายเดือน</td><td>การ์ด E</td></tr>
+<tr><td>พฤ. 24 ธ.ค.</td><td>คณิต · ครูคุ้ม + เทคโน</td><td>CODAP 72 สถานีไทย (1.3A)</td><td>กราฟ → ครูวิทย์</td></tr>
+<tr><td class="int">ศ. 25 ธ.ค. คาบ 8</td><td>บูรณาการ · ครูวิทย์นำ</td><td>1.1A · ทดลองดิน–น้ำ · CER #1 · Model v0</td><td>W2: SageModeler (1.4)</td></tr></table></div>
+<p class="sm mut">ไฟล์ Word: แผนปฏิบัติการร่วม · ตารางวิเคราะห์หน่วย · ใบกิจกรรมที่ 1–2 (ส่งในแชต) · โมดูลที่ใช้ตามแผนของ อ.: ใช้ตามเดิม 1.3, 2.4, 2.5, 3.1, 3.4 · ปรับข้อมูลท้องถิ่น 1.1, 1.2, 1.4, 2.1, 4.1, 4.5, 4.6, 5.3, 6.1–6.4</p></div>
+<div class="card" id="chg"><h2>สิ่งที่ปรับจากแผนเดิม</h2><div class="chg">
+<div><b>1 · เหลือ ม.1 และ ม.3</b><br>ตัด ม.5 ออก · ม.1 เป็นแกนตามหน่วยของ อ. (เล่ม 0) · ม.3 เป็นทีมรุ่นพี่ เน้นข้อมูลและสื่อสารผลกับชุมชน</div>
+<div><b>2 · วิทย์ + สังคมเด่นขึ้น</b><br>ทุกสัปดาห์มีแกนความรู้ climate จากโมดูล (หน่วย 1–6) · คณิตเป็นเครื่องมือ ไม่ใช่เจ้าของเรื่อง</div>
+<div><b>เทคโนไม่แทรกคาบตัวเอง</b><br>งาน CODAP/SageModeler ทำในคาบคณิต · ครูเทคโนร่วมศุกร์คาบ 8</div><div><b>3 · แทรกในหัวข้อที่สอนปกติ</b><br>สังคมเทียบกับประมวลรายวิชาครูสังคม (ส21104, ส23102) · คณิตใช้หัวข้อในหลักสูตรเทอม 2</div>
+<div><b>4 · ร่องรอยหลักฐาน</b><br>ทุกสัปดาห์ระบุชิ้นงาน + ที่เก็บ (แฟ้มทีม/ไก่ทวง/ภาพ)</div>
+<div><b>5 · PLC ครูมีวันนัด</b><br>7 ครั้ง รวม ศน. 2 ครั้ง</div>
+<div><b>6 · ศุกร์คาบ 8 = คาบบูรณาการ</b><br>ศ. 18 ธ.ค. · 1 ม.ค. · 8 ม.ค. · 15 ม.ค. ไม่ว่าง → ใช้ 5 ศุกร์ (F1–F5)</div>
+<div><b>7–8 · ศน. + ผลลัพธ์ร่วม ผอ./ชุมชน</b><br>ไวนิล + ใบปลิวโดยนักเรียน ส่งมอบ ศ. 12 ก.พ.</div>
+<div><b>9 · อ้างอิงโมดูลทุกกิจกรรม</b><br>คู่มือครู (เล่ม 1, 284 หน้า) และใบงานนักเรียน (เล่ม 2, 132 หน้า) ระบุหน้า</div>
+<div><b>10–11 · อัดคลิป 1 คาบ + ค่าย</b><br>อัดเต็มคาบ ศ. 22 ม.ค. · ค่ายภาคสนามกับ อ.คณิตศาสตร์ศึกษา ปลาย ม.ค.</div>
+<div><b>12 · ความคืบหน้า</b><br><span class="ok">สอนแล้ว 1 คาบ</span> (ม.1 คณิต: อัตราส่วนผลผลิตมะม่วง) → นับเป็นคาบคณิตของ W1</div>
+</div></div>
+
+<div class="card" id="fri"><h2>ศุกร์คาบ 8: วันบูรณาการ (สร้าง CER + ปรับ scientific model)</h2>
+<p class="mut sm" style="margin:0 0 8px">จันทร์–พฤหัส แต่ละวิชาเตรียม "ชิ้นความรู้" ในคาบตัวเอง → ศุกร์คาบ 8 นำมาประกอบเป็น CER และเส้นในโมเดล (ครูวิทย์นำ · ครูสังคม/คณิตร่วม) · ม.1 และ ม.3 แยกห้อง ครูหมุนเวียน</p>
+<div class="fri">
+<div class="no"><b>ศ. 18 ธ.ค.</b>ไม่ว่าง · PLC 0+1 รวมเป็น อ. 22 ธ.ค. คาบ 9</div>
+<div><b>ศ. 25 ธ.ค. · F1</b>CER #1 (ฝึก) · Model v0 กระดาษ</div>
+<div class="no"><b>ศ. 1 ม.ค.</b>ไม่ว่าง (ปีใหม่) · W2 ทำ v1 ในคาบวิชา</div>
+<div class="no"><b>ศ. 8 ม.ค.</b>ไม่ว่าง · CER #2 ย่อ ทำในคาบคณิต W4</div>
+<div class="no"><b>ศ. 15 ม.ค.</b>ไม่ว่าง · Model v2 ร่างในคาบคณิต W4</div>
+<div><b>ศ. 22 ม.ค. · F2</b>ทดลองขวด CO₂ · CER #3 · Model v2 · <span class="int">🎥 อัดคลิปเต็มคาบ · ศน. สังเกต</span></div>
+<div><b>ศ. 29 ม.ค. · F3</b>CER #4 + #5 (ข้อมูลท้องถิ่น → ฝน ผลผลิต ราคา) · Model v3–v4 · <span class="int">⛺ ค่ายภาคสนาม + ทดลองอัลบีโดในสวน</span></div>
+<div><b>ศ. 5 ก.พ. · F4</b>CER สุดท้าย (ร่าง) · Final model · ร่างไวนิล/ใบปลิว</div>
+<div><b>ศ. 12 ก.พ. · F5</b>🎤 ส่งมอบไวนิล + ใบปลิว ให้ ผอ. และชุมชน · สะท้อนผล</div>
+</div></div>
+
+<div class="card" id="cal"><h2>ปฏิทินการสอน 8 สัปดาห์</h2><p class="mut sm" style="margin:0 0 8px">จ.–พฤ. แต่ละวิชาสอนในคาบปกติของตน (วัน/คาบตามตารางสอนจริงของโรงเรียน) · ศุกร์คาบ 8 = บูรณาการ · จำนวนคาบอิงตารางของ อ. (เล่ม 0 หน้า 19) · <b>งานเทคโน (CODAP/SageModeler/ออกแบบไวนิล) ย้ายไปคาบคณิตและศุกร์คาบ 8</b> เพราะแทรกในคาบเทคโนยาก</p>
+<div class="tw"><table style="min-width:720px"><tr><th style="width:12%">สัปดาห์</th><th>จ.–พฤ. (คาบรายวิชา)</th><th style="width:24%">ศุกร์คาบ 8</th><th style="width:22%">PLC ครู</th></tr><tr><td class="w">W1<br><span class="sm mut">21 ธ.ค.–25 ธ.ค.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span></td><td class="fcell"><b>F1</b><br>CER #1 · Model v0</td><td class="sm">PLC 0+1 (รวม) อ. 22 ธ.ค. คาบ 9</td></tr><tr><td class="w">W2<br><span class="sm mut">28 ธ.ค.–1 ม.ค.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span><br>ม.3 <span class="mut sm">—</span><br><span class="sm mut">หยุดสิ้นปี 31 ธ.ค.–1 ม.ค. · ม.3 สอบกลางภาค</span></td><td class="fcell no">ไม่ว่าง</td><td class="sm"></td></tr><tr><td class="w">W3<br><span class="sm mut">4 ม.ค.–8 ม.ค.</span></td><td>ม.1 <span class="tag mat">คณิต</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span><br><span class="sm mut">ม.1 สอบกลางภาคสังคม</span></td><td class="fcell no">ไม่ว่าง</td><td class="sm"></td></tr><tr><td class="w">W4<br><span class="sm mut">11 ม.ค.–15 ม.ค.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต×2</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span><br><span class="sm mut">ศุกร์ไม่ว่าง → CER #2 ย่อในคาบคณิต</span></td><td class="fcell no">ไม่ว่าง</td><td class="sm">PLC 2 พฤ. 14 ม.ค.</td></tr><tr><td class="w">W5<br><span class="sm mut">18 ม.ค.–22 ม.ค.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต×2</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span></td><td class="fcell"><b>F2</b><br>ทดลองขวด CO₂ · CER #3 · 🎥</td><td class="sm">PLC 3 ⭐ พฤ. 21 ม.ค. (ศน.)</td></tr><tr><td class="w">W6<br><span class="sm mut">25 ม.ค.–29 ม.ค.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต×2</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span></td><td class="fcell"><b>F3</b><br>CER #4+#5 · ⛺ อัลบีโด</td><td class="sm">PLC 4 พฤ. 28 ม.ค.</td></tr><tr><td class="w">W7<br><span class="sm mut">1 ก.พ.–5 ก.พ.</span></td><td>ม.1 <span class="tag soc">สังคม</span><span class="tag mat">คณิต×2</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span></td><td class="fcell"><b>F4</b><br>CER สุดท้าย (ร่าง) · Final model</td><td class="sm">PLC 5 พฤ. 4 ก.พ.</td></tr><tr><td class="w">W8<br><span class="sm mut">8 ก.พ.–12 ก.พ.</span></td><td>ม.1 <span class="tag soc">สังคม</span><br>ม.3 <span class="tag soc">สังคม</span><span class="tag mat">คณิต</span></td><td class="fcell"><b>F5</b><br>🎤 ส่งมอบ ผอ./ชุมชน</td><td class="sm">PLC 6 ⭐ อ. 16 ก.พ. (หลังจบ)</td></tr></table></div></div><div class="card" id="trail"><h2>เส้นทางคำถาม: climate ร้อยตลอด 8 สัปดาห์</h2><p class="mut sm" style="margin:0 0 8px">สิ่งที่ "ยังไม่รู้" ท้ายแต่ละสัปดาห์ กลายเป็นคำถามของสัปดาห์ถัดไป (ตามเล่ม 0 หน้า 6–8)</p><div class="trail"><div class="qn" style="animation-delay:0.0s"><b>W1</b><div>ทำไม GI สำคัญ อะไรทำให้ปีดีปีไม่ดี?</div><div class="qleft">ยังไม่รู้ → อากาศเกี่ยวไหม?</div></div><div class="qn" style="animation-delay:0.25s"><b>W2</b><div>อากาศเนินมะปรางต่างจากที่อื่นเพราะอะไร?</div><div class="qleft">ยังไม่รู้ → ปีแล้งปีหนึ่งแปลว่าภูมิอากาศเปลี่ยนไหม?</div></div><div class="qn" style="animation-delay:0.5s"><b>W3</b><div>"ปกติ" คือเท่าไร ปีเดียวบอกได้ไหม?</div><div class="qleft">ยังไม่รู้ → ต้องดูหลักฐานระดับโลก</div></div><div class="qn" style="animation-delay:0.75s"><b>W4</b><div>โลกเปลี่ยนแล้วหรือยัง อะไรเป็นสาเหตุ?</div><div class="qleft">ยังไม่รู้ → แล้วพิษณุโลกล่ะ?</div></div><div class="qn" style="animation-delay:1.0s"><b>W5</b><div>ข้อมูล 12 ปีของเราสรุปได้แค่ไหน?</div><div class="qleft">ยังไม่รู้ → ถ้าไม่ใช่แค่อุณหภูมิ ฝนล่ะ?</div></div><div class="qn" style="animation-delay:1.25s"><b>W6</b><div>ผลผลิต/ราคาเปลี่ยนเพราะฝนอย่างเดียว?</div><div class="qleft">ยังไม่รู้ → ชาวสวนรับมืออย่างไร?</div></div><div class="qn" style="animation-delay:1.5s"><b>W7</b><div>ใครเปราะบาง ปรับตัวแบบไหนมีหลักฐานรองรับ?</div><div class="qleft">ยังไม่รู้ → เราจะบอกชุมชนอะไร?</div></div><div class="qn" style="animation-delay:1.75s"><b>W8</b><div>ความคิดเราเปลี่ยนอย่างไร · action เล็กอะไรพอดีกับหลักฐาน</div><div class="qleft">ยังไม่รู้ → → ไวนิล + ใบปลิว</div></div></div></div><div class="card" id="map"><h2>แผนผังเชื่อมโยง</h2><p class="mut sm" style="margin:0 0 8px">จันทร์–พฤหัส แต่ละวิชาส่ง "ชิ้นความรู้" → ศุกร์คาบ 8 ประกอบเป็น CER และโมเดล → ผลลัพธ์ร่วมกับชุมชน</p><div class="flowbox"><svg viewBox="0 0 900 360" role="img" aria-label="แผนผังเชื่อมโยง">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+<g font-family="Mitr" font-size="15">
+<g class="pop" style="animation-delay:0.0s"><rect x="20" y="30" width="190" height="54" rx="14" fill="#B25E12"/><text x="115" y="54" text-anchor="middle" fill="#fff">สังคม (ครูสังคม)</text><text x="115" y="73" text-anchor="middle" fill="#fff" font-size="11">บริบทชุมชน · เศรษฐกิจ · ภูมิศาสตร์</text></g><g class="pop" style="animation-delay:0.15s"><rect x="20" y="108" width="190" height="54" rx="14" fill="#2F6FD6"/><text x="115" y="132" text-anchor="middle" fill="#fff">คณิต (ครูคุ้ม)</text><text x="115" y="151" text-anchor="middle" fill="#fff" font-size="11">ร้อยละ · กราฟ · สถิติ · CODAP</text></g><g class="pop" style="animation-delay:0.3s"><rect x="20" y="186" width="190" height="54" rx="14" fill="#7A4BE0"/><text x="115" y="210" text-anchor="middle" fill="#fff">เทคโน (คาบศุกร์)</text><text x="115" y="229" text-anchor="middle" fill="#fff" font-size="11">SageModeler · ออกแบบไวนิล</text></g><g class="pop" style="animation-delay:0.44999999999999996s"><rect x="20" y="264" width="190" height="54" rx="14" fill="#1E8A5A"/><text x="115" y="288" text-anchor="middle" fill="#fff">ชาวสวน · ข้อมูลจริง</text><text x="115" y="307" text-anchor="middle" fill="#fff" font-size="11">D1–D19 · ค่ายภาคสนาม</text></g>
+<path class="flow" d="M212 57 C 290 57, 300 180, 350 180" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/><path class="flow" d="M212 135 C 290 135, 300 180, 350 180" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/><path class="flow" d="M212 213 C 290 213, 300 180, 350 180" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/><path class="flow" d="M212 291 C 290 291, 300 180, 350 180" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/>
+<g class="pulse" style="transform-origin:430px 180px"><circle cx="430" cy="180" r="78" fill="#C0392B"/><text x="430" y="170" text-anchor="middle" fill="#fff">ศุกร์คาบ 8</text><text x="430" y="192" text-anchor="middle" fill="#fff" font-size="12">วิทย์นำ · บูรณาการ</text><text x="430" y="210" text-anchor="middle" fill="#fff" font-size="12">F1–F5</text></g>
+<path class="flow" d="M508 150 L590 92" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/><path class="flow" d="M508 210 L590 268" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/>
+<g class="pop" style="animation-delay:.8s"><rect x="594" y="56" width="150" height="70" rx="14" fill="#FFF1C7" stroke="#F2A007" stroke-width="2"/><text x="669" y="84" text-anchor="middle" fill="#2A1600">CER</text><text x="669" y="106" text-anchor="middle" fill="#5C6577" font-size="11">#1 → #5 → สุดท้าย</text></g>
+<g class="pop" style="animation-delay:1s"><rect x="594" y="234" width="150" height="70" rx="14" fill="#E3F4EA" stroke="#1E8A5A" stroke-width="2"/><text x="669" y="262" text-anchor="middle" fill="#123">Scientific model</text><text x="669" y="284" text-anchor="middle" fill="#5C6577" font-size="11">v0 → v4 → Final</text></g>
+<path class="flow" d="M746 92 C 800 92, 800 170, 812 176" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/><path class="flow" d="M746 268 C 800 268, 800 190, 812 184" fill="none" stroke="#999" stroke-width="2.5" marker-end="url(#ar)"/>
+<g class="pop" style="animation-delay:1.3s"><rect x="770" y="140" width="120" height="80" rx="14" fill="#F2A007"/><text x="830" y="172" text-anchor="middle" fill="#2A1600">ไวนิล</text><text x="830" y="194" text-anchor="middle" fill="#2A1600">+ ใบปลิว</text><text x="830" y="212" text-anchor="middle" fill="#2A1600" font-size="10">ผอ. · ชุมชน</text></g>
+<text x="430" y="340" text-anchor="middle" fill="#5C6577" font-size="13">PLC ครู 7 ครั้ง · ศน. ร่วม PLC 3 / PLC 6 · แก่นกลาง: climate กับมะม่วง GI</text>
+</g></svg></div></div>
+<div class="card" id="pic"><h2>ภาพแต่ละสัปดาห์</h2><div class="wks"><div class="wk"><div class="wk-h"><b>W1</b> GI มะม่วงสำคัญกับชุมชน</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><rect x="0" y="96" width="200" height="24" fill="#CFE8B0"/><rect x="92" y="60" width="12" height="40" fill="#8B5A2B"/><circle cx="98" cy="50" r="32" fill="#1E8A5A"/><ellipse class="bob" style="animation-delay:0.0s" cx="82" cy="52" rx="5" ry="7" fill="#F2A007"/><ellipse class="bob" style="animation-delay:0.3s" cx="104" cy="40" rx="5" ry="7" fill="#F2A007"/><ellipse class="bob" style="animation-delay:0.6s" cx="114" cy="60" rx="5" ry="7" fill="#F2A007"/><ellipse class="bob" style="animation-delay:0.8999999999999999s" cx="90" cy="68" rx="5" ry="7" fill="#F2A007"/><g class="spin" style="transform-origin:170px 24px"><circle cx="170" cy="24" r="10" fill="#F2A007"/><g stroke="#F2A007" stroke-width="3"><line x1="170" y1="6" x2="170" y2="10" transform="rotate(0 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(45 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(90 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(135 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(180 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(225 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(270 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(315 170 24)"/></g></g><text x="12" y="22" font-size="13" fill="#5C6577">GI</text></svg><div class="sm mut">CER #1 · Model v0 กระดาษ</div></div><div class="wk"><div class="wk-h"><b>W2</b> อากาศเนินมะปรางต่างอย่างไร</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><path d="M0 110 L60 40 L100 80 L140 30 L200 110Z" fill="#9CC98A"/><rect x="160" y="40" width="10" height="56" rx="5" fill="#fff" stroke="#999"/><rect class="rise" x="162" y="60" width="6" height="34" fill="#C0392B"/><circle cx="165" cy="98" r="8" fill="#C0392B"/><text x="20" y="24" font-size="11" fill="#5C6577">ความสูง ↔ อุณหภูมิ</text></svg><div class="sm mut">72 สถานี · CODAP · SageModeler v1</div></div><div class="wk"><div class="wk-h"><b>W3</b> ปีแล้งปีเดียว = climate เปลี่ยน?</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><ellipse cx="70" cy="34" rx="34" ry="16" fill="#B8C4D6"/><ellipse cx="96" cy="30" rx="24" ry="14" fill="#C9D3E2"/><line class="drop" style="animation-delay:0.0s" x1="56" y1="52" x2="56" y2="60" stroke="#2F6FD6" stroke-width="3" stroke-linecap="round"/><line class="drop" style="animation-delay:0.35s" x1="72" y1="52" x2="72" y2="60" stroke="#2F6FD6" stroke-width="3" stroke-linecap="round"/><line class="drop" style="animation-delay:0.7s" x1="88" y1="52" x2="88" y2="60" stroke="#2F6FD6" stroke-width="3" stroke-linecap="round"/><line class="drop" style="animation-delay:1.0499999999999998s" x1="104" y1="52" x2="104" y2="60" stroke="#2F6FD6" stroke-width="3" stroke-linecap="round"/><rect x="130" y="70" width="14" height="40" fill="#2F6FD6" opacity=".5"/><rect x="150" y="96" width="14" height="14" fill="#C0392B"/><rect x="170" y="74" width="14" height="36" fill="#2F6FD6" opacity=".5"/><text x="136" y="64" font-size="10" fill="#5C6577">2559</text></svg><div class="sm mut">ร้อยละของค่าปกติ · CER #2 ย่อ</div></div><div class="wk"><div class="wk-h"><b>W4</b> โลกเปลี่ยน? CO₂ กักความร้อน</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><rect x="46" y="44" width="34" height="62" rx="8" fill="#DDEFFF" stroke="#7FA7D9"/><rect x="110" y="44" width="34" height="62" rx="8" fill="#FFE1DA" stroke="#E08A7A"/><circle class="bub" style="animation-delay:0.0s" cx="120" cy="96" r="3" fill="#999"/><circle class="bub" style="animation-delay:0.4s" cx="127" cy="96" r="3" fill="#999"/><circle class="bub" style="animation-delay:0.8s" cx="134" cy="96" r="3" fill="#999"/><circle class="bub" style="animation-delay:1.2000000000000002s" cx="120" cy="96" r="3" fill="#999"/><circle class="bub" style="animation-delay:1.6s" cx="127" cy="96" r="3" fill="#999"/><circle class="bub" style="animation-delay:2.0s" cx="134" cy="96" r="3" fill="#999"/><text x="114" y="40" font-size="10" fill="#C0392B">+CO₂</text><g class="spin" style="transform-origin:100px 16px"><circle cx="100" cy="16" r="10" fill="#F2A007"/><g stroke="#F2A007" stroke-width="3"><line x1="100" y1="6" x2="100" y2="10" transform="rotate(0 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(45 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(90 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(135 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(180 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(225 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(270 100 16)"/><line x1="100" y1="6" x2="100" y2="10" transform="rotate(315 100 16)"/></g></g></svg><div class="sm mut">ทดลองขวด · Keeling · Model v2</div></div><div class="wk"><div class="wk-h"><b>W5</b> พิษณุโลกเปลี่ยนตามโลก?</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><line x1="20" y1="100" x2="186" y2="100" stroke="#999"/><line x1="20" y1="100" x2="20" y2="14" stroke="#999"/><polyline class="draw" points="20,70 40,62 60,74 80,58 100,66 120,60 140,72 160,56 180,64" fill="none" stroke="#2F6FD6" stroke-width="3"/><text x="104" y="24" font-size="10" fill="#5C6577">12 ปี · แนวโน้ม?</text></svg><div class="sm mut">CER #4 · Model v3 · ENSO</div></div><div class="wk"><div class="wk-h"><b>W6</b> ฝน → ผลผลิต → ราคา</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><rect class="grow" style="animation-delay:0.0s;transform-origin:38px 104px" x="30" y="34" width="16" height="70" fill="#F2A007"/><rect class="grow" style="animation-delay:0.25s;transform-origin:64px 104px" x="56" y="54" width="16" height="50" fill="#F2A007"/><rect class="grow" style="animation-delay:0.5s;transform-origin:90px 104px" x="82" y="38" width="16" height="66" fill="#F2A007"/><circle class="bob" cx="150" cy="56" r="20" fill="#F7C948" stroke="#C99A00" stroke-width="3"/><text x="141" y="62" font-size="16" fill="#7A5A00">฿</text><text x="20" y="18" font-size="10" fill="#5C6577">910 · 820 · 895 กก./ไร่</text></svg><div class="sm mut">CER #5 · Model v4 · ⛺ ค่าย</div></div><div class="wk"><div class="wk-h"><b>W7</b> อัลบีโด · ใครเปราะบาง ปรับตัวอย่างไร</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><rect x="36" y="74" width="50" height="30" fill="#fff" stroke="#ccc"/><rect x="114" y="74" width="50" height="30" fill="#333"/><path class="heat" style="animation-delay:0.0s" d="M126 70 q4 -6 0 -12 q-4 -6 0 -12" fill="none" stroke="#C0392B" stroke-width="2"/><path class="heat" style="animation-delay:0.3s" d="M139 70 q4 -6 0 -12 q-4 -6 0 -12" fill="none" stroke="#C0392B" stroke-width="2"/><path class="heat" style="animation-delay:0.6s" d="M152 70 q4 -6 0 -12 q-4 -6 0 -12" fill="none" stroke="#C0392B" stroke-width="2"/><path d="M62 66 l0 -16" stroke="#F2C14E" stroke-width="2" class="heat"/><g class="spin" style="transform-origin:170px 24px"><circle cx="170" cy="24" r="10" fill="#F2A007"/><g stroke="#F2A007" stroke-width="3"><line x1="170" y1="6" x2="170" y2="10" transform="rotate(0 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(45 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(90 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(135 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(180 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(225 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(270 170 24)"/><line x1="170" y1="6" x2="170" y2="10" transform="rotate(315 170 24)"/></g></g></svg><div class="sm mut">ทดลองอัลบีโดในสวน · CER สุดท้าย (ร่าง)</div></div><div class="wk"><div class="wk-h"><b>W8</b> ส่งมอบให้ ผอ. และชุมชน</div><svg viewBox="0 0 200 120" role="img"><rect width="200" height="120" rx="12" fill="#FFF7E6"/><rect x="30" y="18" width="140" height="6" rx="3" fill="#8B5A2B"/><rect class="unroll" x="36" y="24" width="128" height="56" fill="#F2A007"/><text class="fadein" x="100" y="56" font-size="12" text-anchor="middle" fill="#2A1600">หลักฐานบอกอะไร</text><g class="bob" style="animation-delay:0.0s"><circle cx="56" cy="94" r="6" fill="#2F6FD6"/><rect x="50" y="101" width="12" height="14" rx="5" fill="#2F6FD6"/></g><g class="bob" style="animation-delay:0.3s"><circle cx="80" cy="94" r="6" fill="#1E8A5A"/><rect x="74" y="101" width="12" height="14" rx="5" fill="#1E8A5A"/></g><g class="bob" style="animation-delay:0.6s"><circle cx="120" cy="94" r="6" fill="#B25E12"/><rect x="114" y="101" width="12" height="14" rx="5" fill="#B25E12"/></g><g class="bob" style="animation-delay:0.8999999999999999s"><circle cx="144" cy="94" r="6" fill="#7A4BE0"/><rect x="138" y="101" width="12" height="14" rx="5" fill="#7A4BE0"/></g></svg><div class="sm mut">ไวนิล + ใบปลิว · เทียบ v0 กับ Final</div></div></div></div>
+<div class="card" id="wk"><h2>แผนรายสัปดาห์ (แทรกตามหัวข้อที่สอนปกติ)</h2>
+<p class="mut sm" style="margin:0 0 8px">สมมติเปิดภาคเรียน 2/2569 วันที่ 2 พ.ย. 2569 → W1 = สัปดาห์ที่ 8 ของภาคเรียน (ประมวลรายวิชาสังคมสอบกลางภาคสัปดาห์ 10 ตรงกับ W3) · <span class="tag soc">สังคม</span> สอนในคาบปกติ · <span class="tag mat">คณิต</span> สอนในคาบปกติ · <span class="tag sci">วิทย์</span> บูรณาการเฉพาะศุกร์ · หน้าอ้างอิง: <b>ค</b> = คู่มือครู เล่ม 1 · <b>ใบ</b> = ใบงานนักเรียน เล่ม 2</p>
+<div class="tw"><table>
+<tr><th style="width:9%">สัปดาห์</th><th style="width:15%">คำถามย่อย / แกน climate</th><th>ม.1 (แกนหลัก)</th><th>ม.3 (ทีมรุ่นพี่)</th><th style="width:17%">ศุกร์คาบ 8 · วิทย์บูรณาการ</th><th style="width:15%">อ้างอิงโมดูล</th></tr>
+<tr><td class="w">W1<br><span class="sm mut">21–25 ธ.ค.</span><br>สัปดาห์ 8</td><td>ทำไม GI สำคัญกับชุมชน อะไรทำให้ปีดีปีไม่ดี<br><span class="ref">ลมฟ้าอากาศ vs ภูมิอากาศ (เบื้องต้น)</span></td>
+<td><span class="tag soc">สังคม</span> หน่วย 5 ปัญหาทรัพยากร/สิ่งแวดล้อมเอเชีย: พื้นที่ปลูก GI 90% ของจังหวัด ใครพึ่งมะม่วง<br><span class="tag mat">คณิต</span> <span class="ok">✓ สอนแล้ว</span> อัตราส่วน/ร้อยละ ผลผลิตต่อไร่ 910/820/895</td>
+<td><span class="tag soc">สังคม</span> ความร่วมมือทางเศรษฐกิจ (ASEAN): มะม่วง GI ส่งออกญี่ปุ่น เกาหลี จีน<br><span class="tag mat">คณิต</span> <b>หน่วย 3.1–3.2 พีระมิด → กรวย</b>: กล่องมะม่วง GI ใช้กระดาษน้อยสุด · งอบชาวสวนร่มเงาต่อวัสดุ (ไก่ทวง 3.1 ก, 3.2 ก)</td>
+<td class="int">F1 นักสืบมะม่วง (ภาษาเด็ก → เฉลย CER) · Model v0 กระดาษ เส้นประทั้งหมด<br><span class="sm">วิทย์: weather–climate–สมดุลพลังงาน</span></td>
+<td class="ref">ค บทเรียน 1.1 หน้า 3–12 · ใบ 1.1A ลมฟ้าอากาศกับภูมิอากาศ หน้า 1 · ใบ 1.1E CER หน้า 6</td></tr>
+<tr><td class="w">W2<br><span class="sm mut">28–30 ธ.ค.</span><br>สัปดาห์ 9</td><td>อากาศเนินมะปรางต่างจากที่อื่นอย่างไร อะไรเป็นตัวกำหนด</td>
+<td><span class="tag soc">สังคม</span> หน่วย 6 เศรษฐศาสตร์เบื้องต้น: ความขาดแคลน ค่าเสียโอกาสของชาวสวน (ปีแล้ง)<br><span class="tag mat">คณิต</span> 72 สถานีไทย: ความสูง/ละติจูดกับอุณหภูมิ (ตาราง กราฟ)</td>
+<td><span class="tag soc">สังคม</span> สอบกลางภาค ม.3 (ไม่แทรก)<br><span class="tag mat">คณิต</span> <b>หน่วย 3.2 กรวย</b>: ทำเครื่องวัดฝนจากกรวย + ฝึก CODAP/SageModeler (พี่เลี้ยง ม.1)</td>
+<td class="mut">ไม่มีศุกร์ (1 ม.ค.) · ย้ายโมเดลกระดาษลง SageModeler ในคาบคณิต</td>
+<td class="ref">ค 1.2 หน้า 13–24 · 1.3 CODAP ละติจูด–อุณหภูมิ หน้า 25–32 · ใบ 1.3A หน้า 17 · ค 1.4 SageModeler หน้า 33–42 · ใบ 1.4A หน้า 20</td></tr>
+<tr><td class="w">W3<br><span class="sm mut">4–8 ม.ค.</span><br>สัปดาห์ 10</td><td>ปีแล้งปีเดียวบอกได้ไหมว่าภูมิอากาศเปลี่ยน "ปกติ" คือเท่าไร</td>
+<td><span class="tag soc">สังคม</span> สอบกลางภาค (ไม่แทรก)<br><span class="tag mat">คณิต</span> ร้อยละของค่าปกติ: ฝน ก.พ.–เม.ย. 2559 เทียบค่าปกติ 30 ปี</td>
+<td><span class="tag soc">สังคม</span> หน่วย 3 เครื่องมือภูมิศาสตร์ GIS ภาพดาวเทียม: แผนที่พื้นที่ GI + สถานีอุตุฯ<br><span class="tag mat">คณิต</span> <b>หน่วย 3.2–3.3 กรวย ทรงกลม</b>: ฝนกี่ มม. = น้ำกี่ลิตร · ปริมาตรโอ่งทรงกลม</td>
+<td class="mut">ไม่มีศุกร์ (8 ม.ค.) · เก็บ CER #2 ไว้ทำ F2</td>
+<td class="ref">ค 2.1 หลักฐานหลายด้าน หน้า 45–54 · ใบ 2.1A หลักฐานด้านอุณหภูมิ หน้า 23 · ใบ 2.1D สภาพอากาศสุดขั้ว หน้า 32</td></tr>
+<tr><td class="w">W4<br><span class="sm mut">11–15 ม.ค.</span><br>สัปดาห์ 11</td><td>โลกเปลี่ยนแล้วหรือยัง อะไรเป็นสาเหตุ<br><span class="ref">แก่น climate: ปรากฏการณ์เรือนกระจก</span></td>
+<td><span class="tag soc">สังคม</span> หน่วย 7 พฤติกรรมการบริโภค: การบริโภคพลังงาน/ขยะกับการปล่อย CO₂<br><span class="tag mat">คณิต</span> CO₂ Mauna Loa (D19, NOAA จริง): เพิ่มปีละกี่ ppm อัตราการเปลี่ยนแปลง</td>
+<td><span class="tag soc">สังคม</span> กายภาพทวีปอเมริกาเหนือ: เทียบการปล่อย CO₂ รายประเทศ<br><span class="tag mat">คณิต</span> <b>หน่วย 3 (สรุป)</b>: น้ำเก็บพอใช้ช่วงแล้ง ก.พ.–เม.ย. ไหม</td>
+<td class="mut">ไม่มีศุกร์ (15 ม.ค.) · CER #2 ย่อในคาบคณิต (weather/climate จากข้อมูลฝน) · ร่าง Model v2 ในคาบคณิต</td>
+<td class="ref">ค 3.1 ปรากฏการณ์เรือนกระจก หน้า 107–118 · ใบ 3.1A ทดลอง หน้า 53 · ค 2.4 กราฟคีลิง หน้า 83–92 · ใบ 2.4A หน้า 48 · ค 3.4 CODAP รายประเทศ หน้า 139 · ใบ 3.4A หน้า 66</td></tr>
+<tr><td class="w">W5<br><span class="sm mut">18–22 ม.ค.</span><br>สัปดาห์ 12</td><td>พิษณุโลกเปลี่ยนตามโลกแล้วหรือยัง ข้อมูลที่มีสรุปได้แค่ไหน</td>
+<td><span class="tag soc">สังคม</span> หน่วย 8 เศรษฐกิจพอเพียง: ภูมิคุ้มกันของชาวสวนต่อปีแล้ง<br><span class="tag mat">คณิต</span> กราฟและความสัมพันธ์: อุณหภูมิ 12 ปีของสถานี (D2) แนวโน้ม</td>
+<td><span class="tag soc">สังคม</span> ภูมิอากาศและพืชพรรณธรรมชาติ: เขตภูมิอากาศที่ปลูกมะม่วงได้<br><span class="tag mat">คณิต</span> <b>หน่วย 4.1 การทดลองสุ่มและเหตุการณ์</b>: เหตุการณ์ "ปีแล้ง" "ปีฝนดี" นิยามจากข้อมูลจริง</td>
+<td class="int">F2 (22 ม.ค.) <b>ทดลองขวด CO₂</b> (วิทย์นำ) · CER #3 · Model v2: CO₂ → ความร้อนถูกกัก · 🎥 อัดคลิปเต็มคาบ · ศน. สังเกต</td>
+<td class="ref">ค 4.5 CODAP แนวโน้มลมฟ้าอากาศท้องถิ่น หน้า 197–204 · ใบ 4.5A หน้า 87 · ค 2.2 กลไกป้อนกลับ หน้า 55</td></tr>
+<tr><td class="w">W6<br><span class="sm mut">25–29 ม.ค.</span><br>สัปดาห์ 13</td><td>ผลผลิตและรายได้เปลี่ยนเพราะฝนอย่างเดียวไหม</td>
+<td><span class="tag soc">สังคม</span> หน่วย 8–9 พอเพียง → สถาบันการเงิน: รายได้ ออม เมื่อผลผลิตตก<br><span class="tag mat">คณิต</span> ร้อยละการเปลี่ยนแปลงราคา/รายได้ (65–110 บาท/กก.)</td>
+<td><span class="tag soc">สังคม</span> ทำเลที่ตั้งกับกิจกรรมเศรษฐกิจ: ทำไมเนินมะปรางเหมาะกับมะม่วง<br><span class="tag mat">คณิต</span> <b>หน่วย 4.2 ความน่าจะเป็นของเหตุการณ์</b>: โอกาสเกิดปีแล้งจากข้อมูลฝนหลายปี</td>
+<td class="int">F3 (29 ม.ค.) CER #4 + #5 · Model v3 (El Niño/La Niña, ฝน) → v4 · ⛺ ค่ายภาคสนามกับ อ.คณิตศาสตร์ศึกษา (สวนจริง) · <b>ทดลองอัลบีโด</b>: วัดอุณหภูมิพื้นขาว/ดำ ดินโล่ง/หญ้าคลุม → เพิ่มเส้น "สีพื้นผิว → ความร้อน" ในโมเดล</td>
+<td class="ref">ค 2.2 กลไกป้อนกลับ หน้า 55–66 · ใบ 2.2A การสาธิตน้ำแข็งกับอัลบีโด หน้า 40 (ปรับเป็นวัดในสวน) · ค 4.1 เกษตรกรรม หน้า 161–168 · ใบ 4.1A–B หน้า 73–74 · ค 4.2 สภาพอากาศสุดขั้ว หน้า 169 · ใบ 4.2A หน้า 77</td></tr>
+<tr><td class="w">W7<br><span class="sm mut">1–5 ก.พ.</span><br>สัปดาห์ 14</td><td>ใครเปราะบางที่สุด "ลดสาเหตุ" กับ "ปรับตัว" ต่างกันอย่างไร</td>
+<td><span class="tag soc">สังคม</span> หน่วย 9 สถาบันการเงิน: ธ.ก.ส./ประกันภัยพืชผล ช่วยชาวสวนอย่างไร<br><span class="tag mat">คณิต</span> สรุปข้อมูลลงใบปลิว (กราฟ ร้อยละ)</td>
+<td><span class="tag soc">สังคม</span> อเมริกาใต้: กรณีเปรียบเทียบเกษตรกรกับภูมิอากาศ<br><span class="tag mat">คณิต</span> <b>หน่วย 4.3 การนำไปใช้</b>: ความน่าจะเป็น → "ระดับความมั่นใจ" บนไวนิล · ออกแบบอินโฟกราฟิก</td>
+<td class="int">F4 (5 ก.พ.) CER สุดท้าย (ร่าง) + ระดับความมั่นใจ · Final model · ร่างไวนิล (ม.3) / ใบปลิว (ม.1)</td>
+<td class="ref">ค 5.1 ความเหลื่อมล้ำ หน้า 207 · ค 5.3 กรณีศึกษาความเป็นธรรม หน้า 225 · ค 6.1 การบรรเทา vs ปรับตัว หน้า 235–242</td></tr>
+<tr><td class="w">W8<br><span class="sm mut">8–12 ก.พ.</span><br>สัปดาห์ 15</td><td>ความคิดเราเปลี่ยนอย่างไร action เล็กอะไรพอดีกับหลักฐาน</td>
+<td><span class="tag soc">สังคม</span> หน่วย 10 เศรษฐกิจไทย: พึ่งพาอาศัยกันในชุมชน ปัญหาเศรษฐกิจชุมชนและทางแก้<br><span class="tag mat">คณิต</span> –</td>
+<td><span class="tag soc">สังคม</span> ภูมิอากาศ ทรัพยากร การตั้งถิ่นฐาน (ต่อยอดสู่หน่วยภัยพิบัติ/climate สัปดาห์ 17–18)<br><span class="tag mat">คณิต</span> <b>หน่วย 5.1 อัตราส่วนตรีโกณมิติ</b>: หาความสูงต้นมะม่วงจากมุมเงย/เงา · ตรวจตัวเลขไวนิลก่อนพิมพ์</td>
+<td class="int">F5 (12 ก.พ.) 🎤 ส่งมอบไวนิล + ใบปลิว ผอ. และชุมชน · เทียบ Model v0 กับ Final</td>
+<td class="ref">ค 6.4 การสื่อสารและการรณรงค์ หน้า 259–268 · ค 6.2 ออกแบบเชิงวิศวกรรม หน้า 243</td></tr>
+</table></div>
+<p class="sm mut">ชุดข้อมูล: ใช้ชุด D1–D18 ของ อ. (23 พ.ย.) และ D19 CO₂ NOAA (REAL) · ข้อมูลที่เป็น ESTIMATE/MOCK ต้องมีป้ายกำกับทุกครั้ง · หัวข้อคณิต ม.1/ม.3 ให้ครูคุ้มยืนยันลำดับตามที่สอนจริง</p></div>
+
+<div class="card" id="ind"><h2>ตัวชี้วัดรายวิชา × สัปดาห์</h2><div class="tw"><table style="min-width:760px"><tr><th>วิชา</th><th>ตัวชี้วัด</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th></tr><tr><td><b>สังคม ม.1</b></td><td class="sm">ส 5.2 ม.1/3 · ส 3.1 ม.1/1–3 · ส 3.2 ม.1/2</td><td class="dot">●</td><td class="dot">●</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr><tr><td><b>สังคม ม.3</b></td><td class="sm">ส 3.2 ม.3/4 · ส 5.1 ม.3/1–2</td><td class="dot">●</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr><tr><td><b>วิทย์ (ศุกร์)</b></td><td class="sm">ว 3.2 ม.1/2 · ม.1/6 · ม.1/7</td><td class="dot">●</td><td class="dot">—</td><td class="dot">—</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr><tr><td><b>คณิต ม.1</b></td><td class="sm">ค 1.1 ม.1/3 · ค 3.1 ม.1/1 · ค 1.3 ม.1/2–3</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">—</td></tr><tr><td><b>คณิต ม.3</b></td><td class="sm">พื้นที่ผิวและปริมาตร · ความน่าจะเป็น · อัตราส่วนตรีโกณมิติ (เล่ม 2 เทอม 2 ต่อจากวงกลมที่สอนจบแล้ว · ใส่รหัสตัวชี้วัดตามหลักสูตรสถานศึกษา)</td><td class="dot">●</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr><tr><td><b>เทคโน (ผ่านศุกร์/คณิต)</b></td><td class="sm">ว 4.2 ม.1/1 · ม.1/3 · ม.1/4 · ว 4.1 ม.1/1</td><td class="dot">—</td><td class="dot">●</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">—</td></tr><tr><td><b>ภาษาไทย (ถ้าร่วม)</b></td><td class="sm">ท 2.1 ม.1/2–3, ม.1/6 · ท 1.1 ม.1/3</td><td class="dot">●</td><td class="dot">—</td><td class="dot">—</td><td class="dot">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr></table></div><p class="ref">ตัวชี้วัดสังคม ม.1/ม.3 จากประมวลรายวิชาครูสังคม (ส21104, ส23102) · วิทย์/คณิต ม.1/เทคโน/ไทย จากเล่ม 0 หน้า 21–23 (หลักสูตร 2551 ฉบับปรับปรุง 2560) · ● = มีกิจกรรมสัปดาห์นั้น · — = ไม่มีคาบ/สอบ</p></div><div class="grid2">
+<div class="card" id="plc"><h2>นัดหมาย PLC ครู</h2>
+<div class="tw"><table style="min-width:0">
+<tr><th>ครั้ง</th><th>วัน (เสนอ)</th><th>เป้าหมาย</th></tr>
+<tr><td>PLC 0</td><td>อ. 22 ธ.ค. คาบ 9</td><td>ตกลงแผนนี้ ตารางศุกร์ แบ่งชิ้นงาน · ซ้อม CER</td></tr>
+<tr><td>PLC 1</td><td>รวมกับ PLC 0</td><td>เตรียม F1 · รวมชิ้นความรู้ W1 (ทำในครั้งเดียวกับ PLC 0)</td></tr>
+<tr><td>PLC 2</td><td>พฤ. 14 ม.ค.</td><td>สะท้อน W1–W3 · เตรียมทดลองขวด CO₂</td></tr>
+<tr><td>PLC 3 ⭐</td><td>พฤ. 21 ม.ค.</td><td><b>ศน. ร่วม</b> · ซ้อมคาบที่จะอัดคลิป</td></tr>
+<tr><td>PLC 4</td><td>พฤ. 28 ม.ค.</td><td>เตรียมค่าย + F3 · ดูคลิป F2 ร่วมกัน (Lesson Study)</td></tr>
+<tr><td>PLC 5</td><td>พฤ. 4 ก.พ.</td><td>ตรวจร่างไวนิล/ใบปลิว · เกณฑ์ CER สุดท้าย</td></tr>
+<tr><td>PLC 6 ⭐</td><td>อ. 16 ก.พ.</td><td><b>ศน. + อ.ที่ปรึกษา</b> สรุปบทเรียน สิ่งที่ปรับ สิ่งที่ส่งต่อ</td></tr>
+</table></div><p class="sm mut">หลังเลิกเรียน 45–60 นาที · บันทึกผล PLC ทุกครั้ง (แบบบันทึก + ภาพ) เป็นหลักฐาน PA</p></div>
+
+
+</div>
+
+<div class="card" id="ev"><h2>ร่องรอยหลักฐานการเรียนรู้ (เก็บอะไร ที่ไหน)</h2><div class="tw"><table style="min-width:640px">
+<tr><th>ร่องรอย</th><th>เมื่อไร</th><th>เก็บที่</th></tr>
+<tr><td>ใบงานวิชา (สังคม/คณิต) + ใบงานโมดูลที่ใช้</td><td>ทุกสัปดาห์</td><td>แฟ้มทีม · ไก่ทวง</td></tr>
+<tr><td>แผ่น CER (C–E–R + ระดับความมั่นใจ)</td><td>F1–F4</td><td>แฟ้มทีม (สแกน/ถ่ายภาพ)</td></tr>
+<tr><td>Model v0 → Final (ภาพหน้าจอ SageModeler ทุกเวอร์ชัน)</td><td>ทุกศุกร์</td><td>โฟลเดอร์ Drive ต่อทีม</td></tr>
+<tr><td>กราฟ CODAP ที่นักเรียนสร้าง</td><td>W2–W6</td><td>Drive · แนบในใบงาน</td></tr>
+<tr><td>Exit ticket "เปลี่ยนความคิดอะไร"</td><td>ท้ายศุกร์ทุกครั้ง</td><td>Google Form</td></tr>
+<tr><td>🎥 คลิปเต็มคาบ (F2 22 ม.ค.) + แบบสังเกตของ ศน.</td><td>W5</td><td>Drive (ปิดหน้า/ชื่อนักเรียนก่อนเผยแพร่)</td></tr>
+<tr><td>ภาพค่ายภาคสนาม + บันทึกสัมภาษณ์ชาวสวน</td><td>W6</td><td>Drive</td></tr>
+<tr><td>ไวนิล 1 ผืน + ใบปลิว (ไฟล์ + ภาพงานส่งมอบ)</td><td>W8</td><td>Drive · หน้าเว็บ selc2</td></tr>
+<tr><td>บันทึก PLC 0–6</td><td>ตามนัด</td><td>Drive · Padlet PA</td></tr>
+</table></div></div>
+
+<div class="grid2">
+<div class="card" id="out"><h2>ผลลัพธ์สุดท้ายร่วมกับ ผอ. และชุมชน</h2>
+<ul class="sm"><li><b>ไวนิล (ม.3 นำ, ม.1 ร่วม)</b> "ปีดีปีไม่ดีของมะม่วง GI เนินมะปราง: หลักฐานบอกอะไร" กราฟจริง 2–3 ภาพ + โมเดลสุดท้าย + ข้อสรุปพร้อมระดับความมั่นใจ</li>
+<li><b>ใบปลิว (ม.1 ทีมละ 1 แบบ)</b> สื่อถึงชาวสวน: สิ่งที่ข้อมูลบอก สิ่งที่ยังไม่รู้ และ action เล็ก (เช่น บันทึกฝน/การออกดอก)</li>
+<li><b>งานส่งมอบ ศ. 12 ก.พ. คาบ 8</b> ผอ. · ศน. · ตัวแทนชาวสวน/ชุมชน · ติดไวนิลที่จุดเห็นชัดของโรงเรียน/ชุมชน</li>
+<li>กติกา: ทุกตัวเลขบนไวนิลมาจากชุดข้อมูลที่ระบุแหล่ง · ไม่กล่าวอ้างเกินหลักฐาน</li></ul></div>
+<div class="card"><h2>อัดคลิป · ค่าย</h2><ul class="sm">
+<li><b>🎥 อัดเต็มคาบ:</b> ศ. 22 ม.ค. คาบ 8 (F2, ทดลองขวด CO₂ + CER #3) · กล้อง 2 มุม (หน้าห้อง + โต๊ะกลุ่ม) · ซ้อมใน PLC 3 · ใช้ทำ Lesson Study PLC 4 · ขออนุญาตผู้ปกครองก่อน</li>
+<li><b>⛺ ค่าย "นักสืบภูมิอากาศสวนมะม่วง":</b> มีทดลองอัลบีโดตามใบงาน 2.2A (หน้า 40) วัดทุก 2 นาที 10 นาที · ศ. 29 ม.ค. (คาบบ่าย) หรือ ส. 30 ม.ค. ครึ่งวัน · อ.คณิตศาสตร์ศึกษา ม.นเรศวร ลงพื้นที่ · สวนจริง: วัดอุณหภูมิใต้ร่ม/กลางแจ้ง สัมภาษณ์ชาวสวน เก็บข้อมูลเข้า CODAP</li></ul></div>
+</div>
+
+<div class="card" id="eq"><h2>อุปกรณ์ที่ต้องเตรียม</h2><div class="tw"><table style="min-width:640px">
+<tr><th>ใช้ใน</th><th>รายการ (ต่อกลุ่ม ถ้าไม่ระบุ)</th><th>เตรียมก่อน</th></tr>
+<tr><td>F2 ทดลองขวด CO₂ (ใบ 3.1A หน้า 53)</td><td>ขวดใสเท่ากัน 2 ใบ · เทอร์โมมิเตอร์ 2 อัน · ดินน้ำมัน/เทป · เบกกิ้งโซดา + น้ำส้มสายชู (หรือเม็ดฟู่) · โคมไฟหลอดไส้/ฮาโลเจน (LED ร้อนน้อย) · นาฬิกาจับเวลา · แว่นนิรภัย</td><td>21 ม.ค. (ซ้อมใน PLC 3)</td></tr>
+<tr><td>F3 ทดลองอัลบีโด (ใบ 2.2A หน้า 40)</td><td>กระดาษ/ผ้าสีขาว 1 + สีดำ 1 ขนาดเท่ากัน · เทอร์โมมิเตอร์ 2 อัน (ใช้ชุดเดียวกับ F2) · นาฬิกาจับเวลา · (ส่วนน้ำแข็ง) น้ำแข็งก้อน ถาด ฟอยล์</td><td>28 ม.ค.</td></tr>
+<tr><td>CODAP / SageModeler</td><td>โน้ตบุ๊ก/แท็บเล็ตกลุ่มละ 1 · Wi-Fi ทดสอบเข้า codap/sagemodeler แล้ว · ไฟล์ D1–D19 · โปรเจกเตอร์ · จองห้องคอมศุกร์คาบ 8</td><td>ก่อน W2</td></tr>
+<tr><td>สิ่งพิมพ์</td><td>ใบงานวิชา + ใบงานโมดูล · แผ่น CER A3 · กระดาษปรู๊ฟ ปากกาเมจิก โพสต์อิท · แฟ้มทีม</td><td>ทุกสัปดาห์</td></tr>
+<tr><td>🎥 อัดคลิป F2</td><td>กล้อง/มือถือ 2 · ขาตั้ง 2 · ไมค์ไร้สาย · พาวเวอร์แบงก์ · หนังสือขออนุญาตผู้ปกครอง · แบบสังเกต ศน.</td><td>21 ม.ค.</td></tr>
+<tr><td>⛺ ค่าย</td><td>รถรับส่ง · หนังสืออนุญาตผู้ปกครอง/ขอเข้าสวน · เทอร์โมมิเตอร์/เครื่องวัดความชื้น · กระดานรองเขียน · แบบสัมภาษณ์ชาวสวน · น้ำ อาหารว่าง ปฐมพยาบาล หมวก ยากันยุง · หนังสือเชิญ อ.</td><td>ขออนุมัติภายใน ธ.ค.</td></tr>
+<tr><td>🎤 ส่งมอบ</td><td>ไวนิล 1 ผืน + โครง · ใบปลิว · หนังสือเชิญ ผอ./ศน./ชุมชน · เครื่องเสียง</td><td>ส่งพิมพ์ 8 ก.พ.</td></tr>
+</table></div><p class="sm mut">ขออนุมัติงบล่วงหน้า: ไวนิล/ใบปลิว · รถไปค่าย · อุปกรณ์ทดลอง (ยังไม่ใส่ราคา)</p></div>
+
+<div class="card" id="cerg"><h2>ฝึก CER ให้ชัด: เกมการ์ด + ใบงาน</h2><p>เริ่มจากตัวอย่างง่าย <b>ทำไมแมวนอนเยอะ?</b> แล้วไต่ระดับ 5 ด่าน: แมว → อัลบีโด → CO₂ เพิ่มขึ้น → ทดลองขวด CO₂ → บอสมะม่วง (เลือก C ที่ไม่เกินหลักฐาน) · นักเรียนเลือกการ์ด E ให้ตรงกับ C มีการ์ดหลอก 5 แบบ (ความเห็น · จริงแต่ไม่เกี่ยว · เป็น R · weather ครั้งเดียว · ได้ยินมา) แล้วเลือก R</p><p><a class="tag mat" style="font-size:15px;padding:4px 14px;text-decoration:none" href="https://claude.ai/artifact/P6anzgafdXWZrGhSVWj7tz" target="_blank" rel="noopener">🃏 เปิดเกมการ์ด CER</a></p><p class="sm mut">ใช้: ด่าน 1–2 ก่อน F1 (25 ธ.ค.) · ด่าน 3–4 ก่อน/หลัง F2 (22 ม.ค.) · ด่าน 5 ก่อน CER #4 · ใบงานนำ 2 หน้า + เฉลยครู (PDF ส่งในแชต)</p></div>
+<div class="card" id="is2"><h2>ขยายผล ม.2: แทรกในคาบ IS (ไม่ใช้วันศุกร์)</h2>
+<p class="sm mut">วิชา I20202 การสื่อสารและการนำเสนอ · ครูคุ้มสอนเอง · หัวข้อทางเลือก "ภูมิอากาศกับมะม่วง GI เนินมะปราง" · ภารกิจเสริม <b>นักสืบหลักฐานภูมิอากาศ</b> ในเว็บ is-m2 (climate.html)</p>
+<div class="tw"><table><tr><th>ช่วง SELC</th><th>สัปดาห์ IS</th><th>แทรกในคาบ IS</th><th>ชิ้นงาน/คะแนน IS</th></tr>
+<tr><td class="w">W1–W2<br><span class="sm mut">21–30 ธ.ค.</span></td><td>8–9 เขียนรายงาน</td><td>เปิดหัวข้อทางเลือก · เกมการ์ด CER ด่าน 1–2 แยกหลักฐาน/ความเห็น</td><td>เลือกหัวข้อ · ใบงาน 4</td></tr>
+<tr><td class="w">W3–W4<br><span class="sm mut">4–15 ม.ค.</span></td><td>10–11 ใบงาน 5 สืบค้น</td><td>สืบค้น NOAA · NASA · กรมอุตุฯ · GI เขียนอ้างอิง (ตัวอย่างบทที่ 2)</td><td>รายการอ้างอิง ≥ 3 แหล่ง</td></tr>
+<tr><td class="w">W5–W6<br><span class="sm mut">18–29 ม.ค.</span></td><td>12–13 ใบงาน 6 ข้อค้นพบ</td><td>เขียนข้อค้นพบแบบ CER จากชุดข้อมูล D1–D19 · เกมด่าน 5</td><td>ข้อค้นพบในรายงาน (รายงาน 40)</td></tr>
+<tr><td class="w">W7–W8<br><span class="sm mut">1–12 ก.พ.</span></td><td>14–15 เริ่มโปสเตอร์</td><td>ร่างโปสเตอร์ด้วยกราฟจากทีม ม.1–ม.3 · ร่วมโชว์ 12 ก.พ. (ไม่บังคับ)</td><td>โปสเตอร์ + นำเสนอ (25)</td></tr></table></div>
+<p class="sm mut">ไม่เพิ่มคาบ ไม่ใช้ศุกร์คาบ 8 ไม่กระทบนัด อ./ศน. · เป็นหลักฐานการขยายผลข้ามระดับชั้น</p></div>
+<div class="card" id="prog"><h2>ความคืบหน้า</h2><div class="bar"><div id="pbar"></div></div><p class="sm" id="ptxt"></p>
+<div class="grid2"><div><h3>กิจกรรม</h3><label class="ck"><input type="checkbox" data-k="pre"> PLC 0+1 อ. 22 ธ.ค.</label><label class="ck"><input type="checkbox" data-k="m1-mango"> ✓ คาบมะม่วง ม.1 (สอนแล้ว)</label><label class="ck"><input type="checkbox" data-k="f1"> F1 25 ธ.ค. CER #1 + v0</label><label class="ck"><input type="checkbox" data-k="w2"> W2 ย้ายโมเดลลง SageModeler</label><label class="ck"><input type="checkbox" data-k="w3"> W3 ร้อยละค่าปกติฝน</label><label class="ck"><input type="checkbox" data-k="w4"> W4 CER #2 ย่อ + ร่าง v2</label><label class="ck"><input type="checkbox" data-k="f2"> F2 22 ม.ค. ขวด CO₂ + คลิป</label><label class="ck"><input type="checkbox" data-k="f3"> F3 29 ม.ค. ค่าย + อัลบีโด</label><label class="ck"><input type="checkbox" data-k="f4"> F4 5 ก.พ. CER สุดท้าย</label><label class="ck"><input type="checkbox" data-k="print"> ส่งพิมพ์ไวนิล 8 ก.พ.</label><label class="ck"><input type="checkbox" data-k="f5"> F5 12 ก.พ. ส่งมอบ</label><label class="ck"><input type="checkbox" data-k="plc6"> PLC 6 อ. 16 ก.พ.</label></div><div><h3>หลักฐานที่เก็บแล้ว</h3><label class="ck"><input type="checkbox" data-k="ev-cer"> แผ่น CER</label><label class="ck"><input type="checkbox" data-k="ev-model"> ภาพโมเดลทุกเวอร์ชัน</label><label class="ck"><input type="checkbox" data-k="ev-codap"> กราฟ CODAP</label><label class="ck"><input type="checkbox" data-k="ev-exit"> Exit ticket</label><label class="ck"><input type="checkbox" data-k="ev-clip"> คลิป + แบบสังเกต ศน.</label><label class="ck"><input type="checkbox" data-k="ev-camp"> ภาพค่าย + สัมภาษณ์</label><label class="ck"><input type="checkbox" data-k="ev-vinyl"> ไวนิล/ใบปลิว</label><label class="ck"><input type="checkbox" data-k="ev-plc"> บันทึก PLC</label></div></div><p class="ref">ติ๊กแล้วจำในเครื่อง/เบราว์เซอร์นี้</p></div><div class="card" id="q"><h2>ต้องยืนยันใน PLC 0</h2><ul class="sm">
+<li>วันเปิดภาคเรียน 2/2569 (แผนนี้สมมติ 2 พ.ย. → W1 = สัปดาห์ 8)</li>
+<li>ชื่อครูวิทย์/เทคโน/ภาษาไทย และ ศน. ที่ร่วม</li>
+<li>ศุกร์คาบ 8: ม.1 และ ม.3 แยกห้องหรือรวมห้อง</li>
+<li>หัวข้อคณิต ม.1 ที่สอนจริงแต่ละสัปดาห์ · ม.3 เริ่มหน่วย 3 พื้นที่ผิวและปริมาตร (วงกลมจบแล้ว) → หน่วย 4 → หน่วย 5</li>
+<li>วันค่ายและงบพิมพ์ไวนิล/ใบปลิว</li></ul></div>
+
+<footer>อ้างอิงกิจกรรม: SEAMEO STEM-ED, Climate Change in Southeast Asia (Secondary) ฉบับภาษาไทย — เล่ม 1 คู่มือครู และเล่ม 2 ใบงานนักเรียน (SELC Thailand, 2569) · เล่มหลักสูตรหน่วยมะม่วง (เล่ม 0) ทีม SELC ม.นเรศวร 24 พ.ย. 2569<br>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม</footer>
+</div><script>
+(function(){var g=[].slice.call(document.querySelectorAll('#mdl g[data-v]')),b=[].slice.call(document.querySelectorAll('.mbtn button[data-s]')),cap=document.getElementById('mcap'),V=["v0 กระดาษ: เดาว่าอากาศเกี่ยว (เส้นประ = ยังไม่มีหลักฐาน)", "v1: ความสูง → อุณหภูมิ (จาก 72 สถานี)", "v2: CO₂ → ความร้อนถูกกัก (ทดลองขวด)", "v3: El Niño/La Niña → ฝน → ผลผลิต", "v4: ผลผลิต → ราคา + ปัจจัยอื่น", "Final: + การปรับตัว + อัลบีโด"],cur=5,t=null;
+function show(n){cur=n;g.forEach(function(e){e.classList.toggle('off',+e.dataset.v>n)});b.forEach(function(e){e.classList.toggle('on',+e.dataset.s===n)});if(cap)cap.textContent=V[n]}
+b.forEach(function(e){e.onclick=function(){stop();show(+e.dataset.s)}});
+function stop(){if(t){clearInterval(t);t=null;document.getElementById('mplay').textContent='▶ เล่นอัตโนมัติ'}}
+var _mp=document.getElementById('mplay');if(_mp)_mp.onclick=function(){if(t){stop();return}this.textContent='⏸ หยุด';show(0);t=setInterval(function(){show(cur>=5?0:cur+1)},1800)};
+show(5);
+var K='selc2-plan2-prog',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+if(!('m1-mango' in st))st['m1-mango']=true;
+var cs=[].slice.call(document.querySelectorAll('#prog input'));
+function upd(){var a=cs.filter(function(c){return c.checked}).length;document.getElementById('pbar').style.width=(a/cs.length*100)+'%';document.getElementById('ptxt').textContent='ทำแล้ว '+a+' / '+cs.length+' รายการ'}
+cs.forEach(function(c){c.checked=!!st[c.dataset.k];c.onchange=function(){st[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}upd()}});upd();})();
+</script><button id="totop" aria-label="กลับด้านบน">↑</button><script>
+(function(){[].forEach.call(document.querySelectorAll('.tw table'),function(t){var h=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});[].slice.call(t.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){if(h[i]&&!c.classList.contains('w'))c.setAttribute('data-l',h[i])})})});
+var b=document.getElementById('totop');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.onclick=function(){scrollTo({top:0,behavior:'smooth'})};})();
+</script><script>(function(){var c=[].slice.call(document.querySelectorAll('#grow .gc')),k=0,t,b=document.getElementById('gplay');
+function on(n){c.forEach(function(e,i){e.classList.toggle('on',i===n)})}
+function go(){t=setInterval(function(){k=(k+1)%c.length;on(k)},2600)}
+setTimeout(function(){on(0);go()},1800);
+c.forEach(function(e,i){e.onclick=function(){clearInterval(t);t=null;b.textContent='▶ เล่นไฮไลต์';k=i;on(i)}});
+b.onclick=function(){if(t){clearInterval(t);t=null;b.textContent='▶ เล่นไฮไลต์'}else{go();b.textContent='⏸ หยุดไฮไลต์'}};})();</script></body></html>
