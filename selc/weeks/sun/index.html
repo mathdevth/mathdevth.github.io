@@ -1,0 +1,151 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>มุมของแสงแดด · ม.1 · ครูคุ้ม</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<style>
+:root{--paper:#EEF4F8;--grid:#D6E3EC;--ink:#13304A;--graph:#5B6573;--sun:#FFC531;--sunD:#E8A400;--red:#E0442E;--soil:#B98A55;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,.hand{font-family:"Mali",cursive;font-weight:700;letter-spacing:0}
+.w{max-width:960px;margin:0 auto;padding:0 16px 80px}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center;padding:36px 0 20px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 12px}
+.hero p{margin:0 0 10px;max-width:34ch;color:var(--graph)}
+.hero .ask{font-family:"Mali";font-size:20px;color:var(--ink);border-left:4px solid var(--red);padding-left:12px;max-width:30ch}
+.stage{background:var(--white);border:2px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--ink);padding:10px}
+.stage svg{touch-action:none;cursor:grab}
+.hint{font-size:14px;color:var(--graph);margin:6px 2px 0}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:10px 0;background:var(--paper);border-bottom:2px solid var(--ink);scrollbar-width:none}
+nav a{flex:none;font:600 15px "Mali";text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:4px}nav a:hover,nav a:focus-visible{background:var(--sun)}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:clamp(16px,3vw,26px);margin:28px 0;position:relative}
+.card::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid #F2B6AC}
+.card>*{position:relative;padding-left:44px}
+@media(max-width:640px){.card::before{left:20px}.card>*{padding-left:22px}}
+h2{font-size:clamp(23px,3.4vw,30px);margin:0 0 10px;line-height:1.2}
+h2 .n{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.15em;background:var(--sun)}
+.q{background:#FFF6D6;border:2px dashed var(--sunD);border-radius:4px;padding:10px 14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tab{font:600 15px "Mali";border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px;cursor:pointer}.tab.on{background:var(--ink);color:var(--sun)}
+svg{width:100%;height:auto;display:block}.cv{background:#FBFDFF;border:1px solid var(--grid);border-radius:4px}
+.nav2{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{font:600 16px "Mali";border:2px solid var(--ink);border-radius:4px;padding:7px 18px;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.alt{background:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#stxt{min-height:52px;margin:10px 0 0}
+.sl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}.sl input{flex:1;min-width:180px;accent-color:var(--red)}
+.big{font:700 34px "Mali";color:var(--red);min-width:3ch}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:4px;margin-top:10px}
+.kpi div{padding:8px 10px;font-size:14px;color:var(--graph)}.kpi div+div{border-left:2px solid var(--ink)}.kpi b{display:block;font:700 24px "Mali";color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:600 14px "Mali";border:2px solid var(--ink);background:#fff;border-radius:999px;padding:2px 12px;cursor:pointer;color:var(--ink)}.chips button:hover{background:var(--sun)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border:1.5px solid var(--ink);padding:7px;text-align:center}th{background:var(--ink);color:#fff;font:600 15px "Mali"}
+td input{width:84px;font:inherit;padding:4px;border:1.5px solid var(--graph);border-radius:4px;text-align:center}
+textarea{width:100%;min-height:60px;font:inherit;border:1.5px solid var(--graph);border-radius:4px;padding:8px;background:#FBFDFF}
+label{font:700 17px "Mali";display:block;margin-top:12px}
+.ok{color:#1F7A4D;font-weight:600}.warn{color:var(--red)}.sm{font-size:14px;color:var(--graph)}
+footer{text-align:center;color:var(--graph);font-size:13px;margin-top:24px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:22px}.kpi b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#cs{max-width:620px}.card>svg{padding-left:0;margin-left:44px;width:calc(100% - 44px)}@media(max-width:640px){.card>svg{margin-left:22px;width:calc(100% - 22px)}}.back{display:inline-block;font:600 15px "Mali";color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:4px;padding:2px 12px;margin-bottom:14px;background:#fff}.back:hover{background:var(--sun)}.ans{margin-top:14px;border:2px dashed var(--ink);border-radius:6px;padding:10px 14px;background:#fff}.ans summary{cursor:pointer;font:600 17px "Mali";color:var(--ink)}.ans summary:focus-visible{outline:3px solid var(--sun)}.ans img{display:block;width:100%;height:auto;margin:12px 0 6px;border-radius:4px}</style></head><body><div class="w">
+<header class="hero" id="sim"><div><a class="back" href="https://mathdevth.github.io/selc.html" target="_top">← กลับหน้า SELC ไล่คาบ</a><h1>มุมของแสงแดด</h1>
+<p class="ask">ดวงอาทิตย์ดวงเดียวกัน ทำไมเที่ยงวันร้อนกว่าตอนเช้า?</p>
+<p>คณิต ม.1 การสร้างทางเรขาคณิต × วิทยาศาสตร์ภูมิอากาศ · ลากดวงอาทิตย์แล้วดูแสงบนพื้น</p></div>
+<div class="stage"><div class="sl"><span>มุมของแสงกับพื้น</span><input type="range" id="ang" min="15" max="90" value="90"><span class="big" id="av">90°</span></div>
+<div class="chips"><button data-a="90">90°</button><button data-a="60">60°</button><button data-a="30">30°</button><button data-a="50">50° (ธ.ค. พิษณุโลก)</button></div>
+<svg id="ss" class="cv" viewBox="0 0 400 230" style="margin-top:8px"></svg>
+<div class="kpi"><div>แสงกว้างบนพื้น<b id="k1">3.0 ซม.</b></div><div>แสงต่อพื้นที่<b id="k2">100%</b></div><div>เทียบกับ 90°<b id="k3">เท่าเดิม</b></div></div>
+<p class="sm">ยิ่งมุมเอียง แสงเท่าเดิมกระจายบนพื้นที่กว้างขึ้น → พลังงานต่อพื้นที่ลดลง → พื้นร้อนน้อยลง</p><p class="hint">ลากดวงอาทิตย์ขึ้นลงได้ หรือเลื่อนแถบมุม · รังสีห่างกัน 3 ซม. เท่าเดิมทุกมุม</p></div></header>
+<nav><a href="#build">สร้างมุม</a><a href="#rec">บันทึกผล</a><a href="#cer">เขียน CER</a><a href="#pl">พิษณุโลกกับมะม่วง</a><a href="#sim">กลับไปจำลอง</a></nav>
+
+<div class="card" id="build"><h2><span class="n">1</span>สร้างมุมด้วยวงเวียนและสันตรง</h2>
+<div class="steps" id="ctabs"></div>
+<svg id="cs" class="cv" viewBox="0 0 400 260"></svg>
+<p id="stxt"></p>
+<div class="nav2"><button class="btn alt" id="pv">← ก่อนหน้า</button><button class="btn" id="nx">ขั้นต่อไป →</button><span class="sm" id="sc"></span></div></div>
+
+<div class="card" id="rec"><h2><span class="n">2</span>บันทึกผลที่วัดได้จริง</h2>
+<p class="sm">วาดบนกระดาษด้วยวงเวียน แล้ววัดด้วยไม้บรรทัด / ส่องไฟฉายบนกระดาษกราฟ นับช่องที่สว่าง</p>
+<div style="overflow-x:auto"><table><tr><th>มุม</th><th>แสงกว้างบนพื้น (ซม.)</th><th>ช่องที่สว่าง (ไฟฉาย)</th><th>เทียบ 90° (เท่า)</th></tr>
+<tr><td>90°</td><td><input data-r="w90"></td><td><input data-r="c90"></td><td id="x90">1</td></tr>
+<tr><td>60°</td><td><input data-r="w60"></td><td><input data-r="c60"></td><td id="x60">-</td></tr>
+<tr><td>30°</td><td><input data-r="w30"></td><td><input data-r="c30"></td><td id="x30">-</td></tr></table></div>
+<div class="nav2"><button class="btn alt" id="chk">ตรวจกับค่าทางทฤษฎี</button></div><div id="cm" class="sm"></div><details class="ans"><summary>📩 ดูเฉลยตอนที่ 1 (สร้างและวัดเองก่อนนะ)</summary><a href="key1.png" target="_blank" rel="noopener"><img src="key1.png" alt="เฉลยการสร้างมุม 90°, 60°, 30° ด้วยวงเวียน และความกว้างของแสงบนพื้น 3, 3.46, 6 ซม." loading="lazy"></a><p class="sm">แตะภาพเพื่อขยาย · เส้นประสีฟ้า = รอยวงเวียน · เส้นเหลือง = ขอบลำแสง · ภาพย่อส่วน ใช้เทียบวิธีสร้าง ไม่ใช่วัดด้วยไม้บรรทัด</p></details></div>
+
+<div class="card" id="cer"><h2><span class="n">3</span>เขียน CER</h2>
+<div class="q"><b>คำถาม:</b> มุมของแสงแดดมีผลต่อความร้อนของพื้นอย่างไร?</div>
+<label>C ข้อกล่าวอ้าง</label><textarea data-r="C" placeholder="เช่น แสงที่ตก… ทำให้พื้นร้อนกว่าแสงที่ตก…"></textarea>
+<label>E หลักฐาน (ใช้ตัวเลขที่วัดได้)</label><textarea data-r="E" placeholder="ที่มุม 90° แสงกว้าง … ซม. ที่มุม 30° กว้าง … ซม. …"></textarea>
+<label>R เหตุผล</label><textarea data-r="R" placeholder="พลังงานแสงเท่าเดิม แต่…"></textarea>
+<div class="nav2"><button class="btn" id="ck">ตรวจเบื้องต้น</button><button class="btn alt" id="cp">คัดลอกคำตอบ</button></div><div id="fb" style="margin-top:6px"></div></div>
+
+<div class="card" id="pl"><h2><span class="n">4</span>เชื่อมกับพิษณุโลกและมะม่วง</h2>
+<p>พิษณุโลกอยู่ที่ละติจูดประมาณ <b>16.8° เหนือ</b> มุมของดวงอาทิตย์ตอนเที่ยงวันเปลี่ยนตามฤดู (ค่าประมาณจากการคำนวณ):</p>
+<div style="overflow-x:auto"><table><tr><th>ช่วงเวลา</th><th>มุมตอนเที่ยง (ประมาณ)</th><th>ลองในข้อ ②</th></tr>
+<tr><td>ปลาย ธ.ค. (ฤดูหนาว · มะม่วงเริ่มออกดอก)</td><td>≈ 50°</td><td><button class="tab" data-go="50">ลอง</button></td></tr>
+<tr><td>ปลาย มี.ค.</td><td>≈ 73°</td><td><button class="tab" data-go="73">ลอง</button></td></tr>
+<tr><td>ปลาย เม.ย. (ร้อนสุด)</td><td>≈ 90° (ตั้งฉาก)</td><td><button class="tab" data-go="90">ลอง</button></td></tr></table></div>
+<p class="sm">คิดต่อ: ช่วงที่มะม่วงออกดอก แดดเอียงแค่ไหน? ถ้าช่วง ก.พ.–เม.ย. ร้อนจัดและแล้ง จะส่งผลต่อดอกและผลอย่างไร → ไปต่อคาบ F1 ศุกร์ 25 ธ.ค.</p></div>
+<footer><a href="ใบงาน-มุมของแสงแดด-ม1.pdf" download>ดาวน์โหลดใบงาน "มุมของแสงแดด"</a> · โมดูล 1 บทเรียน 1.3 (ละติจูดกับอุณหภูมิ) · ค 2.2 ม.1/1 · ว 3.2 ม.1/2<br>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม</footer></div>
+<script>
+var S={};try{S=JSON.parse(localStorage.getItem('sun-m1')||'{}')}catch(e){}function sv(){try{localStorage.setItem('sun-m1',JSON.stringify(S))}catch(e){}}
+var NS='http://www.w3.org/2000/svg';function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+/* ---- construction stepper ---- */
+var O=[80,210],R=110,r2=70;function P(a,d){a=a*Math.PI/180;return[O[0]+d*Math.cos(a),O[1]-d*Math.sin(a)]}
+function arc(c,rad,a1,a2,cls){var p1=[c[0]+rad*Math.cos(a1*Math.PI/180),c[1]-rad*Math.sin(a1*Math.PI/180)],p2=[c[0]+rad*Math.cos(a2*Math.PI/180),c[1]-rad*Math.sin(a2*Math.PI/180)];return el('path',{d:'M'+p1+' A'+rad+' '+rad+' 0 0 0 '+p2,fill:'none',stroke:cls||'#13304A','stroke-width':2,'stroke-dasharray':'5 4'})}
+function ln(a,b,c,w){return el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c||'#1C2B1E','stroke-width':w||2.5,'stroke-linecap':'round'})}
+function dot(p,t){var g=el('g',{});g.appendChild(el('circle',{cx:p[0],cy:p[1],r:4,fill:'#E0442E'}));if(t){var x=el('text',{x:p[0]+6,y:p[1]-6,'font-size':14,'font-family':'Kanit',fill:'#E0442E'});x.textContent=t;g.appendChild(x)}return g}
+var A60=P(0,R),B60=P(60,R),C=[
+{n:'มุม 60°',s:[
+['ลากเส้นตรง (แทนพื้นดิน) และกำหนดจุด O เป็นจุดยอดมุม',function(g){g.appendChild(ln([20,210],[380,210]));g.appendChild(dot(O,'O'))}],
+['กางวงเวียนรัศมีใดก็ได้ จุดเหล็กที่ O เขียนส่วนโค้งตัดเส้นตรงที่ A',function(g){g.appendChild(arc(O,R,-5,95));g.appendChild(dot(A60,'A'))}],
+['ใช้รัศมีเดิม จุดเหล็กที่ A เขียนส่วนโค้งตัดส่วนโค้งแรกที่ B',function(g){g.appendChild(arc(A60,R,100,140,'#E0442E'));g.appendChild(dot(B60,'B'))}],
+['ลากรังสี OB จะได้มุม AOB = 60° (เพราะ OA = OB = AB เป็นสามเหลี่ยมด้านเท่า)',function(g){g.appendChild(ln(O,P(60,170),'#FFC531',4))}]]},
+{n:'มุม 30°',s:[
+['เริ่มจากมุม 60° ที่สร้างไว้ (A บนพื้น, B บนแขนมุม)',null],
+['จุดเหล็กที่ A และ B ใช้รัศมีเท่ากัน เขียนส่วนโค้งตัดกันที่ C',function(g){var c=P(30,R*1.6);g.appendChild(arc(A60,R*0.9,40,100,'#E0442E'));g.appendChild(arc(B60,R*0.9,-40,20,'#E0442E'));g.appendChild(dot(c,'C'))}],
+['ลากรังสี OC แบ่งครึ่งมุม 60° ได้มุม 30°',function(g){g.appendChild(ln(O,P(30,180),'#FFC531',4))}]]},
+{n:'มุม 90°',s:[
+['กำหนดจุด O บนเส้นตรง เขียนส่วนโค้งตัดเส้นตรงสองข้างที่ P และ Q',function(g){g.appendChild(ln([20,210],[380,210]));var o=[200,210];g.appendChild(dot(o,'O'));g.appendChild(el('path',{d:'M130 210 A70 70 0 0 1 270 210',fill:'none',stroke:'#13304A','stroke-width':2,'stroke-dasharray':'5 4'}));g.appendChild(dot([130,210],'P'));g.appendChild(dot([270,210],'Q'))}],
+['จุดเหล็กที่ P และ Q ใช้รัศมีเท่ากัน (ยาวกว่า OP) เขียนส่วนโค้งตัดกันที่ R',function(g){g.appendChild(el('path',{d:'M180 60 A110 110 0 0 1 235 100',fill:'none',stroke:'#E0442E','stroke-width':2,'stroke-dasharray':'5 4'}));g.appendChild(el('path',{d:'M220 60 A110 110 0 0 0 165 100',fill:'none',stroke:'#E0442E','stroke-width':2,'stroke-dasharray':'5 4'}));g.appendChild(dot([200,66],'R'))}],
+['ลากรังสี OR ตั้งฉากกับพื้น ได้มุม 90° (แดดตอนเที่ยงที่ตั้งฉาก)',function(g){g.appendChild(ln([200,210],[200,30],'#FFC531',4))}]]},
+{n:'มุม 120°',s:[
+['สร้างมุม 60° สองครั้งต่อกัน: จาก B ใช้รัศมีเดิมเขียนส่วนโค้งตัดที่ D',function(g){g.appendChild(ln([20,210],[380,210]));g.appendChild(dot(O,'O'));g.appendChild(arc(O,R,-5,135));g.appendChild(dot(A60,'A'));g.appendChild(dot(B60,'B'));var D=P(120,R);g.appendChild(arc(B60,R,150,190,'#E0442E'));g.appendChild(dot(D,'D'))}],
+['ลากรังสี OD ได้มุม AOD = 120° (= 60° + 60°) · มุมที่เหลือบนเส้นตรง = 60°',function(g){g.appendChild(ln(O,P(120,170),'#FFC531',4))}]]}];
+var ci=0,si=0,cs=document.getElementById('cs');
+function rc(){cs.innerHTML='';var g=el('g',{});cs.appendChild(g);var base=C[ci].s;
+if(ci==1){C[0].s.forEach(function(s){s[1]&&s[1](g)})}
+for(var i=0;i<=si;i++)base[i][1]&&base[i][1](g);
+[].forEach.call(g.children,function(x,i){x.style.opacity=0;x.style.transition='opacity .5s';setTimeout(function(){x.style.opacity=1},30+i*60)});
+document.getElementById('stxt').innerHTML='<b>ขั้นที่ '+(si+1)+':</b> '+base[si][0];document.getElementById('sc').textContent=(si+1)+' / '+base.length;
+document.getElementById('nx').textContent=si<base.length-1?'ขั้นต่อไป →':(ci<C.length-1?'มุมถัดไป →':'จบ ✓');
+[].forEach.call(document.querySelectorAll('#ctabs .tab'),function(b,i){b.classList.toggle('on',i==ci)})}
+document.getElementById('ctabs').innerHTML=C.map(function(c,i){return '<button class="tab" data-i="'+i+'">'+c.n+'</button>'}).join('');
+[].forEach.call(document.querySelectorAll('#ctabs .tab'),function(b){b.onclick=function(){ci=+b.dataset.i;si=0;rc()}});
+document.getElementById('nx').onclick=function(){if(si<C[ci].s.length-1)si++;else if(ci<C.length-1){ci++;si=0}rc()};
+document.getElementById('pv').onclick=function(){if(si>0)si--;else if(ci>0){ci--;si=C[ci].s.length-1}rc()};rc();
+/* ---- sun sim ---- */
+var ss=document.getElementById('ss'),ang=document.getElementById('ang');
+function sim(){var a=+ang.value,t=a*Math.PI/180,w=3/Math.sin(t),sc=30,gx=200,gy=190;ss.innerHTML='';
+ss.appendChild(el('rect',{x:0,y:gy,width:400,height:40,fill:'#B98A55'}));
+var half=w*sc/2;ss.appendChild(el('rect',{x:gx-half,y:gy,width:2*half,height:8,fill:'#FFC531',opacity:Math.max(.25,Math.sin(t))}));
+var dx=Math.cos(t),dy=Math.sin(t),L=210;
+[-half,half].forEach(function(o){var x=gx+o,y=gy;ss.appendChild(el('line',{x1:x,y1:y,x2:x-dx*L,y2:y-dy*L,stroke:'#E8A400','stroke-width':3}))});
+for(var k=1;k<4;k++){var x=gx-half+k*half/2;ss.appendChild(el('line',{x1:x,y1:gy,x2:x-dx*L,y2:gy-dy*L,stroke:'#FFD25A','stroke-width':1.5,'stroke-dasharray':'4 4'}))}
+var sx=gx-dx*165,sy=gy-dy*165;var sn=el('circle',{cx:sx,cy:Math.max(16,sy),r:16,fill:'#FFC531',stroke:'#13304A','stroke-width':2,id:'sunb'});ss.appendChild(sn);
+ss.appendChild(el('path',{d:'M'+(gx+half-40)+' '+gy+' A40 40 0 0 0 '+(gx+half-40*dx)+' '+(gy-40*dy),fill:'none',stroke:'#E0442E','stroke-width':2}));
+var tx=el('text',{x:gx+half-60,y:gy-8,'font-size':14,fill:'#E0442E','font-family':'Kanit'});tx.textContent=a+'°';ss.appendChild(tx);
+var t2=el('text',{x:gx,y:gy+30,'text-anchor':'middle','font-size':14,'font-family':'Kanit',fill:'#3A2A00'});t2.textContent='แสงกว้างบนพื้น '+w.toFixed(1)+' ซม.';ss.appendChild(t2);
+document.getElementById('av').textContent=a+'°';document.getElementById('k1').textContent=w.toFixed(1)+' ซม.';
+document.getElementById('k2').textContent=Math.round(Math.sin(t)*100)+'%';document.getElementById('k3').textContent=a==90?'เท่าเดิม':'×'+(w/3).toFixed(2)}
+ang.oninput=sim;sim();
+var drag=false;function pt(e){var r=ss.getBoundingClientRect();var x=(e.clientX-r.left)*400/r.width,y=(e.clientY-r.top)*230/r.height;var a=Math.atan2(190-y,200-x)*180/Math.PI;a=Math.round(Math.max(15,Math.min(90,a)));ang.value=a;sim()}
+ss.addEventListener('pointerdown',function(e){drag=true;ss.setPointerCapture(e.pointerId);pt(e)});ss.addEventListener('pointermove',function(e){if(drag)pt(e)});ss.addEventListener('pointerup',function(){drag=false});
+function go(a){ang.value=a;sim();document.getElementById('sim').scrollIntoView({behavior:'smooth'})}
+[].forEach.call(document.querySelectorAll('.chips button'),function(b){b.onclick=function(){ang.value=b.dataset.a;sim()}});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){go(+b.dataset.go)}});
+/* ---- record + CER ---- */
+[].forEach.call(document.querySelectorAll('[data-r]'),function(x){x.value=S[x.dataset.r]||'';x.oninput=function(){S[x.dataset.r]=x.value;sv();rat()}});
+function num(k){var v=parseFloat(String(S[k]||'').replace(',','.'));return isNaN(v)?null:v}
+function rat(){var b=num('w90');['60','30'].forEach(function(a){var v=num('w'+a);document.getElementById('x'+a).textContent=(b&&v)?(v/b).toFixed(2):'-'})}rat();
+document.getElementById('chk').onclick=function(){var m=[],th={90:3,60:3.46,30:6};[90,60,30].forEach(function(a){var v=num('w'+a);if(v==null)m.push('<span class="warn">ยังไม่กรอกมุม '+a+'°</span>');else{var d=Math.abs(v-th[a]);m.push('มุม '+a+'°: วัดได้ '+v+' ซม. · ทฤษฎี ≈ '+th[a]+' ซม. '+(d<=0.4?'<span class="ok">ใกล้เคียง ✓</span>':'<span class="warn">ต่างกัน '+d.toFixed(1)+' ซม. ลองวัดใหม่/ตรวจมุม</span>'))}});document.getElementById('cm').innerHTML=m.join('<br>')};
+document.getElementById('ck').onclick=function(){var c=S.C||'',e=S.E||'',r=S.R||'',m=[];if(!c.trim())m.push('<span class="warn">ยังไม่มี C</span>');if(!/[0-9]/.test(e))m.push('<span class="warn">E ควรมีตัวเลขที่วัดได้</span>');if(!/(พื้นที่|กระจาย|พลังงาน)/.test(r))m.push('<span class="warn">R ลองอธิบายเรื่อง "พลังงานแสงกระจายบนพื้นที่"</span>');document.getElementById('fb').innerHTML=m.length?m.join('<br>'):'<span class="ok">ครบองค์ประกอบ CER ✓</span>'};
+document.getElementById('cp').onclick=function(){var t='C: '+(S.C||'')+'\nE: '+(S.E||'')+'\nR: '+(S.R||''),b=this;function ok(){b.textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.textContent='คัดลอกคำตอบ'},1500)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('คัดลอก',t)});else prompt('คัดลอก',t)};
+</script></body></html>
