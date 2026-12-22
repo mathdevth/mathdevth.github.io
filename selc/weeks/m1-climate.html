@@ -1,0 +1,111 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ลมฟ้าอากาศ หรือ ภูมิอากาศ · ม.1 · SELC W1</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap"><style>
+:root{--paper:#F4F7EE;--grid:#DDE6D3;--ink:#1F3A2B;--mute:#5E6B60;--mango:#F6B21B;--mangoD:#D98E00;--leaf:#3F8F4E;--sky:#2F6FB0;--red:#D9452F;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;background:var(--paper)}
+h1,h2,h3,.hand,.btn,.tab{font-family:"Mali",cursive;font-weight:700;letter-spacing:0}
+.w{max-width:980px;margin:0 auto;padding:0 16px 80px}
+a{color:var(--sky)}
+.back{display:inline-block;font:600 15px "Mali";color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:4px;padding:2px 12px;margin:18px 0 6px;background:#fff}.back:hover{background:var(--mango)}
+header.top h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:8px 0 6px}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62ch}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:clamp(14px,3vw,24px);margin:22px 0}
+h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 8px;line-height:1.25}
+h3{font-size:19px;margin:14px 0 6px}
+.q{background:#FFF4D6;border:2px dashed var(--mangoD);border-radius:6px;padding:10px 14px;margin:10px 0}
+.note{font-size:14px;color:var(--mute)}
+.btn{font-size:16px;border:2px solid var(--ink);border-radius:6px;padding:7px 18px;cursor:pointer;background:var(--mango);color:var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.alt{background:#fff}
+.tab{font-size:15px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:4px 14px;cursor:pointer}.tab[aria-pressed=true],.tab.on{background:var(--ink);color:var(--mango)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #B9C4B4;padding:6px 8px;text-align:center}th{background:var(--ink);color:#fff;font-weight:600}
+input[type=number],input[type=text],textarea,select{font:inherit;border:2px solid #9AA79A;border-radius:6px;padding:4px 8px;max-width:100%}
+textarea{width:100%;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--leaf);font-weight:600}.bad{color:var(--red);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+footer{margin-top:40px;padding:18px 0;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.ecard{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#FFFBEA;box-shadow:3px 3px 0 var(--ink);position:relative}
+.ecard b{font-family:Mali}.ecard .x{position:absolute;right:6px;top:2px;border:0;background:none;font-size:18px;cursor:pointer}
+.ecard.s{background:#EAF7EC}.ecard.n{background:#FDECEA}
+.yb{min-width:64px}</style></head><body><div class="w"><a class="back" href="./">← กลับหน้าไล่คาบ SELC</a>
+
+<header class="top"><h1>☁️ ลมฟ้าอากาศ หรือ ภูมิอากาศ?</h1>
+<p>คณิต ม.1 · SELC W1 · พุธ 23 ธ.ค. 2569 คาบ 4 (เรียนออนไลน์) · ทำต่อจากคาบมะม่วง "ปีไหนดีกว่ากัน" และคาบมุมแสงแดด</p>
+<div class="q"><b>คำถามวันนี้:</b> ปี 2567 ผลผลิตมะม่วงต่อไร่ลดลง ฝนหรืออากาศ "ผิดปกติ" ไหม แล้วเรารู้ได้อย่างไรว่าอะไรคือ "ปกติ"?</div></header>
+
+<div class="card" id="s1"><h2>① ภูมิอากาศ = ค่าปกติ 30 ปี</h2>
+<p>กราฟแท่ง = ฝนเฉลี่ยรายเดือน · เส้นแดง = อุณหภูมิเฉลี่ย · สถานีพิษณุโลก ค่าปกติ พ.ศ. 2534–2563 (ค.ศ. 1991–2020) ของกรมอุตุนิยมวิทยา · แถบล่าง = ปฏิทินสวนมะม่วง</p>
+<div id="clim"></div>
+<h3>ตอบจากกราฟ</h3>
+<div class="row">ก) เดือนที่ฝนน้อยที่สุด <select id="a1"><option value="">เลือก</option><option>ม.ค.</option><option>ก.พ.</option><option>มี.ค.</option><option>เม.ย.</option><option>พ.ค.</option><option>มิ.ย.</option><option>ก.ค.</option><option>ส.ค.</option><option>ก.ย.</option><option>ต.ค.</option><option>พ.ย.</option><option>ธ.ค.</option></select>
+ข) เดือนที่ฝนมากที่สุด <select id="a2"><option value="">เลือก</option><option>ม.ค.</option><option>ก.พ.</option><option>มี.ค.</option><option>เม.ย.</option><option>พ.ค.</option><option>มิ.ย.</option><option>ก.ค.</option><option>ส.ค.</option><option>ก.ย.</option><option>ต.ค.</option><option>พ.ย.</option><option>ธ.ค.</option></select></div>
+<p>ค) มะม่วง "ดอกบาน" ตรงกับช่วงฝน <select id="a3"><option value="">เลือก</option><option>น้อย</option><option>มาก</option></select> และอุณหภูมิ <select id="a4"><option value="">เลือก</option><option>ต่ำลง</option><option>สูงขึ้น</option></select></p>
+<button class="btn alt" id="c1">ตรวจข้อ ①</button> <span id="r1"></span></div>
+
+<div class="card" id="s2"><h2>② ลมฟ้าอากาศ = ปีใดปีหนึ่ง</h2>
+<p>เลือกปี แล้วดูเส้นฝนจริงของปีนั้น (สีฟ้า) เทียบกับแท่งค่าปกติ</p>
+<div class="row" id="yrs"></div>
+<div id="yc"></div>
+<h3>คำนวณ: ฝนเดือน ก.ค. + ส.ค. (ช่วงที่ชาวสวนสะสมอาหารให้ต้นมะม่วง)</h3>
+<table><tr><th></th><th>ก.ค. (มม.)</th><th>ส.ค. (มม.)</th><th>รวม (มม.)</th></tr>
+<tr><td>ค่าปกติ</td><td>187.9</td><td>240.7</td><td><input type="number" step="0.1" id="b1" style="width:110px"></td></tr>
+<tr><td>ปี 2566</td><td>106.0</td><td>168.3</td><td><input type="number" step="0.1" id="b2" style="width:110px"></td></tr></table>
+<p>ปี 2566 ฝน ก.ค.–ส.ค. ต่างจากค่าปกติกี่เปอร์เซ็นต์ (ทศนิยม 1 ตำแหน่ง, ติดลบ = น้อยกว่า)<br>
+<code>(ค่าปีนั้น − ค่าปกติ) ÷ ค่าปกติ × 100</code> = <input type="number" step="0.1" id="b3" style="width:110px"> %</p>
+<button class="btn alt" id="c2">ตรวจข้อ ②</button> <span id="r2"></span></div>
+
+<div class="card" id="s3"><h2>③ ทำการ์ดหลักฐาน E (เก็บไว้ใช้วันศุกร์)</h2>
+<p>ข้อกล่าวอ้าง (C) ที่เราจะทดสอบวันศุกร์: <b>"ปี 2567 ผลผลิตต่อไร่ลดลง เพราะฝนช่วง ก.ค.–ส.ค. ปี 2566 น้อยผิดปกติ"</b></p>
+<table><tr><th>ฝน ก.ค.–ส.ค. ของปี</th><th>มม.</th><th>ผลผลิตต่อไร่ของปีถัดไป</th></tr>
+<tr><td>2565</td><td>507.6</td><td>2566 → 910 กก./ไร่</td></tr>
+<tr><td>2566</td><td>274.3</td><td>2567 → 820 กก./ไร่</td></tr>
+<tr><td>2567</td><td>451.9</td><td>2568 → 895 กก./ไร่</td></tr></table>
+<p class="note">ผลผลิต: ค่าประมาณของ สศก. เขต 2 · ฝน: สถานี 48378 พิษณุโลก กรมอุตุนิยมวิทยา</p>
+<h3>สร้างการ์ด (อย่างน้อย 3 ใบ)</h3>
+<p>เขียนหลักฐาน 1 ข้อ <b>ต้องมีตัวเลข</b> แล้วบอกว่าหลักฐานนี้ สนับสนุน / ไม่สนับสนุน / ยังบอกไม่ได้</p>
+<textarea id="ce" placeholder="เช่น ฝน ก.ค.–ส.ค. ปี 2566 มี 274.3 มม. น้อยกว่าค่าปกติ 428.6 มม."></textarea>
+<div class="row"><select id="cs"><option value="สนับสนุน">✅ สนับสนุน C</option><option value="ไม่สนับสนุน">❌ ไม่สนับสนุน C</option><option value="ยังบอกไม่ได้">❔ ยังบอกไม่ได้</option></select>
+<button class="btn" id="add">+ เพิ่มการ์ด</button></div>
+<p id="cw" class="bad"></p>
+<div id="cards" class="cards"></div>
+<h3>ส่งงาน</h3>
+<div class="row"><input type="text" id="nm" placeholder="ชื่อ – เลขที่" style="flex:1;min-width:200px"><button class="btn" id="cp">📋 คัดลอกการ์ดทั้งหมด</button></div>
+<p class="note">กดคัดลอก แล้วไปวางส่งในห้องเรียนออนไลน์ที่ครูกำหนด · การ์ดจะถูกจำไว้ในเครื่องนี้ วันศุกร์เปิดหน้านี้ใหม่ก็ยังอยู่</p><span id="r3"></span>
+<details class="q"><summary><b>💡 สิ่งที่ "ยังไม่รู้" (ตอบก่อนออกจากคาบ)</b></summary>
+<textarea id="unk" placeholder="ถ้าจะแน่ใจว่าฝนเป็นสาเหตุ เราต้องรู้อะไรเพิ่ม?"></textarea></details></div>
+<script>
+const M=["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."],NR=[7, 16.6, 28.9, 59.2, 165.6, 161.1, 187.9, 240.7, 268.4, 139.1, 31.7, 12.9],NT=[24.9, 26.8, 29.1, 30.8, 30.1, 29.3, 28.6, 28.2, 28.2, 28, 26.9, 24.9],YR={"2566": [0.1, 0, 0, 75.5, 98.9, 113.5, 106, 168.3, 302, 344.9, 13.7, 0], "2567": [5.2, 0.2, 87, 1.3, 226.9, 91.4, 252.1, 199.8, 173.9, 199.6, 0, 0.5], "2568": [0, 36.4, 9, 34.4, 127.9, 187.4, 206.2, 258.2, 430.8, 153, 144.5, 10.9]},CAL=["ก่อนเก็บ งดน้ำ", "เก็บเกี่ยว", "เก็บมากสุด", "เก็บมากสุด", "ปลายฤดูเก็บ", "หลังเก็บ ใบแก่", "ตัดแต่ง สะสมอาหาร", "ราดสาร สะสมอาหาร", "สะสมอาหาร", "ดึงดอก แทงช่อ", "ดอกบาน", "ผลอ่อน"];
+const K='selc-w1-m1';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+function chart(el,yr){const W=860,H=yr?300:360,L=48,R=46,T=16,B=yr?34:110,cw=(W-L-R)/12,mx=450;
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟฝนรายเดือน">`;
+for(let v=0;v<=mx;v+=100){const y=T+(H-T-B)*(1-v/mx);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E3E9DE"/><text x="${L-6}" y="${y+4}" font-size="12" text-anchor="end" fill="#5E6B60">${v}</text>`}
+s+=`<text x="12" y="${T+6}" font-size="12" fill="#2F6FB0">มม.</text>`;
+NR.forEach((v,i)=>{const h=(H-T-B)*v/mx,x=L+i*cw+cw*.18;s+=`<rect x="${x}" y="${H-B-h}" width="${cw*.64}" height="${h}" fill="#9CC3E8"><title>ค่าปกติ ${M[i]} ${v} มม.</title></rect><text x="${L+i*cw+cw/2}" y="${H-B+16}" font-size="13" text-anchor="middle" fill="#1F3A2B">${M[i]}</text>`});
+if(!yr){const t0=20,t1=34,yt=v=>T+(H-T-B)*(1-(v-t0)/(t1-t0));let p='';NT.forEach((v,i)=>{p+=(i?'L':'M')+(L+i*cw+cw/2)+' '+yt(v)});s+=`<path d="${p}" fill="none" stroke="#D9452F" stroke-width="3"/>`;NT.forEach((v,i)=>s+=`<circle cx="${L+i*cw+cw/2}" cy="${yt(v)}" r="4" fill="#D9452F"><title>${M[i]} ${v} °C</title></circle>`);
+for(let v=22;v<=34;v+=4)s+=`<text x="${W-R+6}" y="${yt(v)+4}" font-size="12" fill="#D9452F">${v}°</text>`;
+CAL.forEach((c,i)=>{const x=L+i*cw,col=/ดอก/.test(c)?'#F9D6E3':/เก็บ/.test(c)?'#FFE29A':'#DDEFD9';s+=`<rect x="${x+1}" y="${H-B+26}" width="${cw-2}" height="70" rx="6" fill="${col}"/><foreignObject x="${x+2}" y="${H-B+30}" width="${cw-4}" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px/1.25 'IBM Plex Sans Thai';text-align:center;color:#1F3A2B">${c}</div></foreignObject>`})}
+else{let p='';YR[yr].forEach((v,i)=>{const y=T+(H-T-B)*(1-Math.min(v,mx)/mx);p+=(i?'L':'M')+(L+i*cw+cw/2)+' '+y});s+=`<path d="${p}" fill="none" stroke="#2F6FB0" stroke-width="3"/>`;YR[yr].forEach((v,i)=>{const y=T+(H-T-B)*(1-Math.min(v,mx)/mx);s+=`<circle cx="${L+i*cw+cw/2}" cy="${y}" r="4.5" fill="#2F6FB0"><title>${yr} ${M[i]} ${v} มม.</title></circle><text x="${L+i*cw+cw/2}" y="${y-8}" font-size="11" text-anchor="middle" fill="#2F6FB0">${v}</text>`});
+s+=`<text x="${W-R}" y="${T+10}" font-size="13" text-anchor="end" fill="#2F6FB0">— ฝนจริงปี ${yr}</text><text x="${W-R}" y="${T+28}" font-size="13" text-anchor="end" fill="#6C9CC8">▮ ค่าปกติ 30 ปี</text>`}
+el.innerHTML=s+'</svg>'}
+chart(document.getElementById('clim'));
+const yb=document.getElementById('yrs');let cy=2566;[2566,2567,2568].forEach(y=>{const b=document.createElement('button');b.className='tab yb';b.textContent='ปี '+y;b.onclick=()=>{cy=y;draw()};yb.appendChild(b)});
+function draw(){[...yb.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent.includes(cy)));chart(document.getElementById('yc'),cy)}draw();
+const g=id=>document.getElementById(id);
+['a1','a2','a3','a4','b1','b2','b3','nm','unk'].forEach(id=>{const e=g(id);if(st[id]!=null)e.value=st[id];e.addEventListener('input',()=>{st[id]=e.value;save()})});
+g('c1').onclick=()=>{const ok=[g('a1').value==='ม.ค.',g('a2').value==='ก.ย.',g('a3').value==='น้อย',g('a4').value==='ต่ำลง'];const n=ok.filter(Boolean).length;
+g('r1').innerHTML=n===4?'<span class="ok">ถูกทั้ง 4 ข้อ 🎉 ดอกบานช่วงฝนน้อยและเริ่มเย็น</span>':`<span class="bad">ถูก ${n}/4 ข้อ ลองดูกราฟอีกครั้ง (แตะแท่ง/จุดเพื่อดูค่า)</span>`};
+g('c2').onclick=()=>{const a=Math.abs(+g('b1').value-428.6)<.05,b=Math.abs(+g('b2').value-274.3)<.05,c=Math.abs(+g('b3').value-(-36.0))<.15;
+g('r2').innerHTML=(a&&b&&c)?'<span class="ok">ถูกต้อง ✔ ปี 2566 ฝน ก.ค.–ส.ค. น้อยกว่าปกติประมาณ 36% = ลมฟ้าอากาศของปีนั้น "ผิดปกติ"</span>':`<span class="bad">${a?'':'รวมค่าปกติยังไม่ถูก · '}${b?'':'รวมปี 2566 ยังไม่ถูก · '}${c?'':'ร้อยละยังไม่ถูก (อย่าลืมเครื่องหมายลบ)'}</span>`};
+st.cards=st.cards||[];
+function rc(){g('cards').innerHTML=st.cards.map((c,i)=>`<div class="ecard ${c.s==='สนับสนุน'?'s':c.s==='ไม่สนับสนุน'?'n':''}"><button class="x" aria-label="ลบการ์ด" data-i="${i}">×</button><b>E${i+1} · ${c.s}</b><div>${c.t.replace(/</g,'&lt;')}</div></div>`).join('');g('cards').querySelectorAll('.x').forEach(b=>b.onclick=()=>{st.cards.splice(+b.dataset.i,1);save();rc()})}rc();
+g('add').onclick=()=>{const t=g('ce').value.trim();if(!t){g('cw').textContent='เขียนหลักฐานก่อนนะ';return}if(!/\d/.test(t)){g('cw').textContent='หลักฐานต้องมีตัวเลขจากข้อมูล';return}g('cw').textContent='';st.cards.push({t,s:g('cs').value});g('ce').value='';save();rc()};
+g('cp').onclick=async()=>{const txt=`SELC W1 การ์ดหลักฐาน · ${g('nm').value||'(ไม่ระบุชื่อ)'}\nC: ปี 2567 ผลผลิตต่อไร่ลดลง เพราะฝนช่วง ก.ค.–ส.ค. ปี 2566 น้อยผิดปกติ\n`+st.cards.map((c,i)=>`E${i+1} [${c.s}] ${c.t}`).join('\n')+`\nยังไม่รู้: ${g('unk').value||'-'}`;
+try{await navigator.clipboard.writeText(txt);g('r3').innerHTML='<span class="ok">คัดลอกแล้ว ไปวางส่งได้เลย</span>'}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');g('r3').innerHTML='<span class="ok">คัดลอกแล้ว</span>'}catch(_){g('r3').textContent='คัดลอกไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง'}a.remove()}
+if(st.cards.length<3)g('r3').innerHTML+=' <span class="bad">(ยังมีการ์ดไม่ถึง 3 ใบ)</span>'};
+</script>
+<footer>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC: ทองเนินมะปรางในโลกที่ร้อนขึ้น</footer></div></body></html>
