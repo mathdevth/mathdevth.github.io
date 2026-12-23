@@ -1,0 +1,37 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>น้ำมีจำกัด เลือกอย่างไร · SELC ครูคุ้ม</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap"><style>
+:root{--paper:#F7F6F0;--grid:#E2DFD3;--ink:#14261C;--mute:#5F6B62;--mango:#E8A317;--mangoD:#B97F06;--leaf:#5B8C51;--sky:#2E6A9E;--red:#B5482B;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.7 Anuphan,system-ui,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hand,.btn,.tab{font-family:"Noto Serif Thai",serif;font-weight:700;letter-spacing:0}
+.w{max-width:980px;margin:0 auto;padding:0 16px 80px}
+a{color:var(--sky)}
+.back{display:inline-block;font:500 14px Anuphan;color:var(--ink);text-decoration:none;border:1px solid var(--grid);border-radius:999px;padding:5px 14px;margin:18px 6px 6px 0;background:#fff}.back:hover{background:#F8E3B0}
+header.top h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:8px 0 6px}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62ch}
+.card{background:#fff;border:1px solid var(--grid);border-radius:20px;padding:clamp(18px,3vw,28px);margin:24px 0;box-shadow:0 18px 40px -30px rgba(20,38,28,.4)}
+.stamp{display:inline-block;font:600 13px Anuphan;color:#fff;background:var(--red);border-radius:999px;padding:2px 12px;margin-top:8px}
+h1 small{font-size:.55em;color:var(--mute)}
+h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 8px;line-height:1.25}
+h3{font-size:19px;margin:14px 0 6px}
+.q{background:#FBF1D8;border:0;border-left:4px solid var(--mango);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:600 15px Anuphan;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:#0E2418}.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--grid)}.btn.alt:hover{background:#F8E3B0}
+.tab{font:500 15px Anuphan;border:1px solid var(--grid);background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.tab[aria-pressed=true],.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #B9C4B4;padding:6px 8px;text-align:center}th{background:var(--ink);color:#fff;font-weight:600}
+input[type=number],input[type=text],textarea,select{font:inherit;border:2px solid #9AA79A;border-radius:6px;padding:4px 8px;max-width:100%}
+textarea{width:100%;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--leaf);font-weight:600}.bad{color:var(--red);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+footer{margin-top:40px;padding:18px 0;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input[type=range]{width:100%;accent-color:#E8A317}.big{font:700 34px "Noto Serif Thai",serif}.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}svg{max-width:100%}select,input[type=text],input[type=number]{font:16px Anuphan;padding:7px 10px;border:2px solid #cfd6cd;border-radius:10px}</style></head><body><div class="w"><a class="back" href="../../selc.html">← กลับหน้า SELC ไล่คาบ</a>
+<header class="top"><h1>น้ำมีจำกัด เลือกอย่างไร</h1><p>สังคม ม.1 · ปรับมูลค่าของแต่ละทางเลือก แล้วดูว่าค่าเสียโอกาสเปลี่ยนอย่างไร</p></header><section class="card"><h2>น้ำ 40 หน่วย เลือกได้ทางเดียว</h2><div class="row"><button class="tab" data-y="0">ปีแล้ง</button><button class="tab" data-y="1">ปีฝนปกติ</button></div><div id="op"></div></section><section class="card"><div id="rs" role="status"></div><p class="note">ตัวเลขทั้งหมดเป็นค่าสมมติ ใช้ฝึกคิดเท่านั้น</p></section><section class="card"><h2>ที่มา</h2><p>ครูคุ้มออกแบบเอง ใช้กับใบงานปีแล้ง น้ำมีจำกัด เลือกอย่างไร</p></section><script>
+const T=['รดมะม่วง','แบ่งให้สวนข้าง ๆ','รดผักขาย'],D=[[8000,3000,2000],[1000,3000,2500]];let y=0,v=[...D[0]],c=0;const $=i=>document.getElementById(i),f=n=>n.toLocaleString('th-TH');
+function up(){const o=v.map((x,i)=>[x,i]).filter(a=>a[1]!==c).sort((a,b)=>b[0]-a[0])[0],best=Math.max(...v);$('rs').innerHTML=`<p>เลือก <b>${T[c]}</b> ได้ ${f(v[c])} บาท</p><p>ทางเลือกที่ดีที่สุดที่ไม่ได้เลือกคือ <b>${T[o[1]]}</b></p><p class="big">ค่าเสียโอกาส ${f(o[0])} บาท</p><p>${v[c]>o[0]?'ทางที่เลือกให้มูลค่าเป็นเงินมากกว่าค่าเสียโอกาส':v[c]===o[0]?'สองทางนี้ให้มูลค่าเป็นเงินเท่ากัน':'ทางที่เลือกได้เงินน้อยกว่าค่าเสียโอกาส มีเหตุผลอื่นที่ไม่ใช่เงินไหม'}</p>`;document.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y===y));T.forEach((_,i)=>{$('o'+i).textContent=f(v[i])+' บาท';$('r'+i).value=v[i];$('c'+i).checked=i===c})}
+$('op').innerHTML=T.map((t,i)=>`<p style="margin:14px 0 4px"><label><input type="radio" name="c" id="c${i}"> <b>${t}</b></label> <span id="o${i}"></span></p><input type="range" id="r${i}" min="0" max="10000" step="500" aria-label="มูลค่าของ${t}">`).join('');T.forEach((_,i)=>{$('r'+i).oninput=e=>{v[i]=+e.target.value;up()};$('c'+i).onchange=()=>{c=i;up()}});document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{y=+b.dataset.y;v=[...D[y]];up()});up();</script>
+<footer>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC: มะม่วงน้ำดอกไม้สีทองเนินมะปรางในโลกที่ร้อนขึ้น</footer></div></body></html>
