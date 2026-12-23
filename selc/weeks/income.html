@@ -1,0 +1,41 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายได้เปลี่ยนเพราะอะไร · SELC ครูคุ้ม</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap"><style>
+:root{--paper:#F7F6F0;--grid:#E2DFD3;--ink:#14261C;--mute:#5F6B62;--mango:#E8A317;--mangoD:#B97F06;--leaf:#5B8C51;--sky:#2E6A9E;--red:#B5482B;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.7 Anuphan,system-ui,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hand,.btn,.tab{font-family:"Noto Serif Thai",serif;font-weight:700;letter-spacing:0}
+.w{max-width:980px;margin:0 auto;padding:0 16px 80px}
+a{color:var(--sky)}
+.back{display:inline-block;font:500 14px Anuphan;color:var(--ink);text-decoration:none;border:1px solid var(--grid);border-radius:999px;padding:5px 14px;margin:18px 6px 6px 0;background:#fff}.back:hover{background:#F8E3B0}
+header.top h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:8px 0 6px}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62ch}
+.card{background:#fff;border:1px solid var(--grid);border-radius:20px;padding:clamp(18px,3vw,28px);margin:24px 0;box-shadow:0 18px 40px -30px rgba(20,38,28,.4)}
+.stamp{display:inline-block;font:600 13px Anuphan;color:#fff;background:var(--red);border-radius:999px;padding:2px 12px;margin-top:8px}
+h1 small{font-size:.55em;color:var(--mute)}
+h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 8px;line-height:1.25}
+h3{font-size:19px;margin:14px 0 6px}
+.q{background:#FBF1D8;border:0;border-left:4px solid var(--mango);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:600 15px Anuphan;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:#0E2418}.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--grid)}.btn.alt:hover{background:#F8E3B0}
+.tab{font:500 15px Anuphan;border:1px solid var(--grid);background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.tab[aria-pressed=true],.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #B9C4B4;padding:6px 8px;text-align:center}th{background:var(--ink);color:#fff;font-weight:600}
+input[type=number],input[type=text],textarea,select{font:inherit;border:2px solid #9AA79A;border-radius:6px;padding:4px 8px;max-width:100%}
+textarea{width:100%;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--leaf);font-weight:600}.bad{color:var(--red);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+footer{margin-top:40px;padding:18px 0;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input[type=range]{width:100%;accent-color:#E8A317}.big{font:700 34px "Noto Serif Thai",serif}.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}svg{max-width:100%}select,input[type=text],input[type=number]{font:16px Anuphan;padding:7px 10px;border:2px solid #cfd6cd;border-radius:10px}@media(max-width:600px){.sc{overflow-x:auto;margin:0 -6px;padding-bottom:6px}.sc svg{min-width:600px;max-width:none}}</style></head><body><div class="w"><a class="back" href="../../selc.html">← กลับหน้า SELC ไล่คาบ</a>
+<header class="top"><h1>รายได้เปลี่ยนเพราะอะไร</h1><p>คณิตและสังคม ม.1 · ปรับผลผลิต ราคา และต้นทุน แล้วดูว่าตัวไหนดันรายได้</p></header>
+<section class="card"><h2>รายได้ต่อไร่</h2><div class="row" id="pr"></div><div class="two"><svg id="g" viewBox="0 0 440 300" font-family="Anuphan" role="img" aria-label="พื้นที่สี่เหลี่ยมแทนรายได้"></svg><div><p><label>ผลผลิต <b id="yt"></b><input type="range" id="y" min="300" max="1100" step="5" value="820"></label></p><p><label>ราคา <b id="pt"></b><input type="range" id="p" min="8" max="45" value="30"></label></p><p><label>ต้นทุนต่อไร่ <b id="ct"></b><input type="range" id="c" min="0" max="20000" step="500" value="9000"></label></p><p class="big" id="o" role="status"></p><p id="d"></p></div></div><p class="note">กรอบเส้นประคือปี 2566 พื้นที่สี่เหลี่ยมแทนรายได้</p><div class="q">ผลผลิตลดลง แต่รายได้เพิ่มขึ้น เป็นไปได้ไหม ลองหาตัวอย่าง</div></section>
+<section class="card" id="chain"><h2>เงิน 60 บาทที่ผู้ซื้อจ่าย ไปอยู่ที่ใคร</h2><p><label>ถ้าชาวสวนขายตรงได้ <b id="kt"></b><input type="range" id="k" min="0" max="100" step="10" value="0"></label></p><div class="sc"><svg id="b" viewBox="0 0 720 110" font-family="Anuphan" role="img" aria-label="ส่วนแบ่งราคา"></svg></div><p id="bt" role="status"></p><p class="note">ขายตรงแล้วชาวสวนรับค่าขนส่งและงานขายเอง ส่วนที่เพิ่มจึงไม่ใช่กำไรทั้งหมด</p></section><section class="card"><h2>ที่มา</h2><p>ผลผลิตต่อไร่ D6 เป็นค่าประมาณ · ราคา 19/30/27 บาท และห่วงโซ่ราคา D12 เป็นข้อมูลจำลอง · ต้นทุนเป็นค่าสมมติ<br>เล่มหลักสูตรมะม่วง GI ใบงาน 6.2 และ 6.3</p></section><script>
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('th-TH'),B=[[2566,910,19],[2567,820,30],[2568,895,27]],pc=(a,b)=>{const v=(a-b)/b*100;return(v>0?'+':'')+v.toFixed(1)+'%'};
+$('pr').innerHTML=B.map((b,i)=>`<button class="tab" data-i="${i}">ปี ${b[0]}</button>`).join('');$('pr').onclick=e=>{const i=e.target.dataset.i;if(i!=null){$('y').value=B[i][1];$('p').value=B[i][2];d()}};
+function d(){const y=+$('y').value,p=+$('p').value,c=+$('c').value,X=v=>v*.34,Y=v=>v*5.4,R=y*p;$('g').innerHTML=`<path d="M50 262H434M50 262V10" stroke="#14261C" stroke-width="2"/><rect x="50" y="${262-Y(p)}" width="${X(y)}" height="${Y(p)}" fill="#F8E3B0" stroke="#E8A317" stroke-width="2"/><rect x="50" y="${262-Y(19)}" width="${X(910)}" height="${Y(19)}" fill="none" stroke="#173A27" stroke-width="2" stroke-dasharray="7 5"/><text x="240" y="288" font-size="14" text-anchor="middle">ผลผลิต (กก./ไร่)</text><text x="18" y="140" font-size="14" text-anchor="middle" transform="rotate(-90 18 140)">ราคา (บาท/กก.)</text><text x="${50+X(y)/2}" y="${268-Y(p)/2}" font-size="17" font-weight="600" text-anchor="middle">${f(R)}</text>`;$('yt').textContent=y+' กก./ไร่';$('pt').textContent=p+' บาท/กก.';$('ct').textContent=f(c)+' บาท';$('o').textContent='รายได้ '+f(R)+' บาทต่อไร่';$('d').innerHTML=`เหลือหลังหักต้นทุน <b>${f(R-c)} บาท</b><br>เทียบปี 2566: ผลผลิต ${pc(y,910)} · ราคา ${pc(p,19)} · รายได้ ${pc(R,17290)}`}
+function k(){const s=$('k').value/100,A=[['ชาวสวน',25+35*s,'#5B8C51'],['ผู้รวบรวม',8*(1-s),'#E8A317'],['ขนส่ง ตลาด',7*(1-s),'#2E6A9E'],['ร้านค้า',20*(1-s),'#B5482B']];let x=10,h='';A.forEach(a=>{const w=a[1]/60*700;if(w>.5){h+=`<rect x="${x}" y="20" width="${w}" height="50" fill="${a[2]}"/>`;if(w>52)h+=`<text x="${x+w/2}" y="51" font-size="15" fill="${a[0]==='ผู้รวบรวม'?'#14261C':'#fff'}" text-anchor="middle">${a[1].toFixed(1)}</text>`;if(w>66)h+=`<text x="${x+w/2}" y="92" font-size="13.5" text-anchor="middle">${a[0]}</text>`}x+=w});$('b').innerHTML=h;$('kt').textContent=$('k').value+'% ของผลผลิต';$('bt').textContent='ชาวสวนได้เฉลี่ย '+A[0][1].toFixed(1)+' บาท จาก 60 บาท คิดเป็น '+(A[0][1]/60*100).toFixed(1)+'%'}
+['y','p','c'].forEach(i=>$(i).oninput=d);$('k').oninput=k;d();k();</script>
+<footer>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC: มะม่วงน้ำดอกไม้สีทองเนินมะปรางในโลกที่ร้อนขึ้น</footer></div></body></html>

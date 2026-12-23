@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ออกแบบถังเก็บน้ำฝน · SELC ครูคุ้ม</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap"><style>
+:root{--paper:#F7F6F0;--grid:#E2DFD3;--ink:#14261C;--mute:#5F6B62;--mango:#E8A317;--mangoD:#B97F06;--leaf:#5B8C51;--sky:#2E6A9E;--red:#B5482B;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.7 Anuphan,system-ui,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hand,.btn,.tab{font-family:"Noto Serif Thai",serif;font-weight:700;letter-spacing:0}
+.w{max-width:980px;margin:0 auto;padding:0 16px 80px}
+a{color:var(--sky)}
+.back{display:inline-block;font:500 14px Anuphan;color:var(--ink);text-decoration:none;border:1px solid var(--grid);border-radius:999px;padding:5px 14px;margin:18px 6px 6px 0;background:#fff}.back:hover{background:#F8E3B0}
+header.top h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:8px 0 6px}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62ch}
+.card{background:#fff;border:1px solid var(--grid);border-radius:20px;padding:clamp(18px,3vw,28px);margin:24px 0;box-shadow:0 18px 40px -30px rgba(20,38,28,.4)}
+.stamp{display:inline-block;font:600 13px Anuphan;color:#fff;background:var(--red);border-radius:999px;padding:2px 12px;margin-top:8px}
+h1 small{font-size:.55em;color:var(--mute)}
+h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 8px;line-height:1.25}
+h3{font-size:19px;margin:14px 0 6px}
+.q{background:#FBF1D8;border:0;border-left:4px solid var(--mango);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:600 15px Anuphan;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:#0E2418}.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--grid)}.btn.alt:hover{background:#F8E3B0}
+.tab{font:500 15px Anuphan;border:1px solid var(--grid);background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.tab[aria-pressed=true],.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #B9C4B4;padding:6px 8px;text-align:center}th{background:var(--ink);color:#fff;font-weight:600}
+input[type=number],input[type=text],textarea,select{font:inherit;border:2px solid #9AA79A;border-radius:6px;padding:4px 8px;max-width:100%}
+textarea{width:100%;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--leaf);font-weight:600}.bad{color:var(--red);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+footer{margin-top:40px;padding:18px 0;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input[type=range]{width:100%;accent-color:#E8A317}.big{font:700 34px "Noto Serif Thai",serif}.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}svg{max-width:100%}select,input[type=text],input[type=number]{font:16px Anuphan;padding:7px 10px;border:2px solid #cfd6cd;border-radius:10px}@media(max-width:600px){.sc{overflow-x:auto;margin:0 -6px;padding-bottom:6px}.sc svg{min-width:600px;max-width:none}}</style></head><body><div class="w"><a class="back" href="../../selc.html">← กลับหน้า SELC ไล่คาบ</a>
+<header class="top"><h1>ออกแบบถังเก็บน้ำฝน</h1><p>คณิต ม.3 · ปริมาตรทรงกระบอกและทรงกลม · ทดสอบกับฝนจริง 89 วัน ก.พ.–เม.ย.</p></header>
+<section class="card"><div class="two"><svg id="s" viewBox="0 0 420 330" font-family="Anuphan" role="img" aria-label="ภาพถังน้ำ"></svg><div><p><label>รูปทรง <select id="sh"><option value="c">ทรงกระบอก</option><option value="d">ทรงกระบอก ฝาครึ่งทรงกลม</option><option value="s">ทรงกลม (โอ่ง)</option></select></label></p><p><label>รัศมี <b id="rt"></b><input type="range" id="r" min="0.3" max="1.6" step="0.1" value="1"></label></p><p id="hp"><label>สูงส่วนทรงกระบอก <b id="ht"></b><input type="range" id="h" min="0.5" max="2.5" step="0.1" value="2"></label></p><p><label>จำนวนใบ <b id="qt"></b><input type="range" id="q" min="1" max="6" value="1"></label></p><p><label>หลังคารับฝน <b id="at"></b><input type="range" id="a" min="0" max="120" step="10" value="60"></label></p><p><label>ใช้น้ำต่อวัน <b id="ut"></b><input type="range" id="u" min="20" max="200" step="10" value="100"></label></p></div></div></section>
+<section class="card"><h2>พอใช้ 89 วันไหม</h2><p id="v"></p><div class="row"><button class="tab" data-y="104.7" aria-pressed="false">ปีปกติ 104.7 มม.</button><button class="tab" data-y="0.6" aria-pressed="true">ปี 2559 ฝน 0.6 มม.</button><button class="tab" data-y="79.8" aria-pressed="false">ปี 2568 ฝน 79.8 มม.</button></div><div style="height:26px;background:#EEECE3;border-radius:13px;overflow:hidden;margin:14px 0"><i id="bar" style="display:block;height:100%;background:#2E6A9E"></i></div><p class="big" id="o" role="status"></p><p class="note">คิดแบบเดียวกับใบงาน: ถังเต็มตอนสิ้นเดือน ม.ค. น้ำฝนที่ได้ทั้งหมดถูกเก็บไว้ใช้ ไม่คิดน้ำล้นและการระเหย ของจริงจึงได้น้อยกว่านี้</p></section><section class="card"><h2>ที่มา</h2><p>ครูคุ้มออกแบบเอง อิงหัวข้อปริมาตร หนังสือเรียน สสวท. ม.3 เล่ม 2<br>ฝน D2, D3 กรมอุตุนิยมวิทยา · ขนาดหลังคาและการใช้น้ำเป็นค่าสมมติ · π = 3.14</p></section><script>
+const $=i=>document.getElementById(i),PI=3.14,f=n=>Math.round(n).toLocaleString('th-TH');let y=.6;
+function d(){const S=$('sh').value,r=+$('r').value,h=+$('h').value,q=+$('q').value,A=+$('a').value,u=+$('u').value,k=80;$('hp').hidden=S==='s';const V=(S==='s'?4/3*PI*r**3:PI*r*r*h+(S==='d'?2/3*PI*r**3:0))*1000,SA=S==='s'?4*PI*r*r:S==='c'?2*PI*r*r+2*PI*r*h:3*PI*r*r+2*PI*r*h,H=S==='s'?2*r:h+(S==='d'?r:0),cx=190,g=310,R=r*k,Hc=h*k;
+$('s').innerHTML=`<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#7FB2D9"/><stop offset=".5" stop-color="#C5DEF0"/><stop offset="1" stop-color="#6C9FC7"/></linearGradient></defs><path d="M20 ${g}H400" stroke="#5B8C51" stroke-width="4"/>`+(S==='s'?`<circle cx="${cx}" cy="${g-R}" r="${R}" fill="url(#w)" stroke="#173A27" stroke-width="3"/>`:`<path d="M${cx-R} ${g-Hc}V${g-2}H${cx+R}V${g-Hc}${S==='d'?`A${R} ${R} 0 0 0 ${cx-R} ${g-Hc}`:'Z'}" fill="url(#w)" stroke="#173A27" stroke-width="3"/>`+(S==='c'?`<ellipse cx="${cx}" cy="${g-Hc}" rx="${R}" ry="${R*.18}" fill="#DDECF6" stroke="#173A27" stroke-width="2"/>`:''))+`<path d="M${cx+R+14} ${g}V${g-H*k}" stroke="#B5482B" stroke-width="2"/><text x="${cx+R+20}" y="${g-H*k/2}" font-size="15">${H.toFixed(1)} ม.</text>`;
+$('rt').textContent=r.toFixed(1)+' ม.';$('ht').textContent=h.toFixed(1)+' ม.';$('qt').textContent=q+' ใบ';$('at').textContent=A+' ตร.ม.';$('ut').textContent=u+' ลิตร';const T=V*q,W=T+A*y,need=u*89,days=Math.floor(W/u);
+$('v').innerHTML=`ปริมาตรใบละ <b>${f(V)} ลิตร</b> รวม <b>${f(T)} ลิตร</b> · พื้นที่ผิวใบละ <b>${SA.toFixed(1)} ตร.ม.</b> · สูงรวม <b>${H.toFixed(1)} ม.</b>${H>2.5?' (สูงเกิน 2.5 ม. ตามเงื่อนไข)':''}<br>น้ำฝนจากหลังคา <b>${f(A*y)} ลิตร</b> · ต้องใช้ <b>${f(need)} ลิตร</b>`;$('bar').style.width=Math.min(100,W/need*100)+'%';$('bar').style.background=W>=need?'#5B8C51':'#B5482B';$('o').textContent=W>=need?'พอใช้ เหลือ '+f(W-need)+' ลิตร':'ใช้ได้ '+days+' วัน ขาด '+f(need-W)+' ลิตร'}
+['sh','r','h','q','a','u'].forEach(i=>$(i).oninput=d);document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{y=+b.dataset.y;document.querySelectorAll('[data-y]').forEach(x=>x.setAttribute('aria-pressed',x===b));d()});d();</script>
+<footer>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC: มะม่วงน้ำดอกไม้สีทองเนินมะปรางในโลกที่ร้อนขึ้น</footer></div></body></html>

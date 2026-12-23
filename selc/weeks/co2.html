@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CO₂ ในอากาศ และใครปล่อย · SELC ครูคุ้ม</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap"><style>
+:root{--paper:#F7F6F0;--grid:#E2DFD3;--ink:#14261C;--mute:#5F6B62;--mango:#E8A317;--mangoD:#B97F06;--leaf:#5B8C51;--sky:#2E6A9E;--red:#B5482B;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.7 Anuphan,system-ui,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hand,.btn,.tab{font-family:"Noto Serif Thai",serif;font-weight:700;letter-spacing:0}
+.w{max-width:980px;margin:0 auto;padding:0 16px 80px}
+a{color:var(--sky)}
+.back{display:inline-block;font:500 14px Anuphan;color:var(--ink);text-decoration:none;border:1px solid var(--grid);border-radius:999px;padding:5px 14px;margin:18px 6px 6px 0;background:#fff}.back:hover{background:#F8E3B0}
+header.top h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:8px 0 6px}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62ch}
+.card{background:#fff;border:1px solid var(--grid);border-radius:20px;padding:clamp(18px,3vw,28px);margin:24px 0;box-shadow:0 18px 40px -30px rgba(20,38,28,.4)}
+.stamp{display:inline-block;font:600 13px Anuphan;color:#fff;background:var(--red);border-radius:999px;padding:2px 12px;margin-top:8px}
+h1 small{font-size:.55em;color:var(--mute)}
+h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 8px;line-height:1.25}
+h3{font-size:19px;margin:14px 0 6px}
+.q{background:#FBF1D8;border:0;border-left:4px solid var(--mango);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:600 15px Anuphan;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:#0E2418}.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--grid)}.btn.alt:hover{background:#F8E3B0}
+.tab{font:500 15px Anuphan;border:1px solid var(--grid);background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.tab[aria-pressed=true],.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #B9C4B4;padding:6px 8px;text-align:center}th{background:var(--ink);color:#fff;font-weight:600}
+input[type=number],input[type=text],textarea,select{font:inherit;border:2px solid #9AA79A;border-radius:6px;padding:4px 8px;max-width:100%}
+textarea{width:100%;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--leaf);font-weight:600}.bad{color:var(--red);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+footer{margin-top:40px;padding:18px 0;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+input[type=range]{width:100%;accent-color:#E8A317}.big{font:700 34px "Noto Serif Thai",serif}.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}svg{max-width:100%}select,input[type=text],input[type=number]{font:16px Anuphan;padding:7px 10px;border:2px solid #cfd6cd;border-radius:10px}@media(max-width:600px){.sc{overflow-x:auto;margin:0 -6px;padding-bottom:6px}.sc svg{min-width:600px;max-width:none}}</style></head><body><div class="w"><a class="back" href="../../selc.html">← กลับหน้า SELC ไล่คาบ</a>
+<header class="top"><h1>CO₂ ในอากาศ และใครปล่อย</h1><p>คณิต ม.1 · สังคม ม.3 · ดูอัตราเพิ่ม แล้วเทียบแบบรวมกับแบบต่อคน</p></header>
+<section class="card"><h2>CO₂ ที่ Mauna Loa ทุก 10 ปี</h2><div class="row" id="seg" role="group" aria-label="เลือกช่วง"></div><div class="sc"><svg id="g" viewBox="0 0 720 330" font-family="Anuphan" role="img" aria-label="กราฟ CO₂"></svg></div><p class="big" id="r" role="status"></p><div class="q">ช่วงไหนชันที่สุด ช่วงไหนชันน้อยกว่าช่วงก่อนหน้า</div></section>
+<section class="card" id="country"><h2>เรียงประเทศใหม่เมื่อเปลี่ยนวิธีวัด</h2><div class="row"><button class="tab" data-m="t" aria-pressed="true">ปล่อยรวม</button><button class="tab" data-m="p" aria-pressed="false">ปล่อยต่อคน</button></div><div class="sc"><svg id="b" viewBox="0 0 720 230" font-family="Anuphan" role="img" aria-label="กราฟเทียบประเทศ"></svg></div><p id="bt" role="status"></p><div class="q">ถ้าจะตกลงกันว่าใครควรลดก่อน ใช้ตัวเลขไหนยุติธรรมกว่า</div></section><section class="card"><h2>ที่มา</h2><p>CO₂ ในอากาศ: NOAA Mauna Loa ตามเล่มหลักสูตรมะม่วง GI ใบงาน 4.1<br>รายประเทศ ค.ศ. 2022: Worldometer · ไทย: ค่าประมาณจากใบงาน 4.3 (คนละแหล่งกับสามประเทศ)</p></section><script>
+const $=i=>document.getElementById(i),X=[1960,1970,1980,1990,2000,2010,2020],V=[316.91,325.68,338.76,354.45,369.71,390.10,414.21];let k=5;
+$('seg').innerHTML=X.slice(0,6).map((x,i)=>`<button class="tab" data-i="${i}">${x}–${x+10}</button>`).join('');
+function g(){const x=v=>70+(v-1960)*10.3,y=v=>290-(v-300)*2.1;let s='';for(let v=300;v<=420;v+=20)s+=`<path d="M56 ${y(v)}H705" stroke="#E2DFD3"/><text x="50" y="${y(v)+4}" font-size="12" text-anchor="end">${v}</text>`;s+='<text x="12" y="24" font-size="12">ppm</text>';s+=`<path d="M${V.map((v,i)=>x(X[i])+' '+y(v)).join('L')}" fill="none" stroke="#2E6A9E" stroke-width="3"/><path d="M${x(X[k])} ${y(V[k])}H${x(X[k+1])}V${y(V[k+1])}" fill="none" stroke="#B5482B" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x(X[k])} ${y(V[k])}L${x(X[k+1])} ${y(V[k+1])}" stroke="#E8A317" stroke-width="6"/>`;V.forEach((v,i)=>s+=`<circle cx="${x(X[i])}" cy="${y(v)}" r="5" fill="#14261C"/><text x="${x(X[i])}" y="${y(v)-12}" font-size="12.5" text-anchor="middle">${v.toFixed(2)}</text><text x="${x(X[i])}" y="310" font-size="12.5" text-anchor="middle">${X[i]}</text>`);$('g').innerHTML=s;const d=V[k+1]-V[k];$('r').textContent=`เพิ่ม ${d.toFixed(2)} ใน 10 ปี = ${(d/10).toFixed(2)} ppm ต่อปี`;document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===k))}
+$('seg').onclick=e=>{if(e.target.dataset.i){k=+e.target.dataset.i;g()}};
+const C=[['สหรัฐอเมริกา',4853.8,14.21],['แคนาดา',582.1,14.99],['เม็กซิโก',487.8,3.79],['ไทย ≈',270,3.8]];function b(m){const j=m==='t'?1:2,o=[...C].sort((a,b)=>b[j]-a[j]),M=o[0][j];$('b').innerHTML=o.map((c,i)=>`<text x="130" y="${40+i*52}" font-size="16" text-anchor="end">${c[0]}</text><rect x="142" y="${20+i*52}" width="${Math.max(3,c[j]/M*430)}" height="30" rx="5" fill="${c[0][0]==='ไ'?'#E8A317':'#2E6A9E'}"/><text x="${152+c[j]/M*430}" y="${40+i*52}" font-size="15">${m==='t'?Math.round(c[1]).toLocaleString('th-TH')+' ล้านตัน':c[2].toFixed(1)+' ตัน'}</text>`).join('');$('bt').textContent='อันดับ 1 คือ '+o[0][0]+(m==='t'?' เมื่อดูปริมาณรวม':' เมื่อหารด้วยจำนวนประชากร');document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
+document.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>b(x.dataset.m));g();b('t');</script>
+<footer>© 2569 ครูคุ้ม อชิตพล บุณรัตน์ · โรงเรียนวังโพรงพิทยาคม · โครงการ SELC: มะม่วงน้ำดอกไม้สีทองเนินมะปรางในโลกที่ร้อนขึ้น</footer></div></body></html>
