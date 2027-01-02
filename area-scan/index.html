@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>สแกนพื้นที่</title>
+<meta name="description" content="แตะจุดบนแผนที่เพื่อดูประวัติศาสตร์ ข่าว ความเชื่อ ที่พัก ที่ดิน และภัยพิบัติของบริเวณนั้น">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* สีตามแผนที่ภูมิประเทศ: น้ำตาล=เส้นชั้นความสูง แดง=ถนน ม่วง=ข้อมูลแก้ไขทับ เขียว=พื้นที่ น้ำเงิน=น้ำ */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#17202b);--ink:light-dark(#1b2836,#eaf0f5);--soft:light-dark(#55636f,#a9b7c3);
+--line:light-dark(#d5dde3,#34424f);--fill:light-dark(#eef3f6,#223040);
+--hist:light-dark(#8a4b1f,#e2a574);--news:light-dark(#b8281f,#ff948a);--lore:light-dark(#7b3a8c,#d9a3e6);
+--stay:light-dark(#1f6b45,#7fd0a4);--risk:light-dark(#17609e,#86c0f2);--c:var(--hist)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Bai Jamjuree",Sarabun,sans-serif;line-height:1.3;margin:0}
+h1{font-size:22px}h2{font-size:18px;margin:24px 0 8px}h3{font-size:16px}
+p{margin:0 0 10px}a{color:var(--c)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--risk);outline-offset:2px}
+.sm{font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+
+#map{position:fixed;inset:0;background:var(--fill);z-index:0}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{font-size:12px}
+@media(max-width:859px){.leaflet-top.leaflet-left{top:calc(max(12px,env(safe-area-inset-top)) + 54px);left:12px;max-width:calc(100vw - 90px)}}
+#top{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+#find{flex:1;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;max-width:460px}
+#find input{flex:1;border:0;background:none;padding:0 14px;height:46px;font-size:16px}
+#find button,#top>button{border:0;background:none;min-width:46px;height:46px;padding:0 12px;font-weight:600}
+#top>button{background:var(--bg);border:1px solid var(--line);border-radius:10px;height:48px}
+#hits{position:fixed;z-index:6;top:calc(max(12px,env(safe-area-inset-top)) + 54px);left:12px;width:min(460px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:50vh}
+#hits button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;min-height:44px}
+#hits p{padding:12px 14px;margin:0}
+#tools{position:fixed;z-index:4;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 60px);display:grid;gap:8px}
+#tools button{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;place-items:center}
+#tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#sheet{position:fixed;z-index:3;left:0;right:0;bottom:0;height:var(--h,46dvh);background:var(--bg);border-radius:16px 16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;transition:height .25s ease;box-shadow:0 -6px 24px #0b1a2a2e}
+#sheet.drag{transition:none}
+#grab{border:0;background:none;height:28px;width:100%;flex:none;touch-action:none}
+#grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:auto}
+#head{padding:0 16px 10px;flex:none}
+#head .row{display:flex;gap:10px;align-items:start;justify-content:space-between}
+#save{flex:none;border:1px solid var(--ink);background:none;border-radius:8px;height:44px;padding:0 14px;font-weight:600}
+#save[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#rad{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:none;border-radius:8px;min-height:44px;padding:0 12px}
+.pill[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg);font-weight:600}
+#rad .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+#tabs{display:flex;overflow-x:auto;flex:none;border-bottom:1px solid var(--line);padding:0 8px;scrollbar-width:none}
+#tabs button{flex:none;border:0;background:none;padding:0 12px;height:46px;border-bottom:4px solid transparent;color:var(--soft);font-weight:600}
+#tabs button[aria-selected=true]{color:var(--c);border-color:var(--c)}
+#body{flex:1;overflow-y:auto;padding:0 16px calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.hist{--c:var(--hist)}.news{--c:var(--news)}.lore{--c:var(--lore)}.stay{--c:var(--stay)}.risk{--c:var(--risk)}
+
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line);padding:12px 0}
+.list li:first-child{border-top:0}
+.art{display:flex;gap:12px}.art img{width:76px;height:76px;object-fit:cover;border-radius:6px;flex:none}
+.art p{margin:2px 0 0}
+.dist{color:var(--c);font-weight:600;font-size:14px;white-space:nowrap}
+mark{background:none;color:var(--c);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.go{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:8px 0;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.go b{color:var(--c)}.go svg{width:18px;height:18px;flex:none;stroke:var(--c);fill:none;stroke-width:2}
+.note{background:var(--fill);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:15px}
+.f{display:flex;gap:8px;flex-wrap:wrap}.f input,.f select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:46px;padding:8px 12px;font-size:16px}
+.f input{flex:1 1 180px}textarea{width:100%;min-height:84px}
+.btn{border:1px solid var(--c);color:var(--c);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
+.btn.on{background:var(--c);color:var(--bg)}
+.place{display:flex;width:100%;text-align:start;justify-content:space-between;gap:12px;border:0;background:none;padding:10px 0;min-height:48px}
+.bar{display:grid;grid-template-columns:118px 1fr 62px;gap:10px;align-items:center}
+.bar i{display:block;height:14px;background:var(--c);border-radius:2px}
+.wait{color:var(--soft);padding:10px 0}.wait::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--c);border-right-color:transparent;border-radius:50%;margin-inline-end:8px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:86dvh;padding:18px}
+dialog::backdrop{background:#0b1a2a99}
+#toast{position:fixed;z-index:20;left:50%;top:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:90vw}
+.pin{width:26px;height:26px;border-radius:50%;background:#1b2836;border:5px solid #fff;box-shadow:0 0 0 2px #1b2836}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #1b283699;background:var(--d)}
+.sweep{transform-origin:center;transform-box:fill-box;animation:sweep .8s ease-out}
+@keyframes sweep{from{transform:scale(0)}}
+@media(min-width:860px){
+#sheet{left:0;right:auto;top:0;height:100%!important;width:440px;border-radius:0;border-top:0;border-inline-end:1px solid var(--line)}
+#grab{display:none}#head{padding-top:18px}
+#top{left:452px}#hits{left:452px}#map{left:440px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="แผนที่ แตะเพื่อสแกนพื้นที่"></div>
+
+<div id="top">
+  <form id="find" role="search"><input id="q" type="search" placeholder="ค้นหาสถานที่" aria-label="ค้นหาสถานที่" autocomplete="off"><button>ค้นหา</button></form>
+  <button id="openSaved">ที่บันทึก</button>
+</div>
+<div id="hits" hidden></div>
+<div id="tools">
+  <button id="gps" aria-label="สแกนตำแหน่งของฉัน" title="สแกนตำแหน่งของฉัน"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button id="layer" aria-label="สลับภาพดาวเทียม" title="สลับภาพดาวเทียม" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/></svg></button>
+</div>
+
+<section id="sheet" aria-label="ผลการสแกน">
+  <button id="grab" aria-label="ขยายหรือย่อแผง"></button>
+  <div id="head">
+    <div class="row"><div><h1 id="name">สแกนพื้นที่</h1><div id="addr" class="sm">แตะจุดไหนก็ได้บนแผนที่เพื่อเริ่ม</div></div><button id="save" aria-pressed="false" hidden>บันทึก</button></div>
+    <div id="rad" hidden><span class="sm">รัศมี</span></div>
+  </div>
+  <div id="tabs" role="tablist" hidden></div>
+  <div id="body"></div>
+</section>
+
+<dialog id="saved" aria-labelledby="savedT"><div id="savedBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+/* ---------- ตัวช่วย ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u)?esc(u):'#';
+const enc=encodeURIComponent;
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const dist=k=>k<1?Math.max(10,Math.round(k*100)*10)+' ม.':k.toFixed(1)+' กม.';
+const thDate=d=>new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'});
+const iso=d=>new Date(+d+7*36e5).toISOString().slice(0,10);
+const DAY=864e5;
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const go=(label,url,sub='')=>`<a class="go" href="${safeUrl(url)}" target="_blank" rel="noopener"><span><b>${esc(label)}</b>${sub?`<br><span class="sm">${esc(sub)}</span>`:''}</span>${arrow}</a>`;
+let tt;const toast=m=>{($('saved').open?$('saved'):document.body).append($('toast'));$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2800)};
+
+const cache=new Map();
+function get(url,opt={}){
+  const key=url+(opt.body||'');
+  if(!cache.has(key)){
+    const p=(async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),opt.wait||15000);
+      try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}})();
+    p.catch(()=>cache.delete(key));cache.set(key,p)}
+  return cache.get(key)}
+
+/* ---------- แหล่งข้อมูล ---------- */
+const WIKI='https://th.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*';
+const wikiUrl=t=>'https://th.wikipedia.org/wiki/'+enc(t.replace(/ /g,'_'));
+
+async function whereIs(lat,lon){
+  let name='',tambon='',amphoe='',prov='',road='',full='';
+  try{
+    const j=await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=th&zoom=18&addressdetails=1`,{wait:9000});
+    if(j.error)throw Error(j.error);
+    const a=j.address||{},v=Object.values(a).map(String),pick=re=>v.find(x=>re.test(x))||'';
+    tambon=pick(/^(ตำบล|แขวง)/);amphoe=pick(/^(อำเภอ|เขต)/);prov=pick(/^(จังหวัด|กรุงเทพมหานคร)/)||a.province||a.state||'';
+    road=a.road||'';name=j.type==='artwork'?'':j.name||'';full=j.display_name||'';
+  }catch{
+    const j=await get(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=th`);
+    const v=(j.localityInfo?.administrative||[]).map(x=>x.name),pick=re=>v.find(x=>re.test(x))||'';
+    tambon=pick(/^(ตำบล|แขวง)/);amphoe=pick(/^(อำเภอ|เขต)/);prov=pick(/^(จังหวัด|กรุงเทพ)/)||j.principalSubdivision||'';
+    full=[j.locality,prov,j.countryName].filter(Boolean).join(', ');name=tambon?'':j.locality||'';
+  }
+  return{name,tambon,amphoe,prov,road,full}}
+const core=s=>s.replace(/^(ตำบล|แขวง|อำเภอ|เขต|จังหวัด)/,'').trim();
+
+const nearby=(lat,lon,r)=>get(`${WIKI}&generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=${r}&ggslimit=20&prop=coordinates%7Cextracts%7Cpageimages&exintro=1&explaintext=1&exchars=260&exlimit=20&colimit=20&piprop=thumbnail&pithumbsize=160&pilimit=20`)
+  .then(j=>(j.query?.pages||[]).filter(p=>p.coordinates).map(p=>({title:p.title,text:(p.extract||'').trim(),img:p.thumbnail?.source,lat:p.coordinates[0].lat,lon:p.coordinates[0].lon,d:km(lat,lon,p.coordinates[0].lat,p.coordinates[0].lon)})).sort((a,b)=>a.d-b.d));
+
+const wikiNear=(lat,lon,r,words)=>get(`${WIKI}&list=search&srlimit=10&srprop=snippet&srsearch=${enc(`nearcoord:${Math.max(1,Math.round(r/1000))}km,${lat},${lon} ${words.join(' OR ')}`)}`).then(j=>j.query?.search||[]);
+/* snippet จาก Wikipedia มี span ไฮไลต์: ถอดทุก tag ออก แล้วใส่ mark เอง */
+const snip=s=>String(s).split(/(<span class="searchmatch">.*?<\/span>)/).map(x=>{const m=/^<span class="searchmatch">(.*?)<\/span>$/.exec(x),t=(m?m[1]:x).replace(/<[^>]*>/g,'');const d=new DOMParser().parseFromString(t,'text/html').body.textContent;return m?`<mark>${esc(d)}</mark>`:esc(d)}).join('');
+
+async function areaHistory(title){
+  const j=await get(`${WIKI}&prop=extracts&titles=${enc(title)}&explaintext=1&exsectionformat=wiki&redirects=1`),p=j.query?.pages?.[0];
+  if(!p||p.missing||!p.extract)return null;
+  const m=/\n==\s*([^=\n]*(?:ประวัติ|ความเป็นมา)[^=\n]*?)\s*==\n([\s\S]*?)(?=\n==[^=]|$)/.exec('\n'+p.extract);
+  const t=(m?m[2]:p.extract.split('\n==')[0]).replace(/^=+.*=+$/gm,'').replace(/\n{2,}/g,'\n').trim();
+  return t?{title:p.title,text:t,isHist:!!m}:null}
+
+async function stays(lat,lon,r){
+  const a=`(around:${Math.min(r,3000)},${lat},${lon})`;
+  const q=`[out:json][timeout:20];(nwr${a}[tourism~"^(hotel|hostel|guest_house|motel|apartment|resort)$"][name];nwr${a}[building~"^(dormitory|apartments)$"][name];nwr${a}[name~"หอพัก|อพาร์|แมนชั่น|เรสซิเดน|แฟลต"];);out center tags 80;`;
+  let err;
+  for(const h of['https://overpass-api.de','https://overpass.private.coffee']){
+    try{const j=await get(h+'/api/interpreter',{method:'POST',body:'data='+enc(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},wait:22000});
+      const seen=new Set();
+      return(j.elements||[]).map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:t['name:th']||t.name,kind:/hotel|motel|resort|hostel|guest/.test(t.tourism||'')?'โรงแรม':'หอพัก/อพาร์ตเมนต์',lat:y,lon:x,d:km(lat,lon,y,x)}})
+        .filter(e=>e.name&&!isNaN(e.d)&&!seen.has(e.name)&&seen.add(e.name)).sort((a,b)=>a.d-b.d)
+    }catch(e){err=e}}
+  throw err}
+
+/* ---------- แผนที่ ---------- */
+const map=L.map('map',{zoomControl:false}).setView([16.8237,100.2622],13);
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'ภาพ © Esri, Maxar, Earthstar Geographics'});
+map.attributionControl.setPosition('topleft').setPrefix('');
+if(innerWidth>=860){map.attributionControl.setPosition('bottomright');L.control.zoom({position:'bottomright'}).addTo(map)}
+const dots=L.layerGroup().addTo(map);let pin,ring;
+const COLOR={hist:'#8a4b1f',stay:'#1f6b45'};
+function plot(items,kind){dots.clearLayers();
+  items.forEach(p=>L.marker([p.lat,p.lon],{title:p.title||p.name,icon:L.divIcon({className:'',iconSize:[16,16],html:`<div class="dot" style="--d:${COLOR[kind]}"></div>`})}).bindTooltip(esc(p.title||p.name)).on('click',()=>kind==='stay'?(S.stayName=p.name,tab('stay')):scan(p.lat,p.lon,p.title)).addTo(dots))}
+
+/* ---------- สถานะ ---------- */
+const TABS=[['hist','ประวัติศาสตร์'],['news','ข่าว'],['lore','ความเชื่อ'],['stay','ที่พักและที่ดิน'],['risk','ภัยพิบัติ']];
+const S={lat:null,lon:null,r:3000,tab:'hist',w:null,token:0,level:'amphoe',from:'',to:'',stayName:'',stayKind:'หอพัก'};
+let found=[];
+const store={get(){try{return JSON.parse(localStorage.getItem('areaScan.v1'))||[]}catch{return[]}},set(v){try{localStorage.setItem('areaScan.v1',JSON.stringify(v));return true}catch{toast('เบราว์เซอร์นี้บันทึกข้อมูลไม่ได้');return false}}};
+const idOf=(a,b)=>a.toFixed(5)+','+b.toFixed(5);
+
+function circle(){
+  ring&&map.removeLayer(ring);
+  ring=L.circle([S.lat,S.lon],{radius:S.r,color:'#1b2836',weight:2,fillColor:'#17609e',fillOpacity:.1,interactive:false,className:'sweep'}).addTo(map)}
+function center(){
+  const wide=innerWidth>=860,h=wide?0:Math.min($('sheet').offsetHeight,innerHeight*.5);
+  map.fitBounds(L.latLng(S.lat,S.lon).toBounds(S.r*2),{paddingTopLeft:[16,70],paddingBottomRight:[16,h+16]})}
+
+async function scan(lat,lon,label=''){
+  lat=+(+lat).toFixed(6);lon=+(((+lon+540)%360)-180).toFixed(6);
+  const tk=++S.token;Object.assign(S,{lat,lon,w:null,stayName:'',label});found=[];
+  pin?pin.setLatLng([lat,lon]):pin=L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:'',iconSize:[26,26],html:'<div class="pin"></div>'})}).addTo(map);
+  dots.clearLayers();circle();
+  if($('sheet').offsetHeight<innerHeight*.3)size(46);center();
+  $('name').textContent=label||'กำลังหาที่อยู่';$('addr').textContent=lat.toFixed(5)+', '+lon.toFixed(5);
+  $('save').hidden=$('tabs').hidden=$('rad').hidden=false;$('hits').hidden=true;paintSave();
+  try{history.replaceState(null,'',`#${lat},${lon}`)}catch{}
+  $('body').className=S.tab;$('body').innerHTML='<p class="wait">กำลังหาที่อยู่ของจุดนี้</p>';
+  let w;try{w=await whereIs(lat,lon)}catch{w={name:'',tambon:'',amphoe:'',prov:'',road:'',full:'',fail:true}}
+  if(tk!==S.token)return;
+  S.w=w;S.level=w.amphoe?'amphoe':w.prov?'prov':'spot';
+  $('name').textContent=label||w.name||w.road||w.tambon||w.amphoe||'จุดที่เลือก';
+  $('addr').textContent=[w.road,w.tambon,w.amphoe,w.prov].filter((x,i,a)=>x&&a.indexOf(x)===i&&x!==$('name').textContent).join(' ')||w.full||lat+', '+lon;
+  tab(S.tab)}
+
+function tab(t){
+  S.tab=t;[...$('tabs').children].forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+  $('body').className=t;$('body').scrollTop=0;dots.clearLayers();if(!S.w)return;
+  ({hist:vHist,news:vNews,lore:vLore,stay:vStay,risk:vRisk})[t]()}
+
+/* เติมผลลงกล่อง ถ้าผู้ใช้ย้ายจุดหรือเปลี่ยนแท็บไปแล้วจะไม่เขียนทับ */
+async function fill(id,work,draw,empty){
+  const box=$(id);if(!box)return;box.innerHTML='<p class="wait">กำลังค้นหา</p>';
+  try{const d=await work();if(!box.isConnected)return;
+    box.innerHTML=(Array.isArray(d)?d.length:d)?draw(d):`<p class="sm">${empty}</p>`}
+  catch{if(!box.isConnected)return;
+    box.innerHTML='<p class="sm">ดึงข้อมูลส่วนนี้ไม่ได้ แหล่งข้อมูลอาจไม่ว่างหรืออินเทอร์เน็ตขัดข้อง</p><button class="btn">ลองอีกครั้ง</button>';
+    box.querySelector('button').onclick=()=>fill(id,work,draw,empty)}}
+const R=()=>S.r/1000+' กม.';
+
+/* ---------- แท็บประวัติศาสตร์ ---------- */
+function vHist(){
+  const w=S.w,tk=S.token;
+  $('body').innerHTML=`<h2>สถานที่ในรัศมี ${R()}</h2><div id="a"></div><h2>ประวัติของพื้นที่</h2><div id="b"></div>
+  <h2>ดูพื้นที่ย้อนอดีต</h2>${go('ภาพดาวเทียมย้อนหลัง',`https://livingatlas.arcgis.com/wayback/#mapCenter=${S.lon}%2C${S.lat}%2C17`,'เทียบว่าที่ตรงนี้เคยเป็นอะไร ตั้งแต่ปี 2557')}
+  ${go('ค้นประวัติเพิ่มใน Google',gweb(`${place('tambon')} ประวัติความเป็นมา`))}
+  ${go('ค้นเอกสารวิชาการ',`https://scholar.google.com/scholar?hl=th&q=${enc(core(w.amphoe||w.prov)+' ประวัติศาสตร์ท้องถิ่น')}`,'งานวิจัยและวิทยานิพนธ์ใน Google Scholar')}
+  <h2>ให้ AI ค้นต่อ</h2><p class="sm">คัดลอกคำสั่งที่มีพิกัด ที่อยู่ และข้อมูลที่เจอแล้ว ไปวางใน Claude หรือ Gemini</p><button class="btn" id="ai">คัดลอกคำสั่ง</button>`;
+  $('ai').onclick=copyAI;
+  fill('a',async()=>{const l=await nearby(S.lat,S.lon,S.r);if(tk===S.token){found=l;if(S.tab==='hist')plot(l,'hist')}return l},
+    l=>`<ul class="list">${l.map(p=>`<li class="art">${p.img?`<img src="${safeUrl(p.img)}" alt="" loading="lazy">`:''}<div><h3><a href="${wikiUrl(p.title)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><span class="dist">ห่าง ${dist(p.d)}</span><p>${esc(p.text)}</p></div></li>`).join('')}</ul><p class="sm">ที่มา: Wikipedia ภาษาไทย (CC BY-SA)</p>`,
+    `ไม่มีบทความ Wikipedia ในรัศมี ${R()} ลองเพิ่มรัศมีด้านบน`);
+  fill('b',async()=>{const t=[...new Set([w.tambon,w.amphoe,w.prov].filter(Boolean))];
+      const rs=await Promise.allSettled(t.map(areaHistory));if(t.length&&rs.every(r=>r.status==='rejected'))throw 0;
+      return rs.map((r,i)=>r.value&&(t[i]!==w.tambon||r.value.text.includes(core(w.amphoe||w.prov)))?r.value:null).filter(Boolean)},
+    l=>l.map(x=>{const s=x.text.slice(0,520);return`<h3>${esc(x.title)}</h3><p style="white-space:pre-line">${esc(s)}${x.text.length>520?'...':''} <a href="${wikiUrl(x.title)}" target="_blank" rel="noopener">อ่านต่อ</a></p>`}).join(''),
+    'ไม่พบบทความของตำบล อำเภอ หรือจังหวัดนี้')}
+
+/* ---------- แท็บข่าว ---------- */
+/* ข่าวไทยมักย่อเป็น ต. อ. จึงค้นทั้งชื่อเต็มและชื่อย่อ */
+function place(lv){
+  const w=S.w,p=core(w.prov),t=core(w.tambon),a=core(w.amphoe),bkk=/^เขต/.test(w.amphoe);
+  const spot=(S.label||w.name||w.road).replace(/["“”]/g,' ');
+  if(lv==='spot'&&spot)return`"${spot}" ${p}`;
+  if((lv==='spot'||lv==='tambon')&&t)return bkk?`"แขวง${t}"`:`("ตำบล${t}" OR "ต.${t}") ${p}`;
+  if(lv!=='prov'&&a)return bkk?`"เขต${a}"`:`("อำเภอ${a}" OR "อ.${a}"${a==='เมือง'+p?' OR "อ.เมือง"':''}) ${p}`;
+  return p?`"${p}"`:`${S.lat}, ${S.lon}`}
+const gnews=q=>`https://news.google.com/search?q=${enc(q)}&hl=th&gl=TH&ceid=TH:th`;
+const gweb=q=>`https://www.google.com/search?hl=th&q=${enc(q)}`;
+const TOPIC=[['ทุกเรื่อง',''],['อาชญากรรม','(ฆาตกรรม OR ยิง OR ปล้น OR ชิงทรัพย์ OR จับกุม)'],['อุบัติเหตุ','(อุบัติเหตุ OR รถชน)'],['พบผู้เสียชีวิต','(พบศพ OR เสียชีวิต)'],['ไฟไหม้','(ไฟไหม้ OR เพลิงไหม้)'],['น้ำท่วม','(น้ำท่วม OR น้ำป่า)'],['โครงการและการพัฒนา','(โครงการ OR ก่อสร้าง OR เวนคืน)']];
+function vNews(){
+  const w=S.w,spot=S.label||w.name||w.road,y=new Date().getFullYear();
+  const lv=[['spot',spot],['tambon',w.tambon],['amphoe',w.amphoe],['prov',w.prov]].filter(x=>x[1]);
+  const ys=sel=>'<option value="">ทุกปี</option>'+Array.from({length:y-1999},(_,i)=>y-i).map(v=>`<option value="${v}" ${v==sel?'selected':''}>${v+543}</option>`).join('');
+  const when=(S.from?` after:${S.from}-01-01`:'')+(S.to?` before:${+S.to+1}-01-01`:'');
+  $('body').innerHTML=`<h2>ค้นข่าวของ</h2><div class="chips">${lv.map(([k,n])=>`<button class="pill" data-lv="${k}" aria-pressed="${S.level===k}">${esc(n)}</button>`).join('')}</div>
+  <div class="f"><label>ตั้งแต่ปี <select id="yf">${ys(S.from)}</select></label><label>ถึงปี <select id="yt">${ys(S.to)}</select></label></div>
+  <div style="margin-top:12px">${TOPIC.map(([n,t])=>go(n,gnews(`${place(S.level)} ${t}${when}`.replace(/ +/g,' ')))).join('')}
+  ${go('ค้นทั้งเว็บ',gweb(place(S.level)+' ข่าว'+when),'ได้ข่าวเก่าและเว็บท้องถิ่นมากกว่า')}</div>
+  <p class="note">ข่าวอาจเป็นของสถานที่ชื่อซ้ำกัน ให้เช็คตำบลและจังหวัดในเนื้อข่าวก่อนเชื่อ</p>
+  <h2>เหตุการณ์ที่มีบันทึกในรัศมี ${R()}</h2><div id="a"></div>
+  <h2>ข่าว 3 เดือนล่าสุดระดับจังหวัด</h2><div id="b"></div>`;
+  $('body').querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.level=b.dataset.lv;vNews()});
+  $('yf').onchange=e=>{S.from=e.target.value;if(S.to&&S.from>S.to)S.to=S.from;vNews()};
+  $('yt').onchange=e=>{S.to=e.target.value;if(S.to&&S.from>S.to)S.from=S.to;vNews()};
+  fill('a',()=>wikiNear(S.lat,S.lon,S.r,['เพลิงไหม้','ไฟไหม้','อุบัติเหตุ','ระเบิด','ฆาตกรรม','กราดยิง','เหตุการณ์','ประท้วง']),hits,`ไม่พบเหตุการณ์ใน Wikipedia ในรัศมี ${R()}`);
+  const{lat,lon}=S;
+  fill('b',async()=>{
+    const e=await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=en&zoom=8`);
+    const p=String(e.address?.province||e.address?.state||e.address?.city||'').replace(/ Province$/,'');if(!p)return[];
+    const j=await get(`https://api.gdeltproject.org/api/v2/doc/doc?query=${enc(`"${p}" sourcecountry:TH`)}&mode=artlist&format=json&maxrecords=12&timespan=3months&sort=datedesc`);
+    return j.articles||[]},
+    l=>`<ul class="list">${l.map(a=>{const d=/^(\d{4})(\d\d)(\d\d)/.exec(a.seendate||'');return`<li><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="sm">${esc(a.domain)} ${d?thDate(`${d[1]}-${d[2]}-${d[3]}`):''}</div></li>`}).join('')}</ul><p class="sm">ที่มา: GDELT</p>`,'ไม่พบข่าวล่าสุด')}
+const hits=l=>`<ul class="list">${l.map(x=>`<li><h3><a href="${wikiUrl(x.title)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><p>${snip(x.snippet)}</p></li>`).join('')}</ul><p class="sm">ที่มา: Wikipedia ภาษาไทย (CC BY-SA)</p>`;
+
+/* ---------- แท็บความเชื่อ ---------- */
+function vLore(){
+  const p=place('amphoe'),n=(S.label||S.w.name).replace(/["“”]/g,' '),c=core(S.w.amphoe||S.w.prov);
+  $('body').innerHTML=`<p class="note">ส่วนนี้เป็นตำนาน ความเชื่อ และเรื่องเล่า ไม่ใช่ข้อเท็จจริงที่ยืนยันแล้ว</p>
+  <h2>ตำนานและสิ่งศักดิ์สิทธิ์ในรัศมี ${R()}</h2><div id="a"></div>
+  <h2>ค้นเรื่องเล่าเพิ่ม</h2>
+  ${n?go(`เรื่องเล่าของ ${n}`,gweb(`"${n}" ${core(S.w.prov)} (ตำนาน OR เรื่องเล่า OR อาถรรพ์)`)):''}
+  ${go('ตำนานพื้นบ้าน',gweb(`${p} (ตำนาน OR นิทานพื้นบ้าน OR ความเชื่อ)`))}
+  ${go('สิ่งศักดิ์สิทธิ์และข้อห้าม',gweb(`${p} (ศาล OR เจ้าพ่อ OR เจ้าแม่ OR ข้อห้าม OR สิ่งศักดิ์สิทธิ์)`))}
+  ${go('เรื่องหลอน',gweb(`${p} (ผี OR หลอน OR อาถรรพ์ OR ร้าง)`))}
+  ${go('กระทู้ใน Pantip',gweb(`site:pantip.com ${c} (ผี OR ตำนาน OR ลี้ลับ)`))}
+  ${go('คลิปใน YouTube',`https://www.youtube.com/results?search_query=${enc(c+' ตำนาน เรื่องเล่า')}`)}`;
+  fill('a',()=>wikiNear(S.lat,S.lon,S.r,['ตำนาน','ความเชื่อ','ศักดิ์สิทธิ์','อภินิหาร','เล่ากันว่า','เจ้าพ่อ','เจ้าแม่']),hits,`ไม่พบในรัศมี ${R()} ลองเพิ่มรัศมีด้านบน หรือค้นต่อด้านล่าง`)}
+
+/* ---------- แท็บที่พักและที่ดิน ---------- */
+function vStay(){
+  const land=S.stayKind==='ที่ดิน',tk=S.token,at=`${S.lat},${S.lon}`;
+  $('body').innerHTML=`<div class="chips" style="margin-top:16px">${['หอพัก','โรงแรม','ที่ดิน'].map(k=>`<button class="pill" data-k="${k}" aria-pressed="${S.stayKind===k}">${k}</button>`).join('')}</div>
+  ${land?`<h2>ราคาและรูปแปลง</h2>
+    ${go('รูปแปลงที่ดิน (LandsMaps)','https://landsmaps.dol.go.th/','กรมที่ดิน: ซูมไปที่พิกัดแล้วกดแปลง จะเห็นเลขโฉนดและราคาประเมิน')}
+    ${go('ราคาประเมินที่ดิน','https://assessprice.treasury.go.th/','กรมธนารักษ์: ค้นด้วยเลขโฉนดหรือเลขที่ดิน')}
+    <button class="btn" id="xy">คัดลอกพิกัด ${at}</button>
+    <h2>ที่ตรงนี้เคยเป็นอะไร</h2>
+    ${go('ภาพดาวเทียมย้อนหลัง',`https://livingatlas.arcgis.com/wayback/#mapCenter=${S.lon}%2C${S.lat}%2C17`,'ดูว่าเคยเป็นบ่อ นา โรงงาน หรือถูกถมเมื่อไร')}
+    ${go('Street View',`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at}`,'กดดูวันที่ในภาพเพื่อย้อนดูปีก่อน ถ้ามี')}
+    ${go('แผนเวนคืนและแนวถนน',gweb(`${place('tambon')} (เวนคืน OR แนวถนนตัดใหม่ OR ผังเมือง)`))}
+    ${go('ประกาศขายแถวนี้',gweb(`ขายที่ดิน ${place('tambon')}`),'เทียบราคาตลาดกับราคาประเมิน')}
+    <p class="note">ชื่อเจ้าของและภาระจำนองไม่เปิดเผยทางออนไลน์ ต้องขอตรวจที่สำนักงานที่ดินด้วยเลขโฉนด</p>`
+  :`<h2>เช็คประวัติ${S.stayKind}</h2><form class="f" id="sf"><input id="sn" value="${esc(S.stayName)}" placeholder="พิมพ์ชื่อ หรือเลือกจากรายการด้านล่าง" aria-label="ชื่อ${S.stayKind}"><button class="btn on">เช็ค</button></form><div id="chk"></div>
+    <h2>${S.stayKind}ใกล้จุดนี้</h2><div id="a"></div>
+    ${go(`${S.stayKind}ใน Google Maps`,`https://www.google.com/maps/search/${enc(S.stayKind)}/@${at},16z`,'รายชื่อครบกว่า พร้อมรีวิวและรูป')}`}`;
+  $('body').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.stayKind=b.dataset.k;S.stayName='';vStay()});
+  if(land){$('xy').onclick=()=>copy(at,'คัดลอกพิกัดแล้ว');return}
+  const check=()=>{const n=S.stayName.replace(/["“”]/g,' ').replace(/ +/g,' ').trim(),q=`"${n}" ${core(S.w.prov)}`;
+    $('chk').innerHTML=!n?'':`<div style="margin-top:12px">${go('ข่าวทั้งหมด',gnews(q))}
+    ${go('คดีและการเสียชีวิต',gweb(q+' (เสียชีวิต OR พบศพ OR คดี OR ทำร้าย OR ขโมย)'))}
+    ${go('ไฟไหม้และน้ำท่วม',gweb(q+' (ไฟไหม้ OR เพลิงไหม้ OR น้ำท่วม)'))}
+    ${go('ร้องเรียนและเงินประกัน',gweb(q+' (ร้องเรียน OR ไม่คืนเงินประกัน OR โกง OR ค่าไฟแพง)'))}
+    ${go('เรื่องเล่าและเรื่องหลอน',gweb(q+' (ผี OR หลอน OR อาถรรพ์)'))}
+    ${go('รีวิวใน Google Maps',`https://www.google.com/maps/search/?api=1&query=${enc(n+' '+core(S.w.amphoe)+' '+core(S.w.prov))}`)}
+    ${go('กระทู้ใน Pantip',gweb('site:pantip.com "'+n+'"'))}</div>
+    <p class="note">ไม่พบข่าวไม่ได้แปลว่าไม่เคยมีเหตุ ข่าวมักไม่ระบุชื่อที่พัก ให้ถามผู้ดูแลและคนแถวนั้นด้วย</p>`};
+  check();$('sf').onsubmit=e=>{e.preventDefault();S.stayName=$('sn').value.trim();check()};
+  const kind=S.stayKind==='โรงแรม'?'โรงแรม':'หอพัก/อพาร์ตเมนต์';
+  fill('a',async()=>{const l=(await stays(S.lat,S.lon,S.r)).filter(x=>x.kind===kind);if(tk===S.token&&S.tab==='stay'&&S.stayKind!=='ที่ดิน')plot(l,'stay');return l},
+    l=>`<ul class="list">${l.slice(0,40).map(x=>`<li style="padding:0"><button class="place" data-n="${esc(x.name)}"><span>${esc(x.name)}</span><span class="dist">${dist(x.d)}</span></button></li>`).join('')}</ul><p class="sm">ที่มา: OpenStreetMap (รัศมีไม่เกิน 3 กม.)</p>`,
+    `OpenStreetMap ยังไม่มี${S.stayKind}ในบริเวณนี้ ลองดูใน Google Maps แล้วพิมพ์ชื่อด้านบน`);
+  $('a').onclick=e=>{const b=e.target.closest('[data-n]');if(b){S.stayName=b.dataset.n;$('sn').value=S.stayName;check();$('body').scrollTo({top:0})}}}
+
+/* ---------- แท็บภัยพิบัติ ---------- */
+function vRisk(){
+  const{lat,lon}=S,p=core(S.w.prov);
+  $('body').innerHTML=`<h2>วันที่ฝนตกหนักที่สุดตั้งแต่ปี 2553</h2><div id="a"></div>
+  <h2>น้ำท่วม</h2>${go('ข่าวน้ำท่วมในตำบล',gnews(`${place('tambon')} (น้ำท่วม OR น้ำป่า OR น้ำล้นตลิ่ง)`))}
+  ${go('แผนที่น้ำท่วมจากดาวเทียม','https://disaster.gistda.or.th/','GISTDA')}${go('ระดับน้ำและฝนวันนี้','https://www.thaiwater.net/','คลังข้อมูลน้ำแห่งชาติ')}
+  <h2>แผ่นดินไหวแรงสุดในรัศมี 200 กม.</h2><div id="b"></div>`;
+  fill('a',async()=>{const j=await get(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=2010-01-01&end_date=${iso(Date.now()-7*DAY)}&daily=precipitation_sum&timezone=Asia%2FBangkok`,{wait:25000});
+      return{el:j.elevation,top:j.daily.time.map((t,i)=>[t,j.daily.precipitation_sum[i]||0]).sort((a,b)=>b[1]-a[1]).slice(0,6)}},
+    d=>`${d.top.map(([t,v])=>`<a class="go bar" href="${safeUrl(gnews(`"${p}" (น้ำท่วม OR ฝนตกหนัก) after:${iso(Date.parse(t)-DAY)} before:${iso(Date.parse(t)+8*DAY)}`))}" target="_blank" rel="noopener"><b>${thDate(t)}</b><i style="width:${(v/d.top[0][1]*100||0).toFixed(0)}%"></i><span>${v.toFixed(0)} มม.</span></a>`).join('')}
+      <p class="sm">กดวันที่เพื่อดูข่าวช่วงนั้น จุดนี้สูงประมาณ ${Math.round(d.el)} ม. จากระดับทะเล ฝนเป็นค่าประมาณจากแบบจำลอง ไม่ใช่สถานีวัด (Open-Meteo)</p>`,'ไม่มีข้อมูลฝน');
+  fill('b',async()=>(await get(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${lat}&longitude=${lon}&maxradiuskm=200&minmagnitude=3.5&starttime=1950-01-01&limit=6&orderby=magnitude`)).features,
+    l=>`<ul class="list">${l.map(f=>`<li><a href="${safeUrl(f.properties.url)}" target="_blank" rel="noopener">ขนาด ${f.properties.mag.toFixed(1)}</a> <span class="dist">ห่าง ${dist(km(lat,lon,f.geometry.coordinates[1],f.geometry.coordinates[0]))}</span><div class="sm">${thDate(f.properties.time)} ${esc(f.properties.place)}</div></li>`).join('')}</ul><p class="sm">ที่มา: USGS ตั้งแต่ปี 2493 ขนาด 3.5 ขึ้นไป</p>`,'ไม่พบแผ่นดินไหวขนาด 3.5 ขึ้นไปตั้งแต่ปี 2493')}
+
+/* ---------- คัดลอก ---------- */
+async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('คัดลอกไม่ได้')}toast(m)}
+function copyAI(){const w=S.w;copy(`ช่วยค้นเว็บและสรุปข้อมูลของพื้นที่นี้เป็นภาษาไทย
+พิกัด: ${S.lat}, ${S.lon}
+ที่อยู่: ${w.full||[w.road,w.tambon,w.amphoe,w.prov].join(' ')}
+สถานที่ใกล้เคียงที่เจอแล้ว: ${found.slice(0,8).map(p=>p.title).join(', ')||'ยังไม่มี'}
+
+ขอ 4 หัวข้อ
+1. ประวัติศาสตร์ของพื้นที่ เรียงตามปี พ.ศ.
+2. ข่าวและเหตุการณ์สำคัญที่เคยเกิดขึ้น พร้อมวันที่
+3. ตำนานและความเชื่อ แยกให้ชัดว่าเป็นเรื่องเล่า
+4. ความเสี่ยง เช่น น้ำท่วม อุบัติเหตุ
+
+ใส่ลิงก์อ้างอิงทุกข้อ ถ้าไม่พบข้อมูลให้บอกว่าไม่พบ ห้ามเดา และระวังสถานที่ชื่อซ้ำกันต่างจังหวัด`,'คัดลอกคำสั่งแล้ว')}
+
+/* ---------- ที่บันทึก ---------- */
+const paintSave=()=>{const on=S.lat!=null&&store.get().some(x=>x.id===idOf(S.lat,S.lon));$('save').setAttribute('aria-pressed',on);$('save').textContent=on?'บันทึกแล้ว':'บันทึก'};
+$('save').onclick=()=>{const id=idOf(S.lat,S.lon),l=store.get();
+  if(!l.some(x=>x.id===id)){if(!store.set([{id,lat:S.lat,lon:S.lon,name:$('name').textContent,addr:$('addr').textContent,note:'',at:Date.now()},...l]))return}
+  paintSave();openSaved(id)};
+function openSaved(focus){
+  const l=store.get();
+  $('savedBody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h1 id="savedT">ที่บันทึก</h1><button class="btn" id="cl">ปิด</button></div>
+  ${l.length?`<ul class="list">${l.map(x=>`<li data-id="${esc(x.id)}"><h3>${esc(x.name)}</h3><div class="sm">${esc(x.addr)}</div><textarea aria-label="โน้ตของ ${esc(x.name)}" placeholder="โน้ต เช่น ราคาห้อง สิ่งที่คนแถวนั้นเล่า">${esc(x.note)}</textarea><div class="chips"><button class="btn" data-a="go">สแกนอีกครั้ง</button><button class="btn" data-a="del">ลบ</button></div></li>`).join('')}</ul>`:'<p>ยังไม่มีที่บันทึก แตะจุดบนแผนที่แล้วกดบันทึก</p>'}
+  <div class="chips">${l.length?'<button class="btn" id="ex">ส่งออกไฟล์</button>':''}<button class="btn" id="im">นำเข้าไฟล์</button><input type="file" id="imf" accept=".json,application/json" hidden></div>
+  <p class="sm">เก็บอยู่ในเครื่องนี้เท่านั้น ส่งออกไฟล์เพื่อย้ายไปเครื่องอื่น</p>`;
+  const d=$('saved');if(!d.open)d.showModal();
+  $('cl').onclick=()=>d.close();
+  d.querySelectorAll('[data-id]').forEach(li=>{const id=li.dataset.id,t=li.querySelector('textarea');
+    t.oninput=()=>store.set(store.get().map(x=>x.id===id?{...x,note:t.value}:x));
+    li.querySelector('[data-a=go]').onclick=()=>{const x=store.get().find(x=>x.id===id);d.close();x&&scan(x.lat,x.lon,x.name)};
+    const del=li.querySelector('[data-a=del]');del.onclick=()=>{if(!del.dataset.ok){del.dataset.ok=1;del.textContent='ยืนยันลบ';return}store.set(store.get().filter(x=>x.id!==id));paintSave();openSaved()};
+    if(id===focus)t.focus()});
+  if($('ex'))$('ex').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(store.get(),null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='area-scan.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)};
+  $('im').onclick=()=>$('imf').click();
+  $('imf').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v))throw 0;
+      const ok=v.filter(x=>x&&Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180).map(x=>({id:idOf(x.lat,x.lon),lat:x.lat,lon:x.lon,name:String(x.name||'ไม่มีชื่อ'),addr:String(x.addr||''),note:String(x.note||''),at:+x.at||Date.now()}));
+      const cur=store.get(),have=new Set(cur.map(x=>x.id)),add=ok.filter(x=>!have.has(x.id)&&have.add(x.id));
+      if(store.set([...cur,...add])){paintSave();openSaved();toast(`นำเข้า ${add.length} ที่`)}}catch{toast('ไฟล์นี้ไม่ใช่ไฟล์ที่ส่งออกจากแอป')}}}
+$('openSaved').onclick=()=>openSaved();
+
+/* ---------- ค้นหา ตำแหน่ง ชั้นแผนที่ ---------- */
+$('find').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim(),h=$('hits');if(!q)return;$('q').blur();
+  const m=/^(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)$/.exec(q);if(m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180)return scan(m[1],m[2]);
+  h.hidden=false;h.innerHTML='<p class="wait">กำลังค้นหา</p>';let l=[];
+  try{l=(await get(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${enc(q)}&countrycodes=th&limit=6&accept-language=th`,{wait:9000})).map(x=>({n:x.name||x.display_name.split(',')[0],s:x.display_name,lat:+x.lat,lon:+x.lon}))}catch{}
+  if(!l.length)try{l=((await get(`${WIKI}&generator=search&gsrsearch=${enc(q)}&gsrlimit=8&prop=coordinates%7Cdescription&colimit=8`)).query?.pages||[]).filter(p=>p.coordinates).map(p=>({n:p.title,s:p.description||'',lat:p.coordinates[0].lat,lon:p.coordinates[0].lon}))}catch{h.innerHTML='<p>ค้นหาไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง</p>';return}
+  h.innerHTML=l.length?l.map((x,i)=>`<button data-i="${i}">${esc(x.n)}<br><span class="sm">${esc(x.s)}</span></button>`).join(''):'<p>ไม่พบสถานที่นี้ ลองพิมพ์ชื่ออำเภอหรือจังหวัดเพิ่ม</p>';
+  h.onclick=e=>{const b=e.target.closest('[data-i]');if(b){const x=l[b.dataset.i];scan(x.lat,x.lon,x.n)}}};
+$('gps').onclick=()=>{if(!navigator.geolocation)return toast('อุปกรณ์นี้ไม่รองรับการหาตำแหน่ง');toast('กำลังหาตำแหน่ง');navigator.geolocation.getCurrentPosition(p=>scan(p.coords.latitude,p.coords.longitude),()=>toast('หาตำแหน่งไม่ได้ เปิดสิทธิ์ตำแหน่งในเบราว์เซอร์ก่อน'),{enableHighAccuracy:true,timeout:12000})};
+$('layer').onclick=()=>{const on=!map.hasLayer(sat);on?(map.removeLayer(osm),sat.addTo(map)):(map.removeLayer(sat),osm.addTo(map));$('layer').setAttribute('aria-pressed',on)};
+map.on('click',e=>{if(!$('hits').hidden){$('hits').hidden=true;return}scan(e.latlng.lat,e.latlng.lng)});
+
+/* ---------- แผงเลื่อนบนมือถือ ---------- */
+const size=v=>$('sheet').style.setProperty('--h',v+'dvh');let drag=null;
+$('grab').onpointerdown=e=>{drag={y:e.clientY,h:$('sheet').offsetHeight,moved:0};$('grab').setPointerCapture(e.pointerId);$('sheet').classList.add('drag')};
+$('grab').onpointermove=e=>{if(!drag)return;const d=drag.y-e.clientY;drag.moved=Math.max(drag.moved,Math.abs(d));$('sheet').style.setProperty('--h',Math.min(innerHeight*.9,Math.max(110,drag.h+d))+'px')};
+const snap=()=>{const c=$('sheet').offsetHeight/innerHeight*100;size([18,46,90].reduce((a,b)=>Math.abs(b-c)<Math.abs(a-c)?b:a))};
+$('grab').onpointerup=$('grab').onpointercancel=()=>{if(!drag)return;$('sheet').classList.remove('drag');if(drag.moved>6){snap();drag.skip=1}const k=drag.skip;drag=null;if(k)$('grab').dataset.skip=1};
+$('grab').onclick=()=>{if($('grab').dataset.skip){delete $('grab').dataset.skip;return}size($('sheet').offsetHeight>innerHeight*.7?46:90)};
+
+/* ---------- เริ่ม ---------- */
+$('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" class="${k}" data-t="${k}">${n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');b&&tab(b.dataset.t)};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const i=TABS.findIndex(t=>t[0]===S.tab);tab(TABS[(i+d+5)%5][0]);$('tabs').querySelector('[aria-selected=true]').focus()}};
+[1000,3000,10000].forEach(r=>{const b=document.createElement('button');b.className='pill';b.textContent=r/1000+' กม.';b.setAttribute('aria-pressed',r===S.r);
+  b.onclick=()=>{S.r=r;[...$('rad').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));circle();center();S.w&&tab(S.tab)};$('rad').append(b)});
+const EX=[['พระพุทธชินราช พิษณุโลก',16.8237,100.2622],['เมืองเก่าสุโขทัย',17.017,99.7037],['วัดมหาธาตุ อยุธยา',14.357,100.5675],['เยาวราช กรุงเทพฯ',13.7405,100.5086]];
+$('body').innerHTML=`<p>แอปจะรวมประวัติศาสตร์ ข่าว ความเชื่อ ที่พัก ที่ดิน และภัยพิบัติรอบจุดที่แตะ</p><h2>ลองเริ่มจาก</h2><div class="chips">${EX.map((x,i)=>`<button class="btn" data-e="${i}">${x[0]}</button>`).join('')}</div>`;
+$('body').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const x=EX[b.dataset.e];scan(x[1],x[2],x[0])});
+const h0=/^#(-?\d+\.?\d*),(-?\d+\.?\d*)$/.exec(location.hash);if(h0&&Math.abs(h0[1])<=90&&Math.abs(h0[2])<=180)scan(h0[1],h0[2]);
+}
+</script>
+</body>
+</html>
