@@ -154,8 +154,9 @@ function get(url,opt={}){
 const WIKI='https://th.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*';
 const wikiUrl=t=>'https://th.wikipedia.org/wiki/'+enc(t.replace(/ /g,'_'));
 
+const esri=(lat,lon,lang)=>get(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=json&location=${lon},${lat}&langCode=${lang}`,{wait:9000}).then(j=>{if(!j.address)throw Error('no address');return j});
 async function whereIs(lat,lon){
-  let name='',tambon='',amphoe='',prov='',road='',full='';
+  let name='',tambon='',amphoe='',prov='',road='',full='',src='osm';
   try{
     const j=await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=th&zoom=18&addressdetails=1`,{wait:9000});
     if(j.error)throw Error(j.error);
@@ -163,12 +164,14 @@ async function whereIs(lat,lon){
     tambon=pick(/^(ตำบล|แขวง)/);amphoe=pick(/^(อำเภอ|เขต)/);prov=pick(/^(จังหวัด|กรุงเทพมหานคร)/)||a.province||a.state||'';
     road=a.road||'';name=j.type==='artwork'?'':j.name||'';full=j.display_name||'';
   }catch{
-    const j=await get(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=th`);
-    const v=(j.localityInfo?.administrative||[]).map(x=>x.name),pick=re=>v.find(x=>re.test(x))||'';
-    tambon=pick(/^(ตำบล|แขวง)/);amphoe=pick(/^(อำเภอ|เขต)/);prov=pick(/^(จังหวัด|กรุงเทพ)/)||j.principalSubdivision||'';
-    full=[j.locality,prov,j.countryName].filter(Boolean).join(', ');name=tambon?'':j.locality||'';
+    /* สำรอง: ArcGIS ใช้แสดงผลเท่านั้น ไม่เก็บที่อยู่ลงที่บันทึก (ดู $('save')) */
+    const d=(await esri(lat,lon,'THA')).address,cut=x=>String(x||'').replace(/^(ต\.|อ\.|จ\.|ตำบล|แขวง|อำเภอ|เขต|จังหวัด)\s*/,'').trim();
+    const t=cut(d.City),m=cut(d.Subregion),pv=cut(d.Region),bkk=/^กรุงเทพ/.test(pv);
+    prov=pv?(bkk?'กรุงเทพมหานคร':'จังหวัด'+pv):'';amphoe=m&&m!==pv?(bkk?'เขต':'อำเภอ')+m:'';tambon=t&&t!==m&&t!==pv?(bkk?'แขวง':'ตำบล')+t:'';
+    if(d.CountryCode&&d.CountryCode!=='THA'){tambon='';amphoe=m;prov=pv||d.CntryName}
+    road=d.Address||'';name=d.Addr_type==='POI'?d.PlaceName:'';full=d.LongLabel||'';src='esri';
   }
-  return{name,tambon,amphoe,prov,road,full}}
+  return{name,tambon,amphoe,prov,road,full,src}}
 const core=s=>s.replace(/^(ตำบล|แขวง|อำเภอ|เขต|จังหวัด)/,'').trim();
 
 const nearby=(lat,lon,r)=>get(`${WIKI}&generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=${r}&ggslimit=20&prop=coordinates%7Cextracts%7Cpageimages&exintro=1&explaintext=1&exchars=260&exlimit=20&colimit=20&piprop=thumbnail&pithumbsize=160&pilimit=20`)
@@ -302,8 +305,9 @@ function vNews(){
   fill('a',()=>wikiNear(S.lat,S.lon,S.r,['เพลิงไหม้','ไฟไหม้','อุบัติเหตุ','ระเบิด','ฆาตกรรม','กราดยิง','เหตุการณ์','ประท้วง']),hits,`ไม่พบเหตุการณ์ใน Wikipedia ในรัศมี ${R()}`);
   const{lat,lon}=S;
   fill('b',async()=>{
-    const e=await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=en&zoom=8`);
-    const p=String(e.address?.province||e.address?.state||e.address?.city||'').replace(/ Province$/,'');if(!p)return[];
+    let p='';
+    try{const e=await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=en&zoom=8`,{wait:9000});p=e.address?.province||e.address?.state||e.address?.city||''}catch{p=(await esri(lat,lon,'ENG')).address.Region||''}
+    p=p.replace(/ Province$/,'');if(!p)return[];
     const j=await get(`https://api.gdeltproject.org/api/v2/doc/doc?query=${enc(`"${p}" sourcecountry:TH`)}&mode=artlist&format=json&maxrecords=12&timespan=3months&sort=datedesc`);
     return j.articles||[]},
     l=>`<ul class="list">${l.map(a=>{const d=/^(\d{4})(\d\d)(\d\d)/.exec(a.seendate||'');return`<li><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="sm">${esc(a.domain)} ${d?thDate(`${d[1]}-${d[2]}-${d[3]}`):''}</div></li>`}).join('')}</ul><p class="sm">ที่มา: GDELT</p>`,'ไม่พบข่าวล่าสุด')}
@@ -390,7 +394,7 @@ function copyAI(){const w=S.w;copy(`ช่วยค้นเว็บและ�
 /* ---------- ที่บันทึก ---------- */
 const paintSave=()=>{const on=S.lat!=null&&store.get().some(x=>x.id===idOf(S.lat,S.lon));$('save').setAttribute('aria-pressed',on);$('save').textContent=on?'บันทึกแล้ว':'บันทึก'};
 $('save').onclick=()=>{const id=idOf(S.lat,S.lon),l=store.get();
-  if(!l.some(x=>x.id===id)){if(!store.set([{id,lat:S.lat,lon:S.lon,name:$('name').textContent,addr:$('addr').textContent,note:'',at:Date.now()},...l]))return}
+  if(!l.some(x=>x.id===id)){if(!store.set([{id,lat:S.lat,lon:S.lon,name:S.w?.src==='esri'?S.label||found[0]&&'ใกล้ '+found[0].title||'จุดที่บันทึก':$('name').textContent,addr:S.w?.src==='esri'?id:$('addr').textContent,note:'',at:Date.now()},...l]))return}
   paintSave();openSaved(id)};
 function openSaved(focus){
   const l=store.get();
